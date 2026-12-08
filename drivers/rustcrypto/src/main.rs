@@ -3,7 +3,6 @@
 //! This driver never compares against expected values: it only reports what the library produced.
 #![allow(deprecated)] // expanded-key import/export is deprecated upstream but is what ACVP vectors use
 
-use std::convert::Infallible;
 use std::io::{self, BufRead, Write};
 use std::panic::{catch_unwind, AssertUnwindSafe};
 
@@ -76,8 +75,6 @@ impl rand_core::TryRng for FixedRng {
     }
 }
 impl rand_core::TryCryptoRng for FixedRng {}
-#[allow(dead_code)]
-fn _infallible(_: Infallible) {}
 
 // ---------------------------------------------------------------- ML-KEM
 

@@ -1,0 +1,51 @@
+name: conformance
+# Builds each stack at a pinned version, runs the POSITIVE ACVP cases (harness --public), publishes
+# per-stack result JSON and rebuilds the site. Negative cases are never run in public CI (DISCLOSURE.md).
+on:
+  workflow_dispatch:
+  schedule: [{ cron: '17 4 * * 1' }]
+permissions:
+  contents: write
+jobs:
+  stack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        stack: [openssl-3.5.10, openssl-3.6.5, openssl-4.1.1, go-stable, rustcrypto, pyca, dotnet]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: vectors (pinned ACVP-Server commit)
+        run: python3 tools/fetch_vectors.py --commit "$(python3 -c "import json;print(json.load(open('vectors/SOURCE.json'))['acvp_server_commit'])")"
+      - if: matrix.stack == 'go-stable'
+        uses: actions/setup-go@v5
+        with: { go-version: stable }
+      - if: matrix.stack == 'dotnet'
+        uses: actions/setup-dotnet@v4
+        with: { dotnet-version: '10.0.x' }
+      - name: build and run
+        run: bash ci/stack.sh "${{ matrix.stack }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "result-${{ matrix.stack }}", path: "results/*.json", if-no-files-found: ignore }
+  publish:
+    needs: stack
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: dl, pattern: "result-*", merge-multiple: true }
+      - name: collect public results and rebuild site
+        run: |
+          mkdir -p results
+          for f in dl/*.json; do case "$f" in *.private.json) ;; *) cp "$f" results/ ;; esac; done
+          python3 site/build.py
+          git config user.name "cnsa2-readiness-bot"; git config user.email "actions@users.noreply.github.com"
+          git add results/*.json docs/index.html
+          git diff --cached --quiet || (git commit -m "conformance results $(date -u +%F)" && git push)

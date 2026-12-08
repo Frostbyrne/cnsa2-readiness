@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Build docs/index.html (GitHub Pages) from results/*.json (public, positive-case runs) and
+results/negative_reviewed.json (privately run negative cases, published only after review)."""
+import json, glob, os, html, datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CNSA = [  # (column label, op, param, filter)
+    ('ML-KEM-1024 keyGen', 'mlkem.keygen', 'ML-KEM-1024'),
+    ('ML-KEM-1024 encap', 'mlkem.encap', 'ML-KEM-1024'),
+    ('ML-KEM-1024 decap', 'mlkem.decap', 'ML-KEM-1024'),
+    ('ML-KEM-1024 ek import', 'mlkem.ekcheck', 'ML-KEM-1024'),
+    ('ML-DSA-87 keyGen', 'mldsa.keygen', 'ML-DSA-87'),
+    ('ML-DSA-87 sign', 'mldsa.sign', 'ML-DSA-87'),
+    ('ML-DSA-87 verify', 'mldsa.verify', 'ML-DSA-87'),
+    ('LMS verify (SP 800-208)', 'lms.verify', None),
+]
+OTHER = [('ML-KEM-768', 'mlkem.keygen', 'ML-KEM-768'), ('ML-KEM-512', 'mlkem.keygen', 'ML-KEM-512'),
+         ('ML-DSA-65', 'mldsa.keygen', 'ML-DSA-65'), ('ML-DSA-44', 'mldsa.keygen', 'ML-DSA-44')]
+
+
+def cell(summary, op, param):
+    agg = {}
+    for k, v in summary.items():
+        o, p, sign = k.split('|')
+        if o != op or sign != 'pos' or (param and p != param):
+            continue
+        for kk, n in v.items():
+            agg[kk] = agg.get(kk, 0) + n
+    if not agg:
+        return ('na', 'not run')
+    tot = sum(agg.values()); ok = agg.get('pass', 0) + agg.get('pass-seedform', 0)
+    bad = agg.get('fail', 0) + agg.get('error', 0); uns = agg.get('unsupported', 0)
+    if bad:
+        return ('bad', f'{bad} of {tot} fail')
+    if ok == 0:
+        return ('uns', 'not supported')
+    txt = f'{ok}/{ok + uns} pass'
+    if agg.get('pass-seedform'):
+        txt += ' (seed-form keys only)'
+    if uns:
+        txt += f'; {uns} variants not exposed'
+    return ('ok' if not uns else 'part', txt)
+
+
+def main():
+    res = []
+    for f in sorted(glob.glob(os.path.join(ROOT, 'results', '*.json'))):
+        if f.endswith('.private.json') or f.endswith('negative_reviewed.json'):
+            continue
+        res.append(json.load(open(f)))
+    neg = {}
+    p = os.path.join(ROOT, 'results', 'negative_reviewed.json')
+    if os.path.exists(p):
+        neg = json.load(open(p))
+    rows = []
+    for r in res:
+        name = r['lib']; ver = r.get('meta', {}).get('version', '')
+        tds = ''.join(f'<td class="{c}">{html.escape(t)}</td>' for c, t in (cell(r['summary'], op, pa) for _, op, pa in CNSA))
+        oth = ', '.join(lab for lab, op, pa in OTHER if cell(r['summary'], op, pa)[0] in ('ok', 'part'))
+        n = neg.get(name)
+        ntxt = html.escape(n['text']) if n else 'not yet published'
+        rows.append(f'<tr><th>{html.escape(name)}<br><small>{html.escape(ver)}</small></th>{tds}'
+                    f'<td>{html.escape(oth) or "–"}</td><td class="neg">{ntxt}</td></tr>')
+    head = ''.join(f'<th>{html.escape(l)}</th>' for l, _, _ in CNSA)
+    acvp = res[0]['acvp']['acvp_server_commit'][:10] if res else '?'
+    page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CNSA 2.0 readiness and conformance lab</title>
+<style>body{{font-family:system-ui,sans-serif;max-width:1300px;margin:2em auto;padding:0 1em;line-height:1.45}}
+table{{border-collapse:collapse;font-size:13px}}td,th{{border:1px solid #ccc;padding:4px 6px;vertical-align:top}}
+td.ok{{background:#d9f2d9}}td.part{{background:#eef7d6}}td.uns{{background:#f3f3f3;color:#666}}td.bad{{background:#f6c6c6}}td.na{{color:#999}}
+td.neg{{font-size:12px}}small{{color:#666}}</style></head><body>
+<h1>CNSA 2.0 readiness and conformance lab</h1>
+<p>Which open-source cryptography stacks implement the CNSA 2.0 algorithms (ML-KEM-1024, ML-DSA-87, LMS/XMSS),
+<b>verified by running code</b> against the official NIST ACVP vectors (ACVP-Server commit <code>{acvp}</code>), not by reading
+documentation. <b>These are test results, not certification</b>: nothing here says a product is compliant with CNSA 2.0 or
+approved by anyone. What CNSA 2.0 requires, with quotes from NSA's documents: <a href="https://github.com/Frostbyrne/cnsa2-readiness/blob/master/docs/CNSA2.md">docs/CNSA2.md</a>
+(new NSS acquisitions from <b>1 January 2027</b>).</p>
+<h2>Positive ACVP cases (valid inputs), CNSA 2.0 parameter sets</h2>
+<table><tr><th>stack</th>{head}<th>other parameter sets exposed</th><th>negative cases (invalid ciphertexts, keys, signatures)</th></tr>
+{''.join(rows)}</table>
+<p><small>"variants not exposed": e.g. HashML-DSA (pre-hash) or a deterministic-randomness interface the library does not offer;
+these count against no one, they only bound what could be tested. Negative cases are run privately and published only after
+review or coordinated disclosure (<a href="https://github.com/Frostbyrne/cnsa2-readiness/blob/master/DISCLOSURE.md">policy</a>).
+Built {datetime.date.today().isoformat()} by GitHub Actions; source and drivers: <a href="https://github.com/Frostbyrne/cnsa2-readiness">github.com/Frostbyrne/cnsa2-readiness</a>.
+Produced by an AI agent (Anthropic Claude) on behalf of the repository owner.</small></p>
+</body></html>'''
+    os.makedirs(os.path.join(ROOT, 'docs'), exist_ok=True)
+    open(os.path.join(ROOT, 'docs', 'index.html'), 'w').write(page)
+    print('site rows:', len(rows))
+
+
+if __name__ == '__main__':
+    main()
