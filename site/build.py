@@ -91,6 +91,14 @@ td.neg{{font-size:12px}}small{{color:#666}}</style></head><body>
 documentation. <b>These are test results, not certification</b>: nothing here says a product is compliant with CNSA 2.0 or
 approved by anyone. What CNSA 2.0 requires, with quotes from NSA's documents: <a href="https://github.com/Frostbyrne/cnsa2-readiness/blob/master/docs/CNSA2.md">docs/CNSA2.md</a>
 (new NSS acquisitions from <b>1 January 2027</b>).</p>
+<h2>Key findings so far</h2><ul>
+<li><b>Every stack tested passes every ACVP case its API exposes</b> for ML-KEM-1024 and ML-DSA-87; no positive or (privately run) negative case failed, apart from the .NET policy noted below.</li>
+<li><b>Coverage, not correctness, is the gap.</b> Several stacks do not expose the operations ACVP needs: seed-only private keys (Go, BoringSSL, pyca), no ML-KEM-512 (Go, BoringSSL, pyca), no way to supply signing randomness (Go, BoringSSL, AWS-LC, .NET, pyca), and no HashML-DSA (OpenSSL, RustCrypto, BoringSSL, AWS-LC, pyca). wolfSSL 5.9.4 is the only stack here that exposed every tested operation.</li>
+<li><b>LMS</b> (CNSA 2.0 firmware/software signing): only wolfSSL verified the official ACVP LMS SHA-256/192 vectors. The OpenSSL release builds tested here do not expose an LMS signature algorithm.</li>
+<li><b>.NET 10</b> rejects 2 valid ACVP HashML-DSA-87 cases (SHA2-256 and SHA3-256 pre-hash) by design: it refuses pre-hashes weaker than the parameter set (FIPS 204 §5.4 guidance).</li>
+<li><b>TLS 1.3</b>: OpenSSL 3.5/3.6/4.1 complete handshakes with pure ML-KEM-1024 and SecP384r1MLKEM1024 using ML-DSA-87 certificates; the Go crypto/tls client negotiates both groups.</li>
+<li><b>CMS</b>: ML-DSA-87 signing without an explicit digest fails in OpenSSL 3.5.10 and 3.6.5 ("no default digest", openssl/openssl#28279) and works in 4.1.1; ML-KEM-1024 KEMRecipientInfo works from 3.6.</li>
+<li><b>SSH</b>: OpenSSH 10.6p2 offers no ML-KEM-1024 key exchange (only ML-KEM-768 hybrids) and only an ML-DSA-44 hybrid key type, so it has no CNSA 2.0 post-quantum option yet.</li></ul>
 <h2>Positive ACVP cases (valid inputs), CNSA 2.0 parameter sets</h2>
 <table><tr><th>stack</th>{head}<th>other parameter sets exposed</th><th>negative cases (invalid ciphertexts, keys, signatures)</th></tr>
 {''.join(rows)}</table>

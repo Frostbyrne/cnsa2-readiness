@@ -1,0 +1,22 @@
+{
+ "tag": "openssh-10_6_P2",
+ "probes": {
+  "ssh.kex.pq": {
+   "result": "no-cnsa-kex",
+   "offered": [
+    "mlkem768nistp256-sha256",
+    "sntrup761x25519-sha512",
+    "sntrup761x25519-sha512@openssh.com",
+    "mlkem768x25519-sha256"
+   ],
+   "version": "OpenSSH_10.6p2, OpenSSL 3.5.5 27 Jan 2026"
+  },
+  "ssh.key.mldsa": {
+   "result": "no-mldsa87",
+   "offered": [
+    "ssh-mldsa44-ed25519",
+    "ssh-mldsa44-ed25519-cert"
+   ]
+  }
+ }
+}

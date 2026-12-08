@@ -1,0 +1,93 @@
+{
+ "acvp": {
+  "acvp_server_commit": "c719d09ba78c58c8a2083f0967c23fafb2e088bc"
+ },
+ "lib": "wolfssl-5.9.4",
+ "meta": {
+  "id": "__meta__",
+  "library": "wolfssl",
+  "version": "5.9.4 (v5.9.4-stable: --enable-mlkem --enable-mldsa=yes,no-ctx --enable-lms=yes,sha256-192 --enable-xmss --enable-sha3 --enable-shake128 --enable-shake256 --disable-examples --disable-crypttests --disable-benchmark --disable-jobserver)"
+ },
+ "public": true,
+ "seconds": 0.5,
+ "summary": {
+  "lms.verify|LMS_SHA256_M24_H10/LMOTS_SHA256_N24_W2|pos": {
+   "pass": 1
+  },
+  "lms.verify|LMS_SHA256_M24_H5/LMOTS_SHA256_N24_W1|pos": {
+   "pass": 1
+  },
+  "mldsa.keygen|ML-DSA-44|pos": {
+   "pass": 25
+  },
+  "mldsa.keygen|ML-DSA-65|pos": {
+   "pass": 25
+  },
+  "mldsa.keygen|ML-DSA-87|pos": {
+   "pass": 25
+  },
+  "mldsa.sign|ML-DSA-44|pos": {
+   "pass": 120
+  },
+  "mldsa.sign|ML-DSA-65|pos": {
+   "pass": 120
+  },
+  "mldsa.sign|ML-DSA-87|pos": {
+   "pass": 120
+  },
+  "mldsa.verify|ML-DSA-44|pos": {
+   "pass": 12
+  },
+  "mldsa.verify|ML-DSA-65|pos": {
+   "pass": 12
+  },
+  "mldsa.verify|ML-DSA-87|pos": {
+   "pass": 12
+  },
+  "mlkem.decap|ML-KEM-1024|pos": {
+   "pass": 5
+  },
+  "mlkem.decap|ML-KEM-512|pos": {
+   "pass": 5
+  },
+  "mlkem.decap|ML-KEM-768|pos": {
+   "pass": 5
+  },
+  "mlkem.dkcheck|ML-KEM-1024|pos": {
+   "pass": 5
+  },
+  "mlkem.dkcheck|ML-KEM-512|pos": {
+   "pass": 5
+  },
+  "mlkem.dkcheck|ML-KEM-768|pos": {
+   "pass": 5
+  },
+  "mlkem.ekcheck|ML-KEM-1024|pos": {
+   "pass": 5
+  },
+  "mlkem.ekcheck|ML-KEM-512|pos": {
+   "pass": 5
+  },
+  "mlkem.ekcheck|ML-KEM-768|pos": {
+   "pass": 5
+  },
+  "mlkem.encap|ML-KEM-1024|pos": {
+   "pass": 25
+  },
+  "mlkem.encap|ML-KEM-512|pos": {
+   "pass": 25
+  },
+  "mlkem.encap|ML-KEM-768|pos": {
+   "pass": 25
+  },
+  "mlkem.keygen|ML-KEM-1024|pos": {
+   "pass": 25
+  },
+  "mlkem.keygen|ML-KEM-512|pos": {
+   "pass": 25
+  },
+  "mlkem.keygen|ML-KEM-768|pos": {
+   "pass": 25
+  }
+ }
+}

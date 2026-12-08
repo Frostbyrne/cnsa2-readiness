@@ -1,0 +1,43 @@
+{
+ "tag": "openssl-3.5.10",
+ "probes": {
+  "tls13.openssl.MLKEM1024.mldsa87": {
+   "result": "ok",
+   "group": "MLKEM1024",
+   "peer_signature": "mldsa87",
+   "evidence": "Connecting to 127.0.0.1\nCan't use SSL_get_servername\ndepth=0 CN=probe\nverify error:num=18:self-signed certificate\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_256_GCM_SHA384\nPeer certificate: CN=probe\nHash used: UNDEF\nSignature type: mldsa87\nVerification error: self-signed certificate\nNegotiated TLS1.3 group: MLKEM1024\nDONE"
+  },
+  "tls13.openssl.SecP384r1MLKEM1024.mldsa87": {
+   "result": "ok",
+   "group": "SecP384r1MLKEM1024",
+   "peer_signature": "mldsa87",
+   "evidence": "Connecting to 127.0.0.1\nCan't use SSL_get_servername\ndepth=0 CN=probe\nverify error:num=18:self-signed certificate\nCONNECTION ESTABLISHED\nProtocol version: TLSv1.3\nCiphersuite: TLS_AES_256_GCM_SHA384\nPeer certificate: CN=probe\nHash used: UNDEF\nSignature type: mldsa87\nVerification error: self-signed certificate\nNegotiated TLS1.3 group: SecP384r1MLKEM1024\nDONE"
+  },
+  "x509.openssl.mldsa87.verify": {
+   "result": "ok",
+   "evidence": "/tmp/tmpti4gjxrd/mldsa87.crt: OK"
+  },
+  "cms.openssl.mldsa87.sign_verify": {
+   "result": "ok",
+   "evidence": "CMS Verification successful",
+   "note": "explicit -md SHA512 (RFC 9882)"
+  },
+  "cms.openssl.mldsa87.default_digest": {
+   "result": "fail",
+   "evidence": "807B1DB3A4730000:error:17000080:CMS routines:CMS_add1_signer:no default digest:crypto/cms/cms_sd.c:405:pkey nid=-1"
+  },
+  "cms.openssl.mlkem1024.kemri": {
+   "result": "fail",
+   "evidence": "-----\n809B654A587C0000:error:03000096:digital envelope routines:evp_pkey_asym_cipher_init:operation not supported for this keytype:crypto/evp/asymcipher.c:204:"
+  },
+  "tls13.go-client.SecP384r1MLKEM1024": {
+   "result": "ok",
+   "evidence": "go1.27.4 group=SecP384r1MLKEM1024"
+  },
+  "tls13.go-client.MLKEM1024": {
+   "result": "ok",
+   "evidence": "go1.27.4 group=MLKEM1024"
+  }
+ },
+ "openssl_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)\n"
+}
