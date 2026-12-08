@@ -86,6 +86,11 @@ table{{border-collapse:collapse;font-size:13px}}td,th{{border:1px solid #ccc;pad
 td.ok{{background:#d9f2d9}}td.part{{background:#eef7d6}}td.uns{{background:#f3f3f3;color:#666}}td.bad{{background:#f6c6c6}}td.na{{color:#999}}
 td.neg{{font-size:12px}}small{{color:#666}}</style></head><body>
 <h1>CNSA 2.0 readiness and conformance lab</h1>
+<div style="border:2px solid #b00;padding:.6em 1em;margin:1em 0;background:#fff6f6"><b>2 December 2026: NSA advises an immediate transition to post-quantum cryptography</b> for national security systems
+(<a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA press release</a>, "Immediate Actions to Push Toward Post-Quantum").
+As reported (<a href="https://cyberscoop.com/nsa-post-quantum-cryptography-advisory/">CyberScoop</a>, <a href="https://thequantuminsider.com/2026/12/02/nsa-faster-post-quantum-cryptography-migration/">The Quantum Insider</a>, <a href="https://www.executivegov.com/articles/nsa-post-quantum-cryptography-adoption-national-security-systems">ExecutiveGov</a>),
+the advisory follows cryptographic findings disclosed by frontier AI developers. NSA and partner agencies say there is no immediate, widespread threat, but harvest-now-decrypt-later makes migration urgent.
+It asks owners, operators and vendors to inventory cryptography (including firmware validation), plan transitions and <b>verify vendor readiness</b>. This page is a contribution to that last step: what open-source stacks actually support today, checked by running code.</div>
 <p>Which open-source cryptography stacks implement the CNSA 2.0 algorithms (ML-KEM-1024, ML-DSA-87, LMS/XMSS),
 <b>verified by running code</b> against the official NIST ACVP vectors (ACVP-Server commit <code>{acvp}</code>), not by reading
 documentation. <b>These are test results, not certification</b>: nothing here says a product is compliant with CNSA 2.0 or
