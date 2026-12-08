@@ -1,0 +1,96 @@
+{
+ "acvp": {
+  "acvp_server_commit": "c719d09ba78c58c8a2083f0967c23fafb2e088bc"
+ },
+ "lib": "boringssl",
+ "meta": {
+  "id": "__meta__",
+  "library": "boringssl",
+  "version": "BoringSSL 8db510aeb711a9bf5ba2fe467dbb2fcf0a6f24ca (BORINGSSL_API_VERSION 45)"
+ },
+ "public": true,
+ "seconds": 0.0,
+ "summary": {
+  "lms.verify|LMS_SHA256_M24_H10/LMOTS_SHA256_N24_W2|pos": {
+   "unsupported": 1
+  },
+  "lms.verify|LMS_SHA256_M24_H5/LMOTS_SHA256_N24_W1|pos": {
+   "unsupported": 1
+  },
+  "mldsa.keygen|ML-DSA-44|pos": {
+   "pass-seedform": 25
+  },
+  "mldsa.keygen|ML-DSA-65|pos": {
+   "pass-seedform": 25
+  },
+  "mldsa.keygen|ML-DSA-87|pos": {
+   "pass-seedform": 25
+  },
+  "mldsa.sign|ML-DSA-44|pos": {
+   "unsupported": 120
+  },
+  "mldsa.sign|ML-DSA-65|pos": {
+   "unsupported": 120
+  },
+  "mldsa.sign|ML-DSA-87|pos": {
+   "unsupported": 120
+  },
+  "mldsa.verify|ML-DSA-44|pos": {
+   "pass": 6,
+   "unsupported": 6
+  },
+  "mldsa.verify|ML-DSA-65|pos": {
+   "pass": 6,
+   "unsupported": 6
+  },
+  "mldsa.verify|ML-DSA-87|pos": {
+   "pass": 6,
+   "unsupported": 6
+  },
+  "mlkem.decap|ML-KEM-1024|pos": {
+   "unsupported": 5
+  },
+  "mlkem.decap|ML-KEM-512|pos": {
+   "unsupported": 5
+  },
+  "mlkem.decap|ML-KEM-768|pos": {
+   "unsupported": 5
+  },
+  "mlkem.dkcheck|ML-KEM-1024|pos": {
+   "unsupported": 5
+  },
+  "mlkem.dkcheck|ML-KEM-512|pos": {
+   "unsupported": 5
+  },
+  "mlkem.dkcheck|ML-KEM-768|pos": {
+   "unsupported": 5
+  },
+  "mlkem.ekcheck|ML-KEM-1024|pos": {
+   "pass": 5
+  },
+  "mlkem.ekcheck|ML-KEM-512|pos": {
+   "unsupported": 5
+  },
+  "mlkem.ekcheck|ML-KEM-768|pos": {
+   "pass": 5
+  },
+  "mlkem.encap|ML-KEM-1024|pos": {
+   "pass": 25
+  },
+  "mlkem.encap|ML-KEM-512|pos": {
+   "unsupported": 25
+  },
+  "mlkem.encap|ML-KEM-768|pos": {
+   "pass": 25
+  },
+  "mlkem.keygen|ML-KEM-1024|pos": {
+   "pass-seedform": 25
+  },
+  "mlkem.keygen|ML-KEM-512|pos": {
+   "unsupported": 25
+  },
+  "mlkem.keygen|ML-KEM-768|pos": {
+   "pass-seedform": 25
+  }
+ }
+}
