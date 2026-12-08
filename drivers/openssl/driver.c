@@ -207,11 +207,11 @@ int main(void) {
             EVP_PKEY_CTX_free(c); EVP_SIGNATURE_free(alg); EVP_PKEY_free(pk);
             free(key); free(msg); free(cs); free(rnd);
         } else if (!strcmp(op, "lms.verify")) {
-            /* OpenSSL 3.6 implements LMS/HSS verification ("LMS"); keys/signatures are HSS-encoded (L || ...).
-               ACVP gives single-level LMS public keys/signatures: wrap as HSS with L=1, Nspk=0. */
+            /* OpenSSL (3.6+, built with enable-lms) verifies single-tree LMS (SP 800-208) with RAW encodings:
+               public key = u32 lms_type || u32 ots_type || I || T[1], signature = q || ots_sig || type || path,
+               exactly as in the ACVP vectors (no HSS L / Nspk prefix). */
             jstr(line, "pk", f1, sizeof f1); jstr(line, "message", f2, sizeof f2); jstr(line, "signature", f3, sizeof f3);
-            char *hp = malloc(strlen(f1) + 9), *hs = malloc(strlen(f3) + 9);
-            sprintf(hp, "00000001%s", f1); sprintf(hs, "00000000%s", f3);
+            char *hp = strdup(f1), *hs = strdup(f3);
             unsigned char *pub = unhex(hp, &n1), *msg = unhex(f2, &n2), *sig = unhex(hs, &n3);
             EVP_PKEY *pk = import_key("LMS", "pub", pub, n1);
             if (!pk) { err_detail(detail, sizeof detail, "import LMS pub"); out_status(id, "unsupported", detail); }

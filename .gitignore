@@ -9,3 +9,4 @@ drivers/*/driver
 results/*.private.json
 private/
 probes/goclient/goclient
+.build/

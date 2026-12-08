@@ -1,7 +1,7 @@
 {
  "openssl-3.6.5": {
-  "text": "153 negative cases run privately on OpenSSL 3.6.3 9 Jun 2026: all handled correctly (invalid keys/signatures rejected, implicit rejection correct); 42 not exposed by the API",
-  "tested_version": "OpenSSL 3.6.3 9 Jun 2026"
+  "text": "159 negative cases run privately on OpenSSL 3.6.5 29 Sep 2026: all handled correctly; 36 not exposed by the API",
+  "tested_version": "OpenSSL 3.6.5 29 Sep 2026"
  },
  "go-stdlib": {
   "text": "10 negative cases run privately on go1.26.5-X:nodwarf5: all handled correctly (invalid keys/signatures rejected, implicit rejection correct); 185 not exposed by the API",
@@ -22,5 +22,9 @@
  "wolfssl-5.9.4": {
   "text": "195 negative cases run privately on wolfSSL 5.9.4: all handled correctly (invalid keys, ML-DSA and LMS signatures rejected; implicit rejection correct)",
   "tested_version": "5.9.4 (v5.9.4-stable: --enable-mlkem --enable-mldsa=yes,no-ctx --enable-lms=yes,sha256-192 --enable-xmss --enable-sha3 --enable-shake128 --enable-shake256 --disable-examples --disable-crypttests --disable-benchmark --disable-jobserver)"
+ },
+ "openssl-3.6.5+lms": {
+  "text": "159 negative cases run privately on OpenSSL 3.6.5 29 Sep 2026 (built with enable-lms): all handled correctly, including invalid LMS signatures; 36 not exposed by the API",
+  "tested_version": "OpenSSL 3.6.5 29 Sep 2026 enable-lms"
  }
 }
