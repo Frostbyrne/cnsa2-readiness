@@ -14,14 +14,14 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        stack: [openssl-3.5.10, openssl-3.6.5, openssl-4.1.1, go-stable, rustcrypto, pyca, dotnet]
+        stack: [openssl-3.5.10, openssl-3.6.5, openssl-4.1.1, go-stable, rustcrypto, pyca, dotnet, openssh-10_6_P2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - name: vectors (pinned ACVP-Server commit)
         run: python3 tools/fetch_vectors.py --commit "$(python3 -c "import json;print(json.load(open('vectors/SOURCE.json'))['acvp_server_commit'])")"
-      - if: matrix.stack == 'go-stable'
+      - if: matrix.stack == 'go-stable' || startsWith(matrix.stack, 'openssl-')
         uses: actions/setup-go@v5
         with: { go-version: stable }
       - if: matrix.stack == 'dotnet'

@@ -8,3 +8,4 @@ drivers/*/driver
 .venv/
 results/*.private.json
 private/
+probes/goclient/goclient
