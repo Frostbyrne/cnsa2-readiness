@@ -21,7 +21,8 @@ src="/tmp/wolfssl-src-$ver"
 #   --enable-lms=yes,sha256-192  LMS/HSS (SP 800-208) incl. the SHA-256/192 (M24/N24) parameter sets
 #   --enable-xmss                XMSS/XMSS^MT (not exercised by the protocol)
 #   --enable-sha3 --enable-shake128 --enable-shake256   needed for HashML-DSA SHA3/SHAKE pre-hash
-CFG="--enable-mlkem --enable-mldsa=yes,no-ctx --enable-lms=yes,sha256-192 --enable-xmss --enable-sha3 --enable-shake128 --enable-shake256 --disable-examples --disable-crypttests --disable-benchmark"
+#   --disable-jobserver          stop wolfSSL from forcing make -j$(nproc) (shared box: 1 CPU)
+CFG="--enable-mlkem --enable-mldsa=yes,no-ctx --enable-lms=yes,sha256-192 --enable-xmss --enable-sha3 --enable-shake128 --enable-shake256 --disable-examples --disable-crypttests --disable-benchmark --disable-jobserver"
 
 if [ ! -d "$src" ]; then
   mkdir -p "$src"

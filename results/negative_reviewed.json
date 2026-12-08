@@ -18,5 +18,9 @@
  "pyca": {
   "text": "82 negative cases run privately on pyca/cryptography 49.0.0; backend OpenSSL 3.6.3 9 Jun 2026: all handled correctly (invalid keys/signatures rejected); 113 not exposed by the API",
   "tested_version": "49.0.0; backend OpenSSL 3.6.3 9 Jun 2026"
+ },
+ "wolfssl-5.9.4": {
+  "text": "195 negative cases run privately on wolfSSL 5.9.4: all handled correctly (invalid keys, ML-DSA and LMS signatures rejected; implicit rejection correct)",
+  "tested_version": "5.9.4 (v5.9.4-stable: --enable-mlkem --enable-mldsa=yes,no-ctx --enable-lms=yes,sha256-192 --enable-xmss --enable-sha3 --enable-shake128 --enable-shake256 --disable-examples --disable-crypttests --disable-benchmark --disable-jobserver)"
  }
 }

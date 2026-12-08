@@ -14,7 +14,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        stack: [openssl-3.5.10, openssl-3.6.5, openssl-4.1.1, go-stable, rustcrypto, pyca, dotnet, openssh-10_6_P2]
+        stack: [openssl-3.5.10, openssl-3.6.5, openssl-4.1.1, go-stable, rustcrypto, pyca, dotnet, openssh-10_6_P2, wolfssl-5.9.4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

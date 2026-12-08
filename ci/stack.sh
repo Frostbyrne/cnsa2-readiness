@@ -28,5 +28,9 @@ case "$stack" in
     python3 -m pip install -q --upgrade cryptography && run pyca drivers/pyca/driver ;;
   dotnet)
     (cd drivers/dotnet && dotnet publish -c Release -o out -nologo -v q) && run dotnet drivers/dotnet/driver ;;
+  wolfssl-*)
+    v="${stack#wolfssl-}"
+    JOBS="$nproc" bash ci/build_wolfssl.sh "v$v-stable" /tmp/wolfssl-inst
+    LD_LIBRARY_PATH=/tmp/wolfssl-inst/lib run "$stack" drivers/wolfssl/driver ;;
   *) echo "unknown stack $stack"; exit 1 ;;
 esac
