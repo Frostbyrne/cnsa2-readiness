@@ -26,5 +26,13 @@
  "openssl-3.6.5+lms": {
   "text": "159 negative cases run privately on OpenSSL 3.6.5 29 Sep 2026 (built with enable-lms): all handled correctly, including invalid LMS signatures; 36 not exposed by the API",
   "tested_version": "OpenSSL 3.6.5 29 Sep 2026 enable-lms"
+ },
+ "boringssl": {
+  "text": "82 negative cases run privately on BoringSSL 8db510aeb711a9bf5ba2fe467dbb2fcf0a6f24ca (BORINGSSL_API_VERSION 45): all handled correctly; 113 not exposed by the API",
+  "tested_version": "BoringSSL 8db510aeb711a9bf5ba2fe467dbb2fcf0a6f24ca (BORINGSSL_API_VERSION 45)"
+ },
+ "awslc-5.16.0": {
+  "text": "117 negative cases run privately on AWS-LC 5.16.0 (v5.16.0): all handled correctly; 78 not exposed by the API",
+  "tested_version": "AWS-LC 5.16.0 (v5.16.0)"
  }
 }
