@@ -1,0 +1,241 @@
+{
+ "n_per_param": 50,
+ "libs": {
+  "openssl": "OpenSSL 3.6.3 9 Jun 2026",
+  "go": "go1.26.5-X:nodwarf5",
+  "rustcrypto": "ml-kem 0.3.6 / ml-dsa 0.1.2",
+  "pyca": "49.0.0; backend OpenSSL 3.6.3 9 Jun 2026",
+  "dotnet": ".NET 10.0.9; system OpenSSL 3.6.3 (0x30600030)",
+  "wolfssl": "5.9.4 (v5.9.4-stable: --enable-mlkem --enable-mldsa=yes,no-ctx --enable-lms=yes,sha256-192 --enable-xmss --enable-sha3 --enable-shake128 --enable-shake256 --disable-examples --disable-crypttests --disable-benchmark --disable-jobserver)",
+  "boringssl": "BoringSSL 8db510aeb711a9bf5ba2fe467dbb2fcf0a6f24ca (BORINGSSL_API_VERSION 45)",
+  "awslc": "AWS-LC 5.16.0 (v5.16.0)"
+ },
+ "stats": {
+  "mldsa.crossverify|ML-DSA-44": {
+   "accept:openssl": 100,
+   "accept:rustcrypto": 100,
+   "accept:pyca": 100,
+   "accept:dotnet": 100,
+   "accept:wolfssl": 100,
+   "accept:boringssl": 100,
+   "accept:awslc": 100
+  },
+  "mldsa.crossverify|ML-DSA-65": {
+   "accept:openssl": 100,
+   "accept:rustcrypto": 100,
+   "accept:pyca": 100,
+   "accept:dotnet": 100,
+   "accept:wolfssl": 100,
+   "accept:boringssl": 100,
+   "accept:awslc": 100
+  },
+  "mldsa.crossverify|ML-DSA-87": {
+   "accept:openssl": 100,
+   "accept:rustcrypto": 100,
+   "accept:pyca": 100,
+   "accept:dotnet": 100,
+   "accept:wolfssl": 100,
+   "accept:boringssl": 100,
+   "accept:awslc": 100
+  },
+  "mldsa.keygen.pk|ML-DSA-44": {
+   "cases": 50,
+   "participants": 7,
+   "agree:openssl": 50,
+   "agree:rustcrypto": 50,
+   "agree:pyca": 50,
+   "agree:dotnet": 50,
+   "agree:wolfssl": 50,
+   "agree:boringssl": 50,
+   "agree:awslc": 50
+  },
+  "mldsa.keygen.pk|ML-DSA-65": {
+   "cases": 50,
+   "participants": 7,
+   "agree:openssl": 50,
+   "agree:rustcrypto": 50,
+   "agree:pyca": 50,
+   "agree:dotnet": 50,
+   "agree:wolfssl": 50,
+   "agree:boringssl": 50,
+   "agree:awslc": 50
+  },
+  "mldsa.keygen.pk|ML-DSA-87": {
+   "cases": 50,
+   "participants": 7,
+   "agree:openssl": 50,
+   "agree:rustcrypto": 50,
+   "agree:pyca": 50,
+   "agree:dotnet": 50,
+   "agree:wolfssl": 50,
+   "agree:boringssl": 50,
+   "agree:awslc": 50
+  },
+  "mldsa.keygen.sk|ML-DSA-44": {
+   "cases": 50,
+   "participants": 5,
+   "agree:openssl": 50,
+   "agree:rustcrypto": 50,
+   "agree:dotnet": 50,
+   "agree:wolfssl": 50,
+   "agree:awslc": 50
+  },
+  "mldsa.keygen.sk|ML-DSA-65": {
+   "cases": 50,
+   "participants": 5,
+   "agree:openssl": 50,
+   "agree:rustcrypto": 50,
+   "agree:dotnet": 50,
+   "agree:wolfssl": 50,
+   "agree:awslc": 50
+  },
+  "mldsa.keygen.sk|ML-DSA-87": {
+   "cases": 50,
+   "participants": 5,
+   "agree:openssl": 50,
+   "agree:rustcrypto": 50,
+   "agree:dotnet": 50,
+   "agree:wolfssl": 50,
+   "agree:awslc": 50
+  },
+  "mldsa.sign|ML-DSA-44": {
+   "cases": 100,
+   "participants": 3,
+   "agree:openssl": 100,
+   "agree:rustcrypto": 100,
+   "agree:wolfssl": 100
+  },
+  "mldsa.sign|ML-DSA-65": {
+   "cases": 100,
+   "participants": 3,
+   "agree:openssl": 100,
+   "agree:rustcrypto": 100,
+   "agree:wolfssl": 100
+  },
+  "mldsa.sign|ML-DSA-87": {
+   "cases": 100,
+   "participants": 3,
+   "agree:openssl": 100,
+   "agree:rustcrypto": 100,
+   "agree:wolfssl": 100
+  },
+  "mlkem.decap|ML-KEM-1024": {
+   "cases": 50,
+   "participants": 5,
+   "agree:openssl": 50,
+   "agree:rustcrypto": 50,
+   "agree:dotnet": 50,
+   "agree:wolfssl": 50,
+   "agree:awslc": 50
+  },
+  "mlkem.decap|ML-KEM-512": {
+   "cases": 50,
+   "participants": 5,
+   "agree:openssl": 50,
+   "agree:rustcrypto": 50,
+   "agree:dotnet": 50,
+   "agree:wolfssl": 50,
+   "agree:awslc": 50
+  },
+  "mlkem.decap|ML-KEM-768": {
+   "cases": 50,
+   "participants": 5,
+   "agree:openssl": 50,
+   "agree:rustcrypto": 50,
+   "agree:dotnet": 50,
+   "agree:wolfssl": 50,
+   "agree:awslc": 50
+  },
+  "mlkem.encap|ML-KEM-1024": {
+   "cases": 50,
+   "participants": 6,
+   "agree:openssl": 50,
+   "agree:go": 50,
+   "agree:rustcrypto": 50,
+   "agree:wolfssl": 50,
+   "agree:boringssl": 50,
+   "agree:awslc": 50
+  },
+  "mlkem.encap|ML-KEM-512": {
+   "cases": 50,
+   "participants": 4,
+   "agree:openssl": 50,
+   "agree:rustcrypto": 50,
+   "agree:wolfssl": 50,
+   "agree:awslc": 50
+  },
+  "mlkem.encap|ML-KEM-768": {
+   "cases": 50,
+   "participants": 6,
+   "agree:openssl": 50,
+   "agree:go": 50,
+   "agree:rustcrypto": 50,
+   "agree:wolfssl": 50,
+   "agree:boringssl": 50,
+   "agree:awslc": 50
+  },
+  "mlkem.keygen.dk|ML-KEM-1024": {
+   "cases": 50,
+   "participants": 5,
+   "agree:openssl": 50,
+   "agree:rustcrypto": 50,
+   "agree:dotnet": 50,
+   "agree:wolfssl": 50,
+   "agree:awslc": 50
+  },
+  "mlkem.keygen.dk|ML-KEM-512": {
+   "cases": 50,
+   "participants": 5,
+   "agree:openssl": 50,
+   "agree:rustcrypto": 50,
+   "agree:dotnet": 50,
+   "agree:wolfssl": 50,
+   "agree:awslc": 50
+  },
+  "mlkem.keygen.dk|ML-KEM-768": {
+   "cases": 50,
+   "participants": 5,
+   "agree:openssl": 50,
+   "agree:rustcrypto": 50,
+   "agree:dotnet": 50,
+   "agree:wolfssl": 50,
+   "agree:awslc": 50
+  },
+  "mlkem.keygen.ek|ML-KEM-1024": {
+   "cases": 50,
+   "participants": 8,
+   "agree:openssl": 50,
+   "agree:go": 50,
+   "agree:rustcrypto": 50,
+   "agree:pyca": 50,
+   "agree:dotnet": 50,
+   "agree:wolfssl": 50,
+   "agree:boringssl": 50,
+   "agree:awslc": 50
+  },
+  "mlkem.keygen.ek|ML-KEM-512": {
+   "cases": 50,
+   "participants": 5,
+   "agree:openssl": 50,
+   "agree:rustcrypto": 50,
+   "agree:dotnet": 50,
+   "agree:wolfssl": 50,
+   "agree:awslc": 50
+  },
+  "mlkem.keygen.ek|ML-KEM-768": {
+   "cases": 50,
+   "participants": 8,
+   "agree:openssl": 50,
+   "agree:go": 50,
+   "agree:rustcrypto": 50,
+   "agree:pyca": 50,
+   "agree:dotnet": 50,
+   "agree:wolfssl": 50,
+   "agree:boringssl": 50,
+   "agree:awslc": 50
+  }
+ },
+ "disagreements": 0,
+ "date": "2026-12-08",
+ "note": "fresh random inputs; outputs of all stacks supporting an operation compared byte for byte; ML-DSA signatures cross-verified by every stack"
+}

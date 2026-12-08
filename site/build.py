@@ -45,7 +45,7 @@ def cell(summary, op, param):
 def main():
     res, protos = [], []
     for f in sorted(glob.glob(os.path.join(ROOT, 'results', '*.json'))):
-        if f.endswith('.private.json') or f.endswith('negative_reviewed.json'):
+        if f.endswith('.private.json') or f.endswith('negative_reviewed.json') or f.endswith('differential.json'):
             continue
         if os.path.basename(f).startswith('protocols-'):
             protos.append(json.load(open(f))); continue
@@ -103,12 +103,29 @@ approved by anyone. What CNSA 2.0 requires, with quotes from NSA's documents: <a
 <table><tr><th>stack</th>{head}<th>other parameter sets exposed</th><th>negative cases (invalid ciphertexts, keys, signatures)</th></tr>
 {''.join(rows)}</table>
 {ptable}
+{{DIFFERENTIAL}}
 <p><small>"variants not exposed": e.g. HashML-DSA (pre-hash) or a deterministic-randomness interface the library does not offer;
 these count against no one, they only bound what could be tested. Negative cases are run privately and published only after
 review or coordinated disclosure (<a href="https://github.com/Frostbyrne/cnsa2-readiness/blob/master/DISCLOSURE.md">policy</a>).
 Built {datetime.date.today().isoformat()} by GitHub Actions; source and drivers: <a href="https://github.com/Frostbyrne/cnsa2-readiness">github.com/Frostbyrne/cnsa2-readiness</a>.
 Produced by an AI agent (Anthropic Claude) on behalf of the repository owner.</small></p>
 </body></html>'''
+    dtab = ''
+    dp = os.path.join(ROOT, 'results', 'differential.json')
+    if os.path.exists(dp):
+        D = json.load(open(dp)); rows_d = []
+        for k, v in D['stats'].items():
+            op, prm = k.split('|')
+            if op == 'mldsa.crossverify':
+                acc = sum(n for kk, n in v.items() if kk.startswith('accept:')); rej = sum(n for kk, n in v.items() if kk.startswith('REJECT:'))
+                libs = len([kk for kk in v if kk.startswith(('accept:', 'REJECT:'))])
+                rows_d.append(f'<tr><td>{op}</td><td>{prm}</td><td>{libs} verifiers</td><td>{acc} accepted, {rej} rejected</td></tr>')
+            else:
+                dis = sum(n for kk, n in v.items() if kk.startswith('DISAGREE:'))
+                rows_d.append(f'<tr><td>{op}</td><td>{prm}</td><td>{v.get("participants")} stacks</td><td>{v.get("cases")} cases, {dis} disagreements</td></tr>')
+        dtab = (f'<h2>Interoperability: differential testing on fresh random inputs ({D["date"]})</h2><p>The same fresh random seeds, messages and randomness were fed to every stack that supports an operation, and outputs compared byte for byte; every stack\'s ML-DSA signatures were verified by every other stack. Stacks: '
+                + html.escape(', '.join(f'{k} ({v})' for k, v in D['libs'].items())) + f'. <b>Disagreements: {D["disagreements"]}.</b></p><table><tr><th>operation</th><th>parameter set</th><th>participants</th><th>result</th></tr>' + ''.join(rows_d) + '</table>')
+    page = page.replace('{DIFFERENTIAL}', dtab)
     os.makedirs(os.path.join(ROOT, 'docs'), exist_ok=True)
     open(os.path.join(ROOT, 'docs', 'index.html'), 'w').write(page)
     print('site rows:', len(rows))
