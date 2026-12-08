@@ -12,13 +12,13 @@ case "$stack" in
     cc -O1 -o drivers/openssl/driver drivers/openssl/driver.c -I/tmp/ossl-inst/include -L/tmp/ossl-inst/lib -lcrypto
     LD_LIBRARY_PATH=/tmp/ossl-inst/lib run "$stack" drivers/openssl/driver
     (cd probes/goclient && go build -o goclient .)
-    LD_LIBRARY_PATH=/tmp/ossl-inst/lib python3 probes/protocols.py --openssl /tmp/ossl-inst/bin/openssl --go-client probes/goclient/goclient --tag "$stack" --out "results/protocols-$stack.json" ;;
+    OPENSSL_CONF=/tmp/ossl/apps/openssl.cnf LD_LIBRARY_PATH=/tmp/ossl-inst/lib python3 probes/protocols.py --openssl /tmp/ossl-inst/bin/openssl --go-client probes/goclient/goclient --tag "$stack" --out "results/protocols-$stack.json" ;;
   openssh-*)
     v="${stack#openssh-}"   # e.g. 10_6_P2
     curl -fsSL -o /tmp/ossh.tgz "https://github.com/openssh/openssh-portable/archive/refs/tags/V_$v.tar.gz"
     mkdir -p /tmp/ossh && tar xzf /tmp/ossh.tgz -C /tmp/ossh --strip-components=1
     (cd /tmp/ossh && autoreconf -fi >/dev/null 2>&1 && ./configure --prefix=/tmp/ossh-inst >/dev/null && make -j"$nproc" ssh >/dev/null)
-    python3 probes/protocols.py --openssl openssl --ssh /tmp/ossh/ssh --tag "$stack" --out "results/protocols-$stack.json" ;;
+    python3 probes/protocols.py --ssh-only --ssh /tmp/ossh/ssh --tag "$stack" --out "results/protocols-$stack.json" ;;
   go-stable)
     (cd drivers/go && go build -o driver .) && run go-stdlib drivers/go/driver ;;
   rustcrypto)

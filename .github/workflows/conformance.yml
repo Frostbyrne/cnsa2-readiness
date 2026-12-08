@@ -3,6 +3,11 @@ name: conformance
 # per-stack result JSON and rebuilds the site. Negative cases are never run in public CI (DISCLOSURE.md).
 on:
   workflow_dispatch:
+    inputs:
+      stacks:
+        description: 'JSON list of stacks (default: all)'
+        required: false
+        default: ''
   schedule: [{ cron: '17 4 * * 1' }]
 permissions:
   contents: write
@@ -14,7 +19,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        stack: [openssl-3.5.10, openssl-3.6.5, openssl-4.1.1, go-stable, rustcrypto, pyca, dotnet, openssh-10_6_P2, wolfssl-5.9.4]
+        stack: ${{ fromJSON(inputs.stacks != '' && inputs.stacks || '["openssl-3.5.10","openssl-3.6.5","openssl-4.1.1","go-stable","rustcrypto","pyca","dotnet","openssh-10_6_P2","wolfssl-5.9.4"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

@@ -50,31 +50,34 @@ def tls_probe(ossl, d, group, keytype, client='openssl', go_client=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--openssl', required=True); ap.add_argument('--go-client'); ap.add_argument('--ssh')
+    ap.add_argument('--openssl'); ap.add_argument('--go-client'); ap.add_argument('--ssh')
+    ap.add_argument('--ssh-only', action='store_true')
     ap.add_argument('--tag', required=True); ap.add_argument('--out', required=True)
     a = ap.parse_args()
     R = {'tag': a.tag, 'probes': {}}
-    _, R['openssl_version'] = sh(f'{a.openssl} version')
+    if not a.ssh_only:
+        _, R['openssl_version'] = sh(f'{a.openssl} version')
     with tempfile.TemporaryDirectory() as d:
-        for g in ('MLKEM1024', 'SecP384r1MLKEM1024'):
-            R['probes'][f'tls13.openssl.{g}.mldsa87'] = tls_probe(a.openssl, d, g, 'mldsa87')
-        # X.509 and CMS
-        k, c = os.path.join(d, 'mldsa87.key'), os.path.join(d, 'mldsa87.crt')
-        rc, out = sh(f'{a.openssl} verify -CAfile {c} {c}')
-        R['probes']['x509.openssl.mldsa87.verify'] = {'result': 'ok' if rc == 0 else 'fail', 'evidence': out.strip()[-200:]}
-        msg = os.path.join(d, 'msg.txt'); open(msg, 'w').write('cnsa2 probe\n')
-        rc, out = sh(f'{a.openssl} cms -sign -in {msg} -signer {c} -inkey {k} -md SHA512 -binary -nodetach -outform DER -out {d}/s.der -nosmimecap && '
-                     f'{a.openssl} cms -verify -in {d}/s.der -inform DER -CAfile {c} -binary -out /dev/null')
-        R['probes']['cms.openssl.mldsa87.sign_verify'] = {'result': 'ok' if rc == 0 else 'fail', 'evidence': out.strip()[-200:], 'note': 'explicit -md SHA512 (RFC 9882)'}
-        rc2, out2 = sh(f'{a.openssl} cms -sign -in {msg} -signer {c} -inkey {k} -binary -nodetach -outform DER -out {d}/s2.der -nosmimecap')
-        R['probes']['cms.openssl.mldsa87.default_digest'] = {'result': 'ok' if rc2 == 0 else 'fail', 'evidence': out2.strip()[-200:]}
-        rc, out = sh(f'{a.openssl} req -x509 -newkey ML-KEM-1024 -keyout {d}/kem.key -out {d}/kem.crt -nodes -days 2 -subj /CN=kem -CA {c} -CAkey {k} 2>&1 && '
-                     f'{a.openssl} cms -encrypt -in {msg} -recip {d}/kem.crt -aes-256-gcm -outform DER -out {d}/e.der && '
-                     f'{a.openssl} cms -decrypt -in {d}/e.der -inform DER -recip {d}/kem.crt -inkey {d}/kem.key')
-        R['probes']['cms.openssl.mlkem1024.kemri'] = {'result': 'ok' if rc == 0 and 'cnsa2 probe' in out else 'fail', 'evidence': out.strip()[-300:]}
-        if a.go_client:
-            R['probes']['tls13.go-client.SecP384r1MLKEM1024'] = tls_probe(a.openssl, d, 'SecP384r1MLKEM1024', 'p384', 'go', a.go_client)
-            R['probes']['tls13.go-client.MLKEM1024'] = tls_probe(a.openssl, d, 'MLKEM1024', 'p384', 'go', a.go_client)
+      if not a.ssh_only:
+          for g in ('MLKEM1024', 'SecP384r1MLKEM1024'):
+              R['probes'][f'tls13.openssl.{g}.mldsa87'] = tls_probe(a.openssl, d, g, 'mldsa87')
+          # X.509 and CMS
+          k, c = os.path.join(d, 'mldsa87.key'), os.path.join(d, 'mldsa87.crt')
+          rc, out = sh(f'{a.openssl} verify -CAfile {c} {c}')
+          R['probes']['x509.openssl.mldsa87.verify'] = {'result': 'ok' if rc == 0 else 'fail', 'evidence': out.strip()[-200:]}
+          msg = os.path.join(d, 'msg.txt'); open(msg, 'w').write('cnsa2 probe\n')
+          rc, out = sh(f'{a.openssl} cms -sign -in {msg} -signer {c} -inkey {k} -md SHA512 -binary -nodetach -outform DER -out {d}/s.der -nosmimecap && '
+                       f'{a.openssl} cms -verify -in {d}/s.der -inform DER -CAfile {c} -binary -out /dev/null')
+          R['probes']['cms.openssl.mldsa87.sign_verify'] = {'result': 'ok' if rc == 0 else 'fail', 'evidence': out.strip()[-200:], 'note': 'explicit -md SHA512 (RFC 9882)'}
+          rc2, out2 = sh(f'{a.openssl} cms -sign -in {msg} -signer {c} -inkey {k} -binary -nodetach -outform DER -out {d}/s2.der -nosmimecap')
+          R['probes']['cms.openssl.mldsa87.default_digest'] = {'result': 'ok' if rc2 == 0 else 'fail', 'evidence': out2.strip()[-200:]}
+          rc, out = sh(f'{a.openssl} req -x509 -newkey ML-KEM-1024 -keyout {d}/kem.key -out {d}/kem.crt -nodes -days 2 -subj /CN=kem -CA {c} -CAkey {k} 2>&1 && '
+                       f'{a.openssl} cms -encrypt -in {msg} -recip {d}/kem.crt -aes-256-gcm -outform DER -out {d}/e.der && '
+                       f'{a.openssl} cms -decrypt -in {d}/e.der -inform DER -recip {d}/kem.crt -inkey {d}/kem.key')
+          R['probes']['cms.openssl.mlkem1024.kemri'] = {'result': 'ok' if rc == 0 and 'cnsa2 probe' in out else 'fail', 'evidence': out.strip()[-300:]}
+          if a.go_client:
+              R['probes']['tls13.go-client.SecP384r1MLKEM1024'] = tls_probe(a.openssl, d, 'SecP384r1MLKEM1024', 'p384', 'go', a.go_client)
+              R['probes']['tls13.go-client.MLKEM1024'] = tls_probe(a.openssl, d, 'MLKEM1024', 'p384', 'go', a.go_client)
     if a.ssh:
         _, kex = sh(f'{a.ssh} -Q kex'); _, keys = sh(f'{a.ssh} -Q key'); _, ver = sh(f'{a.ssh} -V')
         pq_kex = [x for x in kex.split() if 'mlkem' in x or 'sntrup' in x]
