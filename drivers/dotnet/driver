@@ -1,0 +1,4 @@
+#!/bin/sh
+# Runs the published .NET conformance driver (build: nice -n 19 dotnet publish -c Release -o out).
+export DOTNET_CLI_TELEMETRY_OPTOUT=1 DOTNET_NOLOGO=1
+exec dotnet "$(dirname "$0")/out/CnsaDriver.dll" "$@"

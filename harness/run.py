@@ -41,6 +41,9 @@ def compare(rec, out):
     if rec['op'] == 'mlkem.keygen' and 'dk' not in out and 'dk_seed' in out:
         ok = norm(out.get('ek')) == norm(e['ek']) and norm(out['dk_seed']) == norm(rec['d'] + rec['z'])
         return ('pass-seedform' if ok else 'fail'), ('' if ok else 'ek or seed mismatch')
+    if rec['op'] == 'mldsa.keygen' and 'sk' not in out and 'sk_seed' in out:
+        ok = norm(out.get('pk')) == norm(e['pk']) and norm(out['sk_seed']) == norm(rec['seed'])
+        return ('pass-seedform' if ok else 'fail'), ('' if ok else 'pk or seed mismatch')
     for k, v in e.items():
         if k not in out:
             return 'error', f'missing output {k}'

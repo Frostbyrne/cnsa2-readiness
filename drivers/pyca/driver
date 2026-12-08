@@ -1,0 +1,143 @@
+#!/usr/bin/env python3
+"""Conformance driver for pyca/cryptography (cryptography.hazmat.primitives.asymmetric.mlkem / mldsa).
+
+Reads JSON Lines test cases on stdin, writes exactly one JSON line per case on stdout.
+It never compares against expected values; the harness does that.
+
+API surface (cryptography 49):
+  ML-KEM: MLKEM768/1024PrivateKey.from_seed_bytes(d||z), .decapsulate(c), .private_bytes_raw() (64-byte seed only),
+          MLKEM768/1024PublicKey.from_public_bytes(ek), .encapsulate() (no caller-supplied m). No ML-KEM-512.
+  ML-DSA: MLDSA44/65/87PrivateKey.from_seed_bytes(xi), .sign(data, context), .sign_mu(mu) (hedged, no rnd /
+          deterministic option), .private_bytes_raw() (32-byte seed only);
+          MLDSA*PublicKey.from_public_bytes(pk), .verify(sig, data, context), .verify_mu(sig, mu). No HashML-DSA.
+  Private keys can only be imported from the seed (raw or PKCS#8 seed form); expanded keys are not importable.
+"""
+import json
+import sys
+
+import cryptography
+from cryptography.exceptions import InvalidSignature
+from cryptography.hazmat.backends.openssl import backend
+from cryptography.hazmat.primitives.asymmetric import mldsa, mlkem
+
+KEM = {'ML-KEM-768': (mlkem.MLKEM768PrivateKey, mlkem.MLKEM768PublicKey),
+       'ML-KEM-1024': (mlkem.MLKEM1024PrivateKey, mlkem.MLKEM1024PublicKey)}
+DSA = {'ML-DSA-44': (mldsa.MLDSA44PrivateKey, mldsa.MLDSA44PublicKey),
+       'ML-DSA-65': (mldsa.MLDSA65PrivateKey, mldsa.MLDSA65PublicKey),
+       'ML-DSA-87': (mldsa.MLDSA87PrivateKey, mldsa.MLDSA87PublicKey)}
+
+NO_KEM512 = 'cryptography exposes only ML-KEM-768 and ML-KEM-1024'
+NO_ENCAP_M = 'MLKEM*PublicKey.encapsulate() takes no encapsulation randomness m (always internal)'
+NO_EXP_DK = ('no API to import an expanded FIPS 203 decapsulation key (only from_seed_bytes; PKCS#8 loader '
+             'accepts only the seed form)')
+NO_EXP_SK = ('no API to import an expanded FIPS 204 private key (only from_seed_bytes; PKCS#8 loader accepts '
+             'only the seed form)')
+NO_SIGN_RND = 'sign()/sign_mu() expose no deterministic mode and no way to supply rnd'
+SEED_ONLY_SK = 'private_bytes_raw()/private_bytes() export only the 32-byte seed, never the expanded sk'
+NO_PREHASH = 'no HashML-DSA (pre-hash) API'
+NO_INTERNAL = "no ML-DSA.Verify_internal on a raw M' (only verify_mu on an external mu)"
+
+
+def hx(c, k):
+    v = c.get(k)
+    if not isinstance(v, str):
+        raise ValueError(f'missing field {k!r}')
+    return bytes.fromhex(v)
+
+
+def unsup(i, why):
+    return {'id': i, 'status': 'unsupported', 'detail': why}
+
+
+def handle(c):
+    i = c.get('id')
+    op, param = c.get('op', ''), c.get('param', '')
+    try:
+        if op == 'lms.verify':
+            return unsup(i, 'cryptography has no LMS/HSS API')
+        if op.startswith('mlkem.'):
+            if not backend.mlkem_supported():
+                return unsup(i, 'backend.mlkem_supported() is False')
+            if param not in KEM:
+                return unsup(i, NO_KEM512 if param == 'ML-KEM-512' else 'unknown param ' + param)
+            priv, pub = KEM[param]
+            if op == 'mlkem.keygen':
+                k = priv.from_seed_bytes(hx(c, 'd') + hx(c, 'z'))
+                return {'id': i, 'status': 'ok', 'ek': k.public_key().public_bytes_raw().hex(),
+                        'dk_seed': k.private_bytes_raw().hex()}
+            if op == 'mlkem.encap':
+                return unsup(i, NO_ENCAP_M)
+            if op == 'mlkem.ekcheck':
+                # accepted = from_public_bytes succeeds AND encapsulate() works on the key
+                try:
+                    pub.from_public_bytes(hx(c, 'ek')).encapsulate()
+                    acc = True
+                except ValueError:
+                    acc = False
+                return {'id': i, 'status': 'ok', 'accepted': acc}
+            if op in ('mlkem.decap', 'mlkem.dkcheck'):
+                return unsup(i, NO_EXP_DK)
+            return unsup(i, 'unknown op ' + op)
+        if op.startswith('mldsa.'):
+            if not backend.mldsa_supported():
+                return unsup(i, 'backend.mldsa_supported() is False')
+            if param not in DSA:
+                return unsup(i, 'unknown param ' + param)
+            priv, pub = DSA[param]
+            if op == 'mldsa.keygen':
+                k = priv.from_seed_bytes(hx(c, 'seed'))
+                # only pk + seed are obtainable: report seed form (harness scores it as pass-seedform)
+                return {'id': i, 'status': 'ok', 'detail': SEED_ONLY_SK,
+                        'pk': k.public_key().public_bytes_raw().hex(), 'sk_seed': k.private_bytes_raw().hex()}
+            iface, pre = c.get('interface', ''), c.get('prehash', '')
+            if op == 'mldsa.sign':
+                if pre == 'preHash':
+                    return unsup(i, NO_PREHASH)
+                return unsup(i, NO_EXP_SK + '; also ' + NO_SIGN_RND)
+            if op == 'mldsa.verify':
+                if pre == 'preHash':
+                    return unsup(i, NO_PREHASH)
+                sig = hx(c, 'signature')
+                if iface == 'internal':
+                    if 'mu' not in c:
+                        return unsup(i, NO_INTERNAL)
+                    k, call = pub.from_public_bytes(hx(c, 'pk')), None
+                    call = lambda: k.verify_mu(sig, hx(c, 'mu'))
+                elif iface == 'external':
+                    k = pub.from_public_bytes(hx(c, 'pk'))
+                    ctx = hx(c, 'context') if 'context' in c else b''
+                    msg = hx(c, 'message')
+                    call = lambda: k.verify(sig, msg, ctx)
+                else:
+                    return unsup(i, 'unknown interface ' + iface)
+                try:
+                    call()
+                    acc = True
+                except InvalidSignature:
+                    acc = False
+                return {'id': i, 'status': 'ok', 'accepted': acc}
+            return unsup(i, 'unknown op ' + op)
+        return unsup(i, 'unknown op ' + op)
+    except Exception as e:  # never crash on one case
+        return {'id': i, 'status': 'error', 'detail': f'{type(e).__name__}: {e}'[:300]}
+
+
+def main():
+    out = sys.stdout
+    out.write(json.dumps({'id': '__meta__', 'library': 'pyca-cryptography',
+                          'version': f'{cryptography.__version__}; backend {backend.openssl_version_text()}'}) + '\n')
+    out.flush()
+    for line in sys.stdin:
+        if not line.strip():
+            continue
+        try:
+            c = json.loads(line)
+        except Exception as e:
+            out.write(json.dumps({'id': None, 'status': 'error', 'detail': f'bad input line: {e}'}) + '\n')
+            continue
+        out.write(json.dumps(handle(c)) + '\n')
+    out.flush()
+
+
+if __name__ == '__main__':
+    main()
