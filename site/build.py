@@ -43,10 +43,12 @@ def cell(summary, op, param):
 
 
 def main():
-    res = []
+    res, protos = [], []
     for f in sorted(glob.glob(os.path.join(ROOT, 'results', '*.json'))):
         if f.endswith('.private.json') or f.endswith('negative_reviewed.json'):
             continue
+        if os.path.basename(f).startswith('protocols-'):
+            protos.append(json.load(open(f))); continue
         res.append(json.load(open(f)))
     neg = {}
     p = os.path.join(ROOT, 'results', 'negative_reviewed.json')
@@ -63,6 +65,20 @@ def main():
                     f'<td>{html.escape(oth) or "–"}</td><td class="neg">{ntxt}</td></tr>')
     head = ''.join(f'<th>{html.escape(l)}</th>' for l, _, _ in CNSA)
     acvp = res[0]['acvp']['acvp_server_commit'][:10] if res else '?'
+    LBL = {'ok': 'yes', 'fail': 'no', 'unavailable': 'not available', 'no-cnsa-kex': 'no ML-KEM-1024 KEX', 'no-mldsa87': 'no ML-DSA-87 key type'}
+    pkeys = sorted({k for p in protos for k in p['probes']})
+    prow = []
+    for p in protos:
+        cells = []
+        for k in pkeys:
+            v = p['probes'].get(k)
+            if not v: cells.append('<td class="na">–</td>'); continue
+            r = v['result']; extra = ''
+            if 'offered' in v: extra = '<br><small>' + html.escape(', '.join(v['offered']) or 'none') + '</small>'
+            cells.append(f'<td class="{"ok" if r == "ok" else "bad" if r == "fail" else "uns"}">{html.escape(LBL.get(r, r))}{extra}</td>')
+        prow.append(f'<tr><th>{html.escape(p["tag"])}</th>{"".join(cells)}</tr>')
+    ptable = ('<h2>Protocols (real handshakes / operations)</h2><table><tr><th>stack</th>' + ''.join(f'<th>{html.escape(k)}</th>' for k in pkeys)
+              + '</tr>' + ''.join(prow) + '</table><p><small>tls13.*: TLS 1.3 handshake with exactly that key-exchange group (MLKEM1024 = pure ML-KEM-1024; SecP384r1MLKEM1024 = hybrid) and an ML-DSA-87 server certificate (Go client: ECDSA P-384 server certificate, as Go has no ML-DSA). cms.*.default_digest: CMS signing with ML-DSA-87 without naming a digest. ssh.*: algorithms offered by the OpenSSH client.</small></p>') if protos else ''
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CNSA 2.0 readiness and conformance lab</title>
 <style>body{{font-family:system-ui,sans-serif;max-width:1300px;margin:2em auto;padding:0 1em;line-height:1.45}}
@@ -78,6 +94,7 @@ approved by anyone. What CNSA 2.0 requires, with quotes from NSA's documents: <a
 <h2>Positive ACVP cases (valid inputs), CNSA 2.0 parameter sets</h2>
 <table><tr><th>stack</th>{head}<th>other parameter sets exposed</th><th>negative cases (invalid ciphertexts, keys, signatures)</th></tr>
 {''.join(rows)}</table>
+{ptable}
 <p><small>"variants not exposed": e.g. HashML-DSA (pre-hash) or a deterministic-randomness interface the library does not offer;
 these count against no one, they only bound what could be tested. Negative cases are run privately and published only after
 review or coordinated disclosure (<a href="https://github.com/Frostbyrne/cnsa2-readiness/blob/master/DISCLOSURE.md">policy</a>).

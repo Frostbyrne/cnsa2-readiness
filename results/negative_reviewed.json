@@ -1,0 +1,22 @@
+{
+ "openssl-3.6.5": {
+  "text": "153 negative cases run privately on OpenSSL 3.6.3 9 Jun 2026: all handled correctly (invalid keys/signatures rejected, implicit rejection correct); 42 not exposed by the API",
+  "tested_version": "OpenSSL 3.6.3 9 Jun 2026"
+ },
+ "go-stdlib": {
+  "text": "10 negative cases run privately on go1.26.5-X:nodwarf5: all handled correctly (invalid keys/signatures rejected, implicit rejection correct); 185 not exposed by the API",
+  "tested_version": "go1.26.5-X:nodwarf5"
+ },
+ "rustcrypto": {
+  "text": "153 negative cases run privately on ml-kem 0.3.6 / ml-dsa 0.1.2: all handled correctly (invalid keys/signatures rejected, implicit rejection correct); 42 not exposed by the API",
+  "tested_version": "ml-kem 0.3.6 / ml-dsa 0.1.2"
+ },
+ "dotnet": {
+  "text": "141 negative cases run privately on .NET 10.0.9; system OpenSSL 3.6.3 (0x30600030): all handled correctly (invalid keys/signatures rejected, implicit rejection correct); 54 not exposed by the API",
+  "tested_version": ".NET 10.0.9; system OpenSSL 3.6.3 (0x30600030)"
+ },
+ "pyca": {
+  "text": "82 negative cases run privately on pyca/cryptography 49.0.0; backend OpenSSL 3.6.3 9 Jun 2026: all handled correctly (invalid keys/signatures rejected); 113 not exposed by the API",
+  "tested_version": "49.0.0; backend OpenSSL 3.6.3 9 Jun 2026"
+ }
+}
