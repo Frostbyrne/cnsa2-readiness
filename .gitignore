@@ -1,0 +1,10 @@
+vectors/*.jsonl
+vectors/acvp/
+**/target/
+**/bin/
+**/obj/
+*.o
+drivers/*/driver
+.venv/
+results/*.private.json
+private/

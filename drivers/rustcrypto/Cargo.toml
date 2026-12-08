@@ -1,0 +1,17 @@
+[package]
+name = "rustcrypto-driver"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Conformance driver for RustCrypto ml-kem / ml-dsa (see ../../PROTOCOL.md).
+# Exact pins: keep in sync with VERSION in src/main.rs.
+[dependencies]
+ml-kem = { version = "=0.3.6", default-features = false, features = ["alloc", "hazmat"] }
+ml-dsa = { version = "=0.1.2", default-features = false, features = ["alloc", "rand_core"] }
+rand_core = "=0.10.1"
+serde_json = "1"
+hex = "0.4"
+
+[profile.release]
+opt-level = 3
