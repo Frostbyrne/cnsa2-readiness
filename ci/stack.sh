@@ -5,10 +5,11 @@ stack="$1"; root="$(pwd)"; nproc=$(nproc)
 run() { python3 harness/run.py --public --lib "$1" --cmd "$2"; }
 case "$stack" in
   openssl-*)
-    v="${stack#openssl-}"
+    v="${stack#openssl-}"; extra=""
+    case "$v" in *+lms) v="${v%+lms}"; extra="enable-lms" ;; esac
     curl -fsSL -o /tmp/ossl.tgz "https://github.com/openssl/openssl/releases/download/openssl-$v/openssl-$v.tar.gz"
     mkdir -p /tmp/ossl && tar xzf /tmp/ossl.tgz -C /tmp/ossl --strip-components=1
-    (cd /tmp/ossl && ./Configure --prefix=/tmp/ossl-inst --libdir=lib no-docs no-tests >/dev/null && make -j"$nproc" >/dev/null && make install_sw >/dev/null)
+    (cd /tmp/ossl && ./Configure --prefix=/tmp/ossl-inst --libdir=lib no-docs no-tests $extra >/dev/null && make -j"$nproc" >/dev/null && make install_sw >/dev/null)
     cc -O1 -o drivers/openssl/driver drivers/openssl/driver.c -I/tmp/ossl-inst/include -L/tmp/ossl-inst/lib -lcrypto
     LD_LIBRARY_PATH=/tmp/ossl-inst/lib run "$stack" drivers/openssl/driver
     (cd probes/goclient && go build -o goclient .)
