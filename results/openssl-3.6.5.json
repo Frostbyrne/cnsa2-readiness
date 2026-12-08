@@ -9,7 +9,7 @@
   "version": "OpenSSL 3.6.5 29 Sep 2026"
  },
  "public": true,
- "seconds": 0.5,
+ "seconds": 0.7,
  "summary": {
   "lms.verify|LMS_SHA256_M24_H10/LMOTS_SHA256_N24_W2|pos": {
    "unsupported": 1

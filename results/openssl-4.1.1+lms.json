@@ -12,10 +12,10 @@
  "seconds": 0.4,
  "summary": {
   "lms.verify|LMS_SHA256_M24_H10/LMOTS_SHA256_N24_W2|pos": {
-   "unsupported": 1
+   "pass": 1
   },
   "lms.verify|LMS_SHA256_M24_H5/LMOTS_SHA256_N24_W1|pos": {
-   "unsupported": 1
+   "pass": 1
   },
   "mldsa.keygen|ML-DSA-44|pos": {
    "pass": 25
