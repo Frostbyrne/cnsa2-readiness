@@ -32,5 +32,9 @@ case "$stack" in
     v="${stack#wolfssl-}"
     JOBS="$nproc" bash ci/build_wolfssl.sh "v$v-stable" /tmp/wolfssl-inst
     LD_LIBRARY_PATH=/tmp/wolfssl-inst/lib run "$stack" drivers/wolfssl/driver ;;
+  boringssl-*)
+    JOBS="$nproc" bash ci/build_boringssl.sh "${stack#boringssl-}" /tmp/boringssl-build && run boringssl drivers/boringssl/driver ;;
+  awslc-*)
+    JOBS="$nproc" bash ci/build_awslc.sh "v${stack#awslc-}" /tmp/awslc-inst && LD_LIBRARY_PATH=/tmp/awslc-inst/lib run "$stack" drivers/awslc/driver ;;
   *) echo "unknown stack $stack"; exit 1 ;;
 esac

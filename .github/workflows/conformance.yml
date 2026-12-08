@@ -19,7 +19,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        stack: ${{ fromJSON(inputs.stacks != '' && inputs.stacks || '["openssl-3.5.10","openssl-3.6.5","openssl-4.1.1","go-stable","rustcrypto","pyca","dotnet","openssh-10_6_P2","wolfssl-5.9.4"]') }}
+        stack: ${{ fromJSON(inputs.stacks != '' && inputs.stacks || '["openssl-3.5.10","openssl-3.6.5","openssl-4.1.1","go-stable","rustcrypto","pyca","dotnet","openssh-10_6_P2","wolfssl-5.9.4","boringssl-8db510aeb711a9bf5ba2fe467dbb2fcf0a6f24ca","awslc-5.16.0"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

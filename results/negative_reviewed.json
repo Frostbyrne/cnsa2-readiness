@@ -22,5 +22,13 @@
  "wolfssl-5.9.4": {
   "text": "195 negative cases run privately on wolfSSL 5.9.4: all handled correctly (invalid keys, ML-DSA and LMS signatures rejected; implicit rejection correct)",
   "tested_version": "5.9.4 (v5.9.4-stable: --enable-mlkem --enable-mldsa=yes,no-ctx --enable-lms=yes,sha256-192 --enable-xmss --enable-sha3 --enable-shake128 --enable-shake256 --disable-examples --disable-crypttests --disable-benchmark --disable-jobserver)"
+ },
+ "boringssl": {
+  "text": "82 negative cases run privately on BoringSSL 8db510aeb711a9bf5ba2fe467dbb2fcf0a6f24ca (BORINGSSL_API_VERSION 45): all handled correctly; 113 not exposed by the API",
+  "tested_version": "BoringSSL 8db510aeb711a9bf5ba2fe467dbb2fcf0a6f24ca (BORINGSSL_API_VERSION 45)"
+ },
+ "awslc-5.16.0": {
+  "text": "117 negative cases run privately on AWS-LC 5.16.0 (v5.16.0): all handled correctly; 78 not exposed by the API",
+  "tested_version": "AWS-LC 5.16.0 (v5.16.0)"
  }
 }
