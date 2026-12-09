@@ -47,7 +47,7 @@ def main():
     for f in sorted(glob.glob(os.path.join(ROOT, 'results', '*.json'))):
         if f.endswith('.private.json') or f.endswith('negative_reviewed.json') or f.endswith('differential.json'):
             continue
-        if os.path.basename(f).startswith('firmware-'):
+        if os.path.basename(f).startswith(('firmware-', 'exposure')):
             continue
         if os.path.basename(f).startswith('protocols-'):
             protos.append(json.load(open(f))); continue
@@ -114,6 +114,7 @@ approved by anyone. What CNSA 2.0 requires, with quotes from NSA's documents: <a
 {ptable}
 {{DIFFERENTIAL}}
 {{FIRMWARE}}
+{{EXPOSURE}}
 <p><small>"variants not exposed": e.g. HashML-DSA (pre-hash) or a deterministic-randomness interface the library does not offer;
 these count against no one, they only bound what could be tested. Negative cases are run privately and published only after
 review or coordinated disclosure (<a href="https://github.com/Frostbyrne/cnsa2-readiness/blob/master/DISCLOSURE.md">policy</a>).
@@ -148,6 +149,19 @@ Produced by an AI agent (Anthropic Claude) on behalf of the repository owner.</s
     ftab = ('<h2>Firmware / software signing (CNSA 2.0: LMS or XMSS single-tree, or ML-DSA-87)</h2><table><tr><th>stack</th><th>LMS</th><th>XMSS</th><th>ML-DSA-87</th><th>real sign+verify round trip</th></tr>'
             + ''.join(frows) + '</table><p><small>Checked by building and running where possible (scripts in <a href="https://github.com/Frostbyrne/cnsa2-readiness/tree/master/probes/firmware">probes/firmware/</a>); otherwise from the release source. No verifier accepted a tampered signature.</small></p>') if frows else ''
     page = page.replace('{FIRMWARE}', ftab)
+    etab = ''
+    ep = os.path.join(ROOT, 'results', 'exposure', 'exposure.json')
+    if os.path.exists(ep):
+        E = json.load(open(ep)); rws = []
+        for eco, v in E['summary'].items():
+            g = lambda k: v.get(k, {}).get('pct', '–') if isinstance(v.get(k), dict) else '–'
+            fam = ', '.join(f'{f} {d["n"]}' for f, d in v.get('by_family_code_or_direct_dep', {}).items() if d.get('n'))
+            rws.append(f'<tr><th>{html.escape(eco)}</th><td>{v.get("scanned_ok")}/{v.get("listed")}</td><td>{html.escape(v.get("evidence_level", ""))}</td>'
+                       f'<td>{g("any_classical_pk_code_or_direct_dep")}%</td><td>{g("any_classical_pk_incl_protocols")}%</td><td>{g("key_cert_material")}%</td><td>{html.escape(fam) or "–"}</td></tr>')
+        etab = ('<h2>Open-source post-quantum exposure map (top packages per ecosystem)</h2><p>Where quantum-vulnerable public-key cryptography (RSA, ECDSA/ECDH/EdDSA/X25519, DH, DSA) appears in the 100 most-depended-on packages of each ecosystem, using existing tools: PQCA sonar-cryptography (CBOMkit), cbomkit-theia, Go import analysis, and dependency-level evidence for npm and crates.io. Replacement path under CNSA 2.0: ML-KEM-1024 for key establishment, ML-DSA-87 for signatures, LMS/XMSS for firmware signing. '
+                '<b>Static analysis has false positives and negatives</b> (the source scanner found 7 of 12 known-positive control packages), usage is not a vulnerability, and shares are not comparable across ecosystems. Data: <a href="https://github.com/Frostbyrne/cnsa2-readiness/tree/master/results/exposure">results/exposure/</a> (JSON + CSV, per package).</p>'
+                '<table><tr><th>ecosystem</th><th>scanned</th><th>evidence level</th><th>classical PK in code / direct dep</th><th>incl. protocol stacks (TLS, X.509, JOSE…)</th><th>ships key/cert files</th><th>families (direct)</th></tr>' + ''.join(rws) + '</table>')
+    page = page.replace('{EXPOSURE}', etab)
     os.makedirs(os.path.join(ROOT, 'docs'), exist_ok=True)
     open(os.path.join(ROOT, 'docs', 'index.html'), 'w').write(page)
     print('site rows:', len(rows))
