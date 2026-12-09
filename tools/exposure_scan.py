@@ -172,6 +172,8 @@ def fetch(eco, name, dest):
         if not pick:
             raise RuntimeError("no files for latest release")
         info.update(version=v, url=pick["url"], kind=pick["packagetype"], filename=pick["filename"])
+        rd = [r for r in (d["info"].get("requires_dist") or []) if "extra ==" not in r.replace('"', "'").replace("extra==", "extra ==")]
+        info["direct_deps"] = sorted({re.split(r"[\s;<>=!~\[(]", r.strip(), 1)[0].lower().replace("_", "-") for r in rd})
     elif eco == "npm":
         d = http(f"https://registry.npmjs.org/{name.replace('/', '%2F')}/latest")
         info.update(version=d["version"], url=d["dist"]["tarball"], kind="npm-tarball",
@@ -343,15 +345,26 @@ def depsdev(eco, name, version):
         d = http(f"https://api.deps.dev/v3/systems/{sysn}/packages/{q}/versions/{urllib.parse.quote(version, safe='')}:dependencies")
         res["version"] = version
     except Exception:
+        # deps.dev lags for fresh releases: fall back to the newest versions that have a resolved graph
+        d = None
         try:
             p = http(f"https://api.deps.dev/v3/systems/{sysn}/packages/{q}")
-            dv = [x["versionKey"]["version"] for x in p.get("versions", []) if x.get("isDefault")]
-            if not dv:
-                raise RuntimeError("no default version")
-            d = http(f"https://api.deps.dev/v3/systems/{sysn}/packages/{q}/versions/{urllib.parse.quote(dv[0], safe='')}:dependencies")
-            res["version"] = dv[0]
+            vs = sorted(p.get("versions", []), key=lambda x: x.get("publishedAt") or "", reverse=True)
+            for x in vs[:30]:
+                v2 = x["versionKey"]["version"]
+                if v2 == version:
+                    continue
+                try:
+                    d = http(f"https://api.deps.dev/v3/systems/{sysn}/packages/{q}/versions/{urllib.parse.quote(v2, safe='')}:dependencies", tries=1)
+                    res["version"] = v2
+                    break
+                except Exception:
+                    continue
         except Exception as e:
             res["status"] = "unavailable: " + str(e)[:120]
+            return res, None
+        if d is None:
+            res["status"] = "unavailable: no resolved graph for recent versions"
             return res, None
     nodes = d.get("nodes") or []
     direct = [n["versionKey"]["name"] for n in nodes if n.get("relation") == "DIRECT"]
