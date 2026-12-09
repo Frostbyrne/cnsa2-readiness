@@ -229,7 +229,16 @@ def fetch(eco, name, dest):
     fn = info["filename"]
     if eco == "crates":
         fn += ".tar.gz"
-    unpack(blob, fn, os.path.join(dest, "src"))
+    if eco == "maven":
+        # lay the sources out as a Maven module (pom.xml + src/main/java), the layout the Java indexer expects
+        unpack(blob, fn, os.path.join(dest, "src", "src", "main", "java"))
+        try:
+            pom = http(info["url"].replace("-sources.jar", ".pom"), raw=True, accept="*/*")
+            open(os.path.join(dest, "src", "pom.xml"), "wb").write(pom)
+        except Exception:
+            pass
+    else:
+        unpack(blob, fn, os.path.join(dest, "src"))
     return info
 
 
@@ -268,8 +277,13 @@ def sonar(eco, pkgdir, tag):
     cmd = ["docker", "run", "--rm", "--name", f"cbk-{tag}", "-v", f"{src}:/ws", "-v", f"{out}:/out",
            "-e", "GITHUB_WORKSPACE=/ws", "-e", "GITHUB_OUTPUT=/out/gh_output", "-e", "CBOMKIT_OUTPUT_DIR=/out",
            "-e", f"CBOMKIT_LANGUAGES={lang}", "-e", "CBOMKIT_GENERATE_MODULE_CBOMS=false",
-           "-e", "CBOMKIT_JAVA_REQUIRE_BUILD=false", os.environ["CBOMKIT_IMAGE"],
-           "java", "-Xmx5g", "-jar", "/cbomkit-action/CBOMkit-action.jar"]
+           "-e", "CBOMKIT_JAVA_REQUIRE_BUILD=false"]
+    cp = "/cbomkit-action/CBOMkit-action.jar"
+    if os.environ.get("SLF4J_SIMPLE"):  # the action jar ships no SLF4J provider; add one so its log is visible
+        cmd += ["-v", f"{os.environ['SLF4J_SIMPLE']}:/extra/slf4j-simple.jar:ro"]
+        cp += ":/extra/slf4j-simple.jar"
+    cmd += [os.environ["CBOMKIT_IMAGE"], "java", "-Xmx5g", "-Dorg.slf4j.simpleLogger.defaultLogLevel=info",
+            "-cp", cp, "org.pqca.Main"]
     rc, so, se, dt = run(cmd, int(os.environ.get("SONAR_TIMEOUT", "300")))
     if rc == "timeout":
         subprocess.run(["docker", "kill", f"cbk-{tag}"], capture_output=True)

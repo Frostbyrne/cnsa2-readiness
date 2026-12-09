@@ -50,6 +50,8 @@ jobs:
         run: |
           timeout 300 docker pull "$CBOMKIT_IMAGE"
           echo "CBOMKIT_DIGEST=$(docker inspect --format '{{index .RepoDigests 0}}' "$CBOMKIT_IMAGE")" >> "$GITHUB_ENV"
+          curl -fsSL -o "$RUNNER_TEMP/slf4j-simple.jar" https://maven-central.storage-download.googleapis.com/maven2/org/slf4j/slf4j-simple/2.0.17/slf4j-simple-2.0.17.jar
+          echo "SLF4J_SIMPLE=$RUNNER_TEMP/slf4j-simple.jar" >> "$GITHUB_ENV"
       - name: scan shard
         env:
           SONAR_TIMEOUT: '300'
