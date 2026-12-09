@@ -37,6 +37,8 @@ def http(url, raw=False, tries=3, accept="application/json"):
         except urllib.error.HTTPError as e:
             if e.code in (404, 410) or i == tries - 1:
                 raise
+            if e.code == 429:
+                time.sleep(min(60, int(e.headers.get("Retry-After") or 20)))
         except Exception:
             if i == tries - 1:
                 raise
@@ -191,8 +193,15 @@ def fetch(eco, name, dest):
             pass
     elif eco == "maven":
         g, a = name.split(":")
-        base = f"https://repo1.maven.org/maven2/{g.replace('.', '/')}/{a}"
-        meta = http(base + "/maven-metadata.xml", raw=True).decode()
+        # Google's Maven Central mirror first (repo1 rate-limits CI runners), repo1 as fallback
+        for host in ("https://maven-central.storage-download.googleapis.com/maven2", "https://repo1.maven.org/maven2"):
+            base = f"{host}/{g.replace('.', '/')}/{a}"
+            try:
+                meta = http(base + "/maven-metadata.xml", raw=True).decode()
+                break
+            except Exception:
+                if host.startswith("https://repo1"):
+                    raise
         allv = re.findall(r"<version>([^<]+)</version>", meta)
         pre = re.compile(r"(alpha|beta|rc|cr|snap|milestone|preview|pre|dev|ea|incubat)[-.]?\d*|[.-]m\d+$|-b\d+$", re.I)
         stable = [x for x in allv if not pre.search(x)]
