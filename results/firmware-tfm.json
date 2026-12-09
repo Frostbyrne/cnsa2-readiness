@@ -1,0 +1,55 @@
+{
+ "stack": "tfm",
+ "version": "TF-Mv2.3.1 (pins MCUboot v2.4.0, TF-PSA-Crypto v1.1.1)",
+ "algorithms": {
+  "LMS": "BL1_2 -> BL2 verification: LMS_SHA256_M32_H10/LMOTS_SHA256_N32_W8 via Mbed TLS (TFM_BL1_2_CM/DM_SIGNING_ALG default \"LMS\"; BL1 used on RSE/Corstone platforms); BL2 (MCUboot) -> runtime images: no",
+  "XMSS": "no",
+  "ML-DSA-87": "no"
+ },
+ "evidence": [
+  {
+   "source": "TF-Mv2.3.1 config/config_base.cmake",
+   "out": "38:set(TF_PSA_CRYPTO_VERSION               \"v1.1.1\"    CACHE STRING    \"The version of TF-PSA-Crypto to use\")\n43:set(MCUBOOT_VERSION                     \"v2.4.0\"     CACHE STRING   \"The version of MCUboot to use\")"
+  },
+  {
+   "source": "TF-Mv2.3.1 bl1/config/bl1_config_default.cmake",
+   "out": "18:set(TFM_BL1_2_CM_SIGNING_ALG           \"LMS\"       CACHE STRING \"Algorithm to use for BL2 signing\")\n19:if (TFM_BL1_2_CM_SIGNING_ALG STREQUAL \"LMS\")\n26:set(TFM_BL1_2_DM_SIGNING_ALG           \"LMS\"       CACHE STRING \"Algorithm to use for BL2 signing\")\n27:if (TFM_BL1_2_DM_SIGNING_ALG STREQUAL \"LMS\")\n51:if (TFM_BL1_2_CM_SIGNING_ALG STREQUAL \"LMS\")\n52:    set(TFM_BL1_2_ENABLE_LMS                ON          CACHE BOOL      \"Enable ECDSA crypto for BL2 verification\")\n57:if (TFM_BL1_2_DM_SIGNING_ALG STREQUAL \"LMS\")\n58:    set(TFM_BL1_2_ENABLE_LMS                ON          CACHE BOOL      \"Enable ECDSA crypto for BL2 verification\")\n63:set(TFM_BL1_2_ENABLE_LMS                OFF         CACHE BOOL      \"Enable ECDSA crypto for BL2 verification\")"
+  },
+  {
+   "source": "TF-Mv2.3.1 bl1/bl1_1/shared_lib/pq_crypto/pq_crypto_psa.c",
+   "out": "22:    mbedtls_lms_public_t ctx;\n24:    mbedtls_lms_public_init(&ctx);\n26:    rc = mbedtls_lms_import_public_key(&ctx, key, key_size);\n33:    rc = mbedtls_lms_verify(&ctx, data, data_length, signature, signature_length);\n37:    mbedtls_lms_public_free(&ctx);"
+  },
+  {
+   "source": "TF-Mv2.3.1 bl1/bl1_2/CMakeLists.txt",
+   "out": "123:                COMMAND hsslms\n125:                    --levels 1 --lms 10 --lmots 8 --alg sha256 --trunc 32"
+  },
+  {
+   "source": "TF-Mv2.3.1 platform/ext/target/arm/mps4/common/check_config.cmake",
+   "out": "12:tfm_invalid_config(NOT TFM_BL1_2_CM_SIGNING_ALG STREQUAL \"LMS\")"
+  },
+  {
+   "source": "TF-Mv2.3.1: grep -rniE \"ml.?dsa|mldsa|dilithium|xmss\" (*.c *.h *.cmake *.py)",
+   "out": "./interface/include/psa/crypto_struct.h:166: * ML-DSA sign/verify).\n./interface/include/psa/crypto_struct.h:168:#if defined(TF_PSA_CRYPTO_PQCP_MLDSA_ENABLED)\n./platform/ext/target/nxp/frdmmcxa577/Native_Driver/drivers/romapi/nboot/fsl_nboot.h:78:#define kNBOOT_RootKey_MlDsa_87            (0x0000FD03u)\n./platform/ext/target/nxp/frdmmcxa577/Native_Driver/drivers/romapi/nboot/fsl_nboot.h:79:#define kNBOOT_RootKey_Ecdsa_P384_MlDsa_87 (0x0000FD04u)\n./platform/ext/target/nxp/frdmmcxa577/Native_Driver/drivers/romapi/nboot/fsl_nboot.h:180:                                                /*!< In case of kNBOOT_RootKey_MlDsa_87, sock_rkh[0..11] are used */\n./platform/ext/target/nxp/frdmmcxa577/Native_Driver/drivers/romapi/nboot/fsl_nboot.h:184:                                                  /*!< In case of kNBOOT_RootKey_MlDsa_87, sock_rkh[0..11] are used */"
+  },
+  {
+   "source": "BL2",
+   "out": "TF-M BL2 is MCUboot (MCUBOOT_VERSION v2.4.0): RSA/ECDSA/Ed25519 only, see results/firmware-mcuboot.json"
+  },
+  {
+   "cmd": "hsslms genkey rotpk --levels 1 --lms 10 --lmots 8 --alg sha256 --trunc 32   (as in bl1/bl1_2/CMakeLists.txt)",
+   "rc": 0,
+   "out": ""
+  },
+  {
+   "cmd": "python: tfm_tools.sign_data.sign_data(bl2.bin, \"rotpk.prv\", \"LMS\"); get_pubkey(...)",
+   "rc": 0,
+   "out": "\n... (1 more lines)"
+  },
+  {
+   "cmd": "drivers/mbedtls/driver lms.verify (mbedtls_lms_import_public_key + mbedtls_lms_verify, as BL1_2 pq_crypto_verify)",
+   "out": "{\"pk_len\": 56, \"sig_len\": 1452, \"id\": \"tfm-sign_data->mbedtls_lms_verify\", \"status\": \"ok\", \"accepted\": true}"
+  }
+ ],
+ "roundtrip": true,
+ "notes": "BL1_2 LMS path round-tripped with TF-M tooling + Mbed TLS verifier; no SHA-256/192. bl1.rst says LMS signatures are 1912 bytes; the H10/W8 signature produced is 1452 bytes."
+}

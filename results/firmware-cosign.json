@@ -1,0 +1,64 @@
+{
+ "stack": "cosign",
+ "version": "cosign v3.1.6 (sigstore v1.11.4, sigstore-go v1.4.1)",
+ "algorithms": {
+  "LMS": "no (protobuf-specs defines LMS_SHA256 but nothing implements it)",
+  "XMSS": "no",
+  "ML-DSA-87": "verify only: verify-blob --key accepts an ML-DSA-87 public key (Go crypto/mldsa); signing NOT possible from the CLI (import-key-pair rejects ML-DSA PKCS#8, sign-blob --signing-algorithm offers only ECDSA/RSA)"
+ },
+ "evidence": [
+  {
+   "cmd": "cosign version",
+   "out": "GitVersion:    v3.1.6\nGitCommit:     252f10a80ba871152a12e5ee324ad1e02c85d079\nGoVersion:     go1.27.3"
+  },
+  {
+   "cmd": "cosign sign-blob --help | grep -A1 signing-algorithm",
+   "out": "signing algorithm to use for signing/hashing (allowed ecdsa-sha2-256-nistp256, ecdsa-sha2-384-nistp384, ecdsa-sha2-512-nistp521, rsa-sign-pkcs1-2048-sha256, rsa-sign-pkcs1-3072-sha256, rsa-sign-pkcs1-4096-sha256)"
+  },
+  {
+   "source": "cosign v3.1.6 pkg/cosign/keys.go (import-key-pair PKCS#8 type switch)",
+   "out": "185:\t\tcase ed25519.PrivateKey:\n186-\t\t\tif err = goodkey.ValidatePubKey(k.Public()); err != nil {\n187-\t\t\t\treturn nil, fmt.Errorf(\"error validating ed25519 key: %w\", err)\n188-\t\t\t}\n(only *rsa.PrivateKey, *ecdsa.PrivateKey, ed25519.PrivateKey accepted; default: \"unexpected private key\")"
+  },
+  {
+   "source": "cosign v3.1.6 go.mod",
+   "out": "36:\tgithub.com/sigstore/protobuf-specs v0.5.3-0.20261112181914-a84bc5ff572a\n39:\tgithub.com/sigstore/sigstore v1.11.4\n40:\tgithub.com/sigstore/sigstore-go v1.4.1"
+  },
+  {
+   "source": "sigstore/sigstore v1.11.4 pkg/signature/algorithm_registry.go:208-210",
+   "out": "{PublicKeyDetails_ML_DSA_44/65/87, MLDSA, ..., mldsa.MLDSA87(), \"mldsa-87\"} (Go crypto/mldsa); protobuf-specs: ML_DSA_87 = 22 (\"experimental\"), LMS_SHA256 = 14; sigstore-go v1.4.1 pkg/sign/mldsa.go: ephemeral keypair is ML-DSA-44 only"
+  },
+  {
+   "cmd": "openssl genpkey -algorithm ML-DSA-87 -out k.pem",
+   "rc": 0,
+   "out": ""
+  },
+  {
+   "cmd": "cosign import-key-pair --key k.pem  (OpenSSL default seed+expanded ML-DSA-87 PKCS#8)",
+   "rc": 1,
+   "out": "Error: error parsing pkcs #8 private key\nerror during command execution: error parsing pkcs #8 private key"
+  },
+  {
+   "cmd": "cosign import-key-pair --key k-seed.pem  (seed-only ML-DSA-87 PKCS#8)",
+   "rc": 1,
+   "out": "Error: unexpected private key\nerror during command execution: unexpected private key"
+  },
+  {
+   "cmd": "cosign sign-blob --key k-seed.pem --tlog-upload=false --use-signing-config=false --bundle fw.bundle -y fw.bin",
+   "rc": 1,
+   "out": "Flag --tlog-upload has been deprecated, prefer using a --signing-config file with no transparency log services\nFlag --use-signing-config has been deprecated, an offline signing flag will be added in the future; TUF will continue to provide a signing config by default if one is not provided manually\nError: signing /home/frost/cnsa2-readiness/.build/fw-cosign/fw.bin: getting keypair and token: getting signer: reading key: unsupported pem type: PRIVATE KEY\nerror during command execution: signing /home/frost/cnsa2-readiness/.build/fw-cosign/fw.bin: getting keypair and token: getting signer: reading key: unsupported pem type: PRIVATE KEY"
+  },
+  {
+   "cmd": "openssl pkeyutl -sign -rawin -inkey k.pem -in fw.bin -out fw.sig   (pure ML-DSA-87, empty context)",
+   "rc": 0,
+   "out": ""
+  },
+  {
+   "cmd": "cosign verify-blob --key k.pub (ML-DSA-87 SPKI) --signature fw.sig.b64 --insecure-ignore-tlog=true fw.bin",
+   "rc": 0,
+   "out": "Flag --signature has been deprecated, please use --bundle to provide a signature\nWARNING: Skipping tlog verification is an insecure practice that lacks transparency and auditability verification for the blob.\nVerified OK"
+  }
+ ],
+ "roundtrip": false,
+ "notes": "import-key-pair ok: {'k.pem': False, 'k-seed.pem': False}; sign-blob ok: False; cross-stack verify (OpenSSL-signed ML-DSA-87): True. roundtrip=false because cosign cannot produce the ML-DSA-87 signature itself.",
+ "verify_only_ok": true
+}

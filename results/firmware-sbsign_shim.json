@@ -1,0 +1,44 @@
+{
+ "stack": "sbsign_shim",
+ "version": "sbsigntools git db731f0 2026-04-30 (OpenSSL 3.6.3); shim 16.1",
+ "algorithms": {
+  "LMS": "no",
+  "XMSS": "no",
+  "ML-DSA-87": "no: sbsign fails with an ML-DSA-87 key (\"PKCS7_SIGNER_INFO_set: signing not supported for this key type\"); shim verifies Authenticode with a bundled OpenSSL 1.0.2k-based Cryptlib (no ML-DSA); UEFI db/Authenticode has no PQ profile"
+ },
+ "evidence": [
+  {
+   "cmd": "openssl version",
+   "out": "OpenSSL 3.6.3 9 Jun 2026 (Library: OpenSSL 3.6.3 9 Jun 2026)"
+  },
+  {
+   "source": "sbsigntools db731f0 2026-04-30 src/sbsign.c, src/idc.c (legacy PKCS7_* API, not CMS)",
+   "out": "src/sbsign.c:264:\tPKCS7_SIGNER_INFO *si = PKCS7_sign_add_signer(p7, cert,"
+  },
+  {
+   "cmd": "sbsign --key rsa.key --cert rsa.crt --output rsa.efi systemd-bootx64.efi",
+   "rc": 0,
+   "out": "Signing Unsigned original image"
+  },
+  {
+   "cmd": "sbverify --cert rsa.crt rsa.efi",
+   "rc": 0,
+   "out": "Signature verification OK"
+  },
+  {
+   "cmd": "sbsign --key mldsa87.key --cert mldsa87.crt --output mldsa87.efi systemd-bootx64.efi",
+   "rc": 1,
+   "out": "error in key/certificate chain\n805BB30F1C7F0000:error:10800094:PKCS7 routines:PKCS7_SIGNER_INFO_set:signing not supported for this key type:crypto/pkcs7/pk7_lib.c:392:\n805BB30F1C7F0000:error:1080007C:PKCS7 routines:PKCS7_sign_add_signer:pkcs7 add signature error:crypto/pkcs7/pk7_smime.c:129:"
+  },
+  {
+   "source": "shim 16.1 Cryptlib/Include/openssl/opensslv.h",
+   "out": "35:#  define OPENSSL_VERSION_TEXT    \"OpenSSL 1.0.2k-fips  26 Jan 2017\"\n37:#  define OPENSSL_VERSION_TEXT    \"OpenSSL 1.0.2k  26 Jan 2017\"\n39:# define OPENSSL_VERSION_PTEXT   \" part of \" OPENSSL_VERSION_TEXT"
+  },
+  {
+   "source": "shim 16.1: grep -rniE \"ml.?dsa|mldsa|dilithium|lms|xmss\"",
+   "out": "(no matches)"
+  }
+ ],
+ "roundtrip": false,
+ "notes": "results: {'sign_rsa': True, 'verify_rsa': True, 'sign_mldsa87': False} (RSA-2048 control signs and verifies)."
+}

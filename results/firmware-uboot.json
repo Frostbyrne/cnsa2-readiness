@@ -1,0 +1,60 @@
+{
+ "stack": "uboot",
+ "version": "U-Boot v2027.01-rc4 (mkimage / FIT verified boot)",
+ "algorithms": {
+  "LMS": "no (FIT signature algos: rsa2048/3072/4096, ecdsa256/384/521, secp521r1; bundled Mbed TLS has lms.c but it is not wired to FIT)",
+  "XMSS": "no",
+  "ML-DSA-87": "no for FIT; libavb (Android Verified Boot) knows AVB_ALGORITHM_TYPE_MLDSA87 but the bundled verify backend is a stub that always fails"
+ },
+ "evidence": [
+  {
+   "cmd": "/home/frost/cnsa2-readiness/.build/uboot-build/tools/mkimage -V",
+   "rc": 0,
+   "out": "mkimage version 2027.01-rc4"
+  },
+  {
+   "source": "u-boot v2027.01-rc4 tools/image-sig-host.c (checksum/crypto/padding algo tables)",
+   "out": "17:\t\t.name = \"sha1\",\n25:\t\t.name = \"sha256\",\n33:\t\t.name = \"sha384\",\n41:\t\t.name = \"sha512\",\n52:\t\t.name = \"rsa2048\",\n59:\t\t.name = \"rsa3072\",\n66:\t\t.name = \"rsa4096\",\n73:\t\t.name = \"ecdsa256\",\n80:\t\t.name = \"ecdsa384\",\n87:\t\t.name = \"ecdsa521\",\n94:\t\t.name = \"secp521r1\",\n104:\t\t.name = \"pkcs-1.5\",\n108:\t\t.name = \"pss\","
+  },
+  {
+   "source": "u-boot v2027.01-rc4: grep -rniE \"lms|xmss|ml.?dsa|mldsa|dilithium\" (*.c *.h Kconfig, excluding lib/mbedtls, lib/libavb)",
+   "out": "./arch/sh/include/asm/cpu_sh7722.h:693:#define MLDSA1R     0xFE940430\n./arch/sh/include/asm/cpu_sh7722.h:694:#define MLDSA2R     0xFE940434\n./drivers/net/mvpp2.c:344:/* LMS registers */"
+  },
+  {
+   "source": "u-boot v2027.01-rc4 lib/libavb/crypto/mldsa_impl.c (Android Verified Boot, not FIT)",
+   "out": "22:  avb_error(\"ML-DSA prehashing not implemented.\\n\");\n38:  avb_error(\"ML-DSA prehashing not implemented.\\n\");\n55:  avb_error(\"ML-DSA verification not implemented.\\n\");\n(AVB_ALGORITHM_TYPE_MLDSA65/87 exist in avb_crypto.h but the bundled backend is a stub that always fails, same as AOSP external/avb default)"
+  },
+  {
+   "cmd": "mkimage -f ecdsa384.its -k keys ecdsa384.itb   (signature-1 algo = \"sha256,ecdsa384\")",
+   "rc": 0,
+   "out": "FIT description: CNSA2 readiness test FIT\nCreated:         Tue Dec  8 18:02:27 2026\n Image 0 (fw-1)\n  Description:  test firmware\n  Created:      Tue Dec  8 18:02:27 2026\n  Type:         Firmware\n  Compression:  uncompressed\n  Data Size:    4133 Bytes = 4.04 KiB = 0.00 MiB\n... (17 more lines)"
+  },
+  {
+   "cmd": "mkimage -f mldsa87.its -k keys mldsa87.itb   (signature-1 algo = \"sha256,mldsa87\")",
+   "rc": 1,
+   "out": "Warning: configuration 'conf-1/signature-1': 'sign-images' is ignored; all referenced images will be signed\nUnsupported signature algorithm (sha256,mldsa87) for 'signature-1' signature node in 'conf-1' image node\n/home/frost/cnsa2-readiness/.build/uboot-build/tools/mkimage Can't add hashes to FIT blob: -1\nError: Bad parameters for FIT image type\nUsage: /home/frost/cnsa2-readiness/.build/uboot-build/tools/mkimage [-T type] -l image\n          -l ==> list image header information\n          -T ==> parse image file as 'type'\n          -q ==> quiet\n... (40 more lines)"
+  },
+  {
+   "cmd": "mkimage -f ml-dsa-87.its -k keys ml-dsa-87.itb   (signature-1 algo = \"sha256,ml-dsa-87\")",
+   "rc": 1,
+   "out": "Warning: configuration 'conf-1/signature-1': 'sign-images' is ignored; all referenced images will be signed\nUnsupported signature algorithm (sha256,ml-dsa-87) for 'signature-1' signature node in 'conf-1' image node\n/home/frost/cnsa2-readiness/.build/uboot-build/tools/mkimage Can't add hashes to FIT blob: -1\nError: Bad parameters for FIT image type\nUsage: /home/frost/cnsa2-readiness/.build/uboot-build/tools/mkimage [-T type] -l image\n          -l ==> list image header information\n          -T ==> parse image file as 'type'\n          -q ==> quiet\n... (40 more lines)"
+  },
+  {
+   "cmd": "mkimage -f lms.its -k keys lms.itb   (signature-1 algo = \"sha256,lms\")",
+   "rc": 1,
+   "out": "Warning: configuration 'conf-1/signature-1': 'sign-images' is ignored; all referenced images will be signed\nUnsupported signature algorithm (sha256,lms) for 'signature-1' signature node in 'conf-1' image node\n/home/frost/cnsa2-readiness/.build/uboot-build/tools/mkimage Can't add hashes to FIT blob: -1\nError: Bad parameters for FIT image type\nUsage: /home/frost/cnsa2-readiness/.build/uboot-build/tools/mkimage [-T type] -l image\n          -l ==> list image header information\n          -T ==> parse image file as 'type'\n          -q ==> quiet\n... (40 more lines)"
+  },
+  {
+   "cmd": "mkimage -f xmss.its -k keys xmss.itb   (signature-1 algo = \"sha256,xmss\")",
+   "rc": 1,
+   "out": "Warning: configuration 'conf-1/signature-1': 'sign-images' is ignored; all referenced images will be signed\nUnsupported signature algorithm (sha256,xmss) for 'signature-1' signature node in 'conf-1' image node\n/home/frost/cnsa2-readiness/.build/uboot-build/tools/mkimage Can't add hashes to FIT blob: -1\nError: Bad parameters for FIT image type\nUsage: /home/frost/cnsa2-readiness/.build/uboot-build/tools/mkimage [-T type] -l image\n          -l ==> list image header information\n          -T ==> parse image file as 'type'\n          -q ==> quiet\n... (40 more lines)"
+  },
+  {
+   "cmd": "fit_check_sign -f ecdsa384.itb -k ctl.dtb (control: classical ECDSA P-384)",
+   "rc": 0,
+   "out": "Verifying Hash Integrity for node 'conf-1'... Verified OK, loading images\n## Loading kernel (any) from FIT Image at 7fea1b6a0000 ...\n   Using 'conf-1' configuration\n   Verifying Hash Integrity ... \nOK\n\nCould not find subimage node type 'kernel'\n## Loading fdt (any) from FIT Image at 7fea1b6a0000 ...\n   Using 'conf-1' configuration\n   Verifying Hash Integrity ... \nOK\n\n... (8 more lines)"
+  }
+ ],
+ "roundtrip": false,
+ "notes": "mkimage sign results (True = signed): {'ecdsa384': True, 'mldsa87': False, 'ml-dsa-87': False, 'lms': False, 'xmss': False, 'ecdsa384_fit_check_sign': True}. No PQ algorithm to round-trip; classical ECDSA-384 FIT control sign+verify works."
+}

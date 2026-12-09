@@ -1,0 +1,105 @@
+{
+ "stack": "mbedtls",
+ "version": "Mbed TLS 4.3.0 / TF-PSA-Crypto 1.3.0",
+ "algorithms": {
+  "LMS": "verify (MBEDTLS_LMS_C, default on) + experimental sign (MBEDTLS_LMS_PRIVATE); ONLY LMS_SHA256_M32_H10/LMOTS_SHA256_N32_W8 - no SHA-256/192 (all official ACVP LMS vectors, which are M24, are unsupported)",
+  "XMSS": "no",
+  "ML-DSA-87": "experimental, private driver-level API only (TF_PSA_CRYPTO_PQCP_MLDSA_ENABLED, mldsa-native): keygen-from-seed, deterministic pure sign, verify; empty context only; not reachable via psa_sign_message/psa_verify_message"
+ },
+ "evidence": [
+  {
+   "cmd": "cc drivers/mbedtls/driver.c (TF-PSA-Crypto 1.3.0, config +MBEDTLS_LMS_PRIVATE;TF_PSA_CRYPTO_PQCP_MLDSA_ENABLED;TF_PSA_CRYPTO_PQCP_MLDSA_87_ENABLED)",
+   "rc": 0,
+   "out": ""
+  },
+  {
+   "source": "tf-psa-crypto-1.3.0 include/mbedtls/lms.h:74-82",
+   "out": "MBEDTLS_LMS_SHA256_M32_H10 = 0x6 / MBEDTLS_LMOTS_SHA256_N32_W8 = 4 are the only LMS/LM-OTS types (no SHA-256/192, no SHAKE)"
+  },
+  {
+   "source": "tf-psa-crypto-1.3.0 include/psa/crypto_config.h (MBEDTLS_LMS_PRIVATE)",
+   "out": "\"Functions enabled by this option are experimental, and should not be used in production.\""
+  },
+  {
+   "source": "tf-psa-crypto-1.3.0 ChangeLog (1.3.0 Features)",
+   "out": "A limited subset of ML-DSA is available from the driver dispatch layer ... Only pureML-DSA-87 is supported for now. This interface is experimental ... ML-DSA is not yet exposed to applications."
+  },
+  {
+   "source": "drivers/pqcp/src/psa_crypto_mldsa.c tf_psa_crypto_mldsa_sign_setup",
+   "out": "hedged signing returns PSA_ERROR_NOT_SUPPORTED (\"not implemented yet\"); deterministic only; no context string"
+  },
+  {
+   "cmd": "nice -n 19 python3 harness/run.py --public --lib tfpsa-crypto-1.3.0 --cmd drivers/mbedtls/driver --ops lms.verify,mldsa.keygen,mldsa.sign,mldsa.verify",
+   "rc": 0,
+   "out": "tfpsa-crypto-1.3.0 1.3.0 (LMS_C +LMS_PRIVATE +PQCP_MLDSA_87(experimental))  (0.1 s)\n  lms.verify|LMS_SHA256_M24_H10/LMOTS_SHA256_N24_W2|pos {'unsupported': 1}\n  lms.verify|LMS_SHA256_M24_H5/LMOTS_SHA256_N24_W1|pos {'unsupported': 1}\n  mldsa.keygen|ML-DSA-44|pos               {'unsupported': 25}\n  mldsa.keygen|ML-DSA-65|pos               {'unsupported': 25}\n  mldsa.keygen|ML-DSA-87|pos               {'pass': 25}\n  mldsa.sign|ML-DSA-44|pos                 {'unsupported': 120}\n  mldsa.sign|ML-DSA-65|pos                 {'unsupported': 120}\n  mldsa.sign|ML-DSA-87|pos                 {'unsupported': 120}\n  mldsa.verify|ML-DSA-44|pos               {'unsupported': 12}\n  mldsa.verify|ML-DSA-65|pos               {'unsupported': 12}\n  mldsa.verify|ML-DSA-87|pos               {'unsupported': 12}"
+  },
+  {
+   "cmd": "wolf_lms_sign 7 (WC_LMS_PARM_L1_H10_W8) firmware.bin",
+   "rc": 0,
+   "out": "\n... (1 more lines)"
+  },
+  {
+   "cmd": "wolf_lms_sign 42 (WC_LMS_PARM_SHA256_192_L1_H10_W8) firmware.bin",
+   "rc": 0,
+   "out": "\n... (1 more lines)"
+  },
+  {
+   "cmd": "hash-sigs demo genkey hskey 10/8",
+   "rc": 0,
+   "out": "Parameter set being used: there are 1 levels of Merkle trees\nLevel 0: hash function = SHA-256; 10 level Merkle tree; Winternitz param 8\nMaximum of 10916 bytes of aux data\naux_len = 10916\nGenerating private key /home/frost/cnsa2-readiness/.build/fw-mbedtls-sch8ehdi/hskey.prv (will take a while)\nSuccess!\nWriting public key /home/frost/cnsa2-readiness/.build/fw-mbedtls-sch8ehdi/hskey.pub\nWriting aux data /home/frost/cnsa2-readiness/.build/fw-mbedtls-sch8ehdi/hskey.aux"
+  },
+  {
+   "cmd": "hash-sigs demo sign hskey firmware.bin",
+   "rc": 0,
+   "out": "Processing with aux data\nLoading private key\nLoaded private key\nSigning /home/frost/cnsa2-readiness/.build/fw-mbedtls-sch8ehdi/firmware.bin\n    signed (/home/frost/cnsa2-readiness/.build/fw-mbedtls-sch8ehdi/firmware.bin.sig)"
+  },
+  {
+   "cmd": "openssl genpkey -algorithm ML-DSA-87 -pkeyopt hexseed:2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a -out /home/frost/cnsa2-readiness/.build/fw-mbedtls-sch8ehdi/mldsa87.pem",
+   "rc": 0,
+   "out": ""
+  },
+  {
+   "cmd": "openssl pkeyutl -sign -rawin -inkey /home/frost/cnsa2-readiness/.build/fw-mbedtls-sch8ehdi/mldsa87.pem -in /home/frost/cnsa2-readiness/.build/fw-mbedtls-sch8ehdi/firmware.bin -out /home/frost/cnsa2-readiness/.build/fw-mbedtls-sch8ehdi/ossl.sig -pkeyopt deterministic:1",
+   "rc": 0,
+   "out": ""
+  },
+  {
+   "cmd": "drivers/mbedtls/driver <cross-stack lms.verify / mldsa.verify cases>",
+   "out": "{\"wolfssl->mbedtls LMS M32_H10_W8\": {\"status\": \"ok\", \"accepted\": true}, \"wolfssl->mbedtls LMS SHA256/192 M24_H10_W8\": {\"status\": \"unsupported\", \"detail\": \"LMS_SHA256_M24_H10/LMOTS_SHA256_N24_W8: Mbed TLS LMS implements only LMS_SHA256_M32_H10/LMOTS_SHA256_N32_W8\"}, \"hash-sigs->mbedtls LMS M32_H10_W8\": {\"status\": \"ok\", \"accepted\": true}, \"openssl->mbedtls ML-DSA-87\": {\"status\": \"ok\", \"accepted\": true}}"
+  },
+  {
+   "cmd": "mbedtls_lms_sign firmware.bin",
+   "rc": 0,
+   "out": "\n... (1 more lines)"
+  },
+  {
+   "cmd": "drivers/wolfssl/driver <mbedtls-made LMS signature>",
+   "out": "{\"id\": \"mbedtls->wolfssl LMS M32_H10_W8\", \"status\": \"ok\", \"accepted\": true}"
+  },
+  {
+   "cmd": "hash-sigs demo verify (Mbed TLS-made signature)",
+   "rc": 0,
+   "out": "Verifying /home/frost/cnsa2-readiness/.build/fw-mbedtls-sch8ehdi/firmware.bin\n    Signature verified"
+  },
+  {
+   "cmd": "openssl pkeyutl -verify -rawin (ML-DSA-87 signature made by TF-PSA-Crypto)",
+   "rc": 0,
+   "out": "Signature Verified Successfully"
+  },
+  {
+   "roundtrips": {
+    "wolfssl->mbedtls LMS M32_H10_W8": true,
+    "wolfssl->mbedtls LMS SHA256/192 M24_H10_W8": "unsupported",
+    "hash-sigs->mbedtls LMS M32_H10_W8": true,
+    "openssl->mbedtls ML-DSA-87": true,
+    "mbedtls->wolfssl LMS M32_H10_W8": true,
+    "mbedtls->hash-sigs LMS M32_H10_W8": true,
+    "mbedtls ML-DSA-87 pk == openssl pk (same seed)": true,
+    "mbedtls ML-DSA-87 deterministic sig == openssl deterministic sig": true,
+    "mbedtls->openssl ML-DSA-87": true
+   }
+  }
+ ],
+ "roundtrip": true,
+ "notes": "round trips: {\"wolfssl->mbedtls LMS M32_H10_W8\": true, \"wolfssl->mbedtls LMS SHA256/192 M24_H10_W8\": \"unsupported\", \"hash-sigs->mbedtls LMS M32_H10_W8\": true, \"openssl->mbedtls ML-DSA-87\": true, \"mbedtls->wolfssl LMS M32_H10_W8\": true, \"mbedtls->hash-sigs LMS M32_H10_W8\": true, \"mbedtls ML-DSA-87 pk == openssl pk (same seed)\": true, \"mbedtls ML-DSA-87 deterministic sig == openssl deterministic sig\": true, \"mbedtls->openssl ML-DSA-87\": true}"
+}

@@ -1,0 +1,58 @@
+{
+ "stack": "tfa",
+ "version": "TF-A v2.16.0 (+ master @ 87cc23006627 source scan)",
+ "algorithms": {
+  "LMS": "no",
+  "XMSS": "no",
+  "ML-DSA-87": "no (cert_create key algs: rsa, ecdsa, ecdsa-brainpool-regular/-twisted; auth module TF_MBEDTLS_KEY_ALG: rsa, ecdsa, rsa+ecdsa)"
+ },
+ "evidence": [
+  {
+   "source": "TF-A v2.16.0: grep -rniE \"mldsa|ml_dsa|ml-dsa|dilithium|xmss|MBEDTLS_LMS|\\blms\\b\" in drivers/auth tools/cert_create include/drivers/auth make_helpers docs",
+   "out": "(no matches)"
+  },
+  {
+   "source": "TF-A master@87cc23006627: grep -rniE \"mldsa|ml_dsa|ml-dsa|dilithium|xmss|MBEDTLS_LMS|\\blms\\b\" in drivers/auth tools/cert_create include/drivers/auth make_helpers docs",
+   "out": "(no matches)"
+  },
+  {
+   "source": "TF-A v2.16.0 tools/cert_create/include/key.h",
+   "out": "24:\tKEY_ALG_RSA,\t\t/* RSA PSS as defined by PKCS#1 v2.1 (default) */\n26:\tKEY_ALG_ECDSA_NIST,\n27:\tKEY_ALG_ECDSA_BRAINPOOL_R,\n28:\tKEY_ALG_ECDSA_BRAINPOOL_T,\n30:\tKEY_ALG_MAX_NUM\n45:static const unsigned int KEY_SIZES[KEY_ALG_MAX_NUM][KEY_SIZE_MAX_NUM] = {\n46:\t{ 2048, 1024, 3072, 4096 },\t/* KEY_ALG_RSA */\n48:\t{ 256, 384 },\t\t\t/* KEY_ALG_ECDSA_NIST */\n49:\t{ 256 },\t\t\t/* KEY_ALG_ECDSA_BRAINPOOL_R */\n50:\t{ 256 }\t\t\t\t/* KEY_ALG_ECDSA_BRAINPOOL_T */"
+  },
+  {
+   "source": "TF-A v2.16.0 drivers/auth/mbedtls/mbedtls_common.mk",
+   "out": "55:# The platform may define the variable 'TF_MBEDTLS_KEY_ALG' to select the key\n59:ifeq (${TF_MBEDTLS_KEY_ALG},)\n61:        TF_MBEDTLS_KEY_ALG\t\t:=\tecdsa\n63:        TF_MBEDTLS_KEY_ALG\t\t:=\trsa\n68:    ifneq ($(findstring rsa,${TF_MBEDTLS_KEY_ALG}),)\n76:    else ifneq ($(findstring ecdsa,${TF_MBEDTLS_KEY_ALG}),)\n103:ifeq (${TF_MBEDTLS_KEY_ALG},ecdsa)\n104:    TF_MBEDTLS_KEY_ALG_ID\t:=\tTF_MBEDTLS_ECDSA\n105:else ifeq (${TF_MBEDTLS_KEY_ALG},rsa)\n106:    TF_MBEDTLS_KEY_ALG_ID\t:=\tTF_MBEDTLS_RSA\n107:else ifeq (${TF_MBEDTLS_KEY_ALG},rsa+ecdsa)\n108:    TF_MBEDTLS_KEY_ALG_ID\t:=\tTF_MBEDTLS_RSA_AND_ECDSA\n110:    $(error \"TF_MBEDTLS_KEY_ALG=${TF_MBEDTLS_KEY_ALG} not supported on mbed TLS\")\n125:        -DTF_MBEDTLS_KEY_ALG_ID=$(TF_MBEDTLS_KEY_ALG_ID) \\\n133:        TF_MBEDTLS_KEY_ALG_ID \\"
+  },
+  {
+   "cmd": "cert_create --help | grep key-alg",
+   "out": "\t-a,--key-alg <arg>               Key algorithm: 'rsa' (default)- RSAPSS scheme as per PKCS#1 v2.1, 'ecdsa', 'ecdsa-brainpool-regular', 'ecdsa-brainpool-twisted'"
+  },
+  {
+   "cmd": "cert_create -n -k --key-alg mldsa87 --hash-alg sha384 --trusted-key-cert tkc.crt --rot-key rot.pem",
+   "rc": 1,
+   "out": "NOTICE:  CoT Generation Tool: Built : 18:02:54, Dec  8 2026\nNOTICE:  Target platform: TBBR -DGeneric\nERROR:   Invalid key algorithm 'mldsa87'"
+  },
+  {
+   "cmd": "cert_create -n -k --key-alg ml-dsa-87 --hash-alg sha384 --trusted-key-cert tkc.crt --rot-key rot.pem",
+   "rc": 1,
+   "out": "NOTICE:  CoT Generation Tool: Built : 18:02:54, Dec  8 2026\nNOTICE:  Target platform: TBBR -DGeneric\nERROR:   Invalid key algorithm 'ml-dsa-87'"
+  },
+  {
+   "cmd": "cert_create -n -k --key-alg lms --hash-alg sha384 --trusted-key-cert tkc.crt --rot-key rot.pem",
+   "rc": 1,
+   "out": "NOTICE:  CoT Generation Tool: Built : 18:02:54, Dec  8 2026\nNOTICE:  Target platform: TBBR -DGeneric\nERROR:   Invalid key algorithm 'lms'"
+  },
+  {
+   "cmd": "cert_create -n -k --key-alg xmss --hash-alg sha384 --trusted-key-cert tkc.crt --rot-key rot.pem",
+   "rc": 1,
+   "out": "NOTICE:  CoT Generation Tool: Built : 18:02:54, Dec  8 2026\nNOTICE:  Target platform: TBBR -DGeneric\nERROR:   Invalid key algorithm 'xmss'"
+  },
+  {
+   "cmd": "cert_create -n -k --key-alg ecdsa --hash-alg sha384 --trusted-key-cert tkc.crt --rot-key rot.pem",
+   "rc": 0,
+   "out": "NOTICE:  CoT Generation Tool: Built : 18:02:54, Dec  8 2026\nNOTICE:  Target platform: TBBR -DGeneric\nNOTICE:  Creating new key for 'Root Of Trust key'\nNOTICE:  Creating new key for 'Trusted World key'\nNOTICE:  Creating new key for 'Non Trusted World key'\nERROR:   Key filename not specified\n... (3 more lines)"
+  }
+ ],
+ "roundtrip": false,
+ "notes": "No PQ algorithm in cert_create or the mbedTLS auth module; classical ECDSA certificate generation works (control)."
+}

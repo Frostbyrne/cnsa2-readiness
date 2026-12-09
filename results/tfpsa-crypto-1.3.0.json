@@ -1,0 +1,48 @@
+{
+ "acvp": {
+  "acvp_server_commit": "c719d09ba78c58c8a2083f0967c23fafb2e088bc"
+ },
+ "lib": "tfpsa-crypto-1.3.0",
+ "meta": {
+  "id": "__meta__",
+  "library": "tf-psa-crypto",
+  "version": "1.3.0 (LMS_C +LMS_PRIVATE +PQCP_MLDSA_87(experimental))"
+ },
+ "public": true,
+ "seconds": 0.1,
+ "summary": {
+  "lms.verify|LMS_SHA256_M24_H10/LMOTS_SHA256_N24_W2|pos": {
+   "unsupported": 1
+  },
+  "lms.verify|LMS_SHA256_M24_H5/LMOTS_SHA256_N24_W1|pos": {
+   "unsupported": 1
+  },
+  "mldsa.keygen|ML-DSA-44|pos": {
+   "unsupported": 25
+  },
+  "mldsa.keygen|ML-DSA-65|pos": {
+   "unsupported": 25
+  },
+  "mldsa.keygen|ML-DSA-87|pos": {
+   "pass": 25
+  },
+  "mldsa.sign|ML-DSA-44|pos": {
+   "unsupported": 120
+  },
+  "mldsa.sign|ML-DSA-65|pos": {
+   "unsupported": 120
+  },
+  "mldsa.sign|ML-DSA-87|pos": {
+   "unsupported": 120
+  },
+  "mldsa.verify|ML-DSA-44|pos": {
+   "unsupported": 12
+  },
+  "mldsa.verify|ML-DSA-65|pos": {
+   "unsupported": 12
+  },
+  "mldsa.verify|ML-DSA-87|pos": {
+   "unsupported": 12
+  }
+ }
+}

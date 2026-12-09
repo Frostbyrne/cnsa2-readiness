@@ -1,0 +1,25 @@
+{
+ "stack": "vboot",
+ "version": "vboot_reference HEAD 5a7cdd7463be410ad336e2023c45bda2b3333a96 2026-12-03 (no release tags); coreboot 8c6f33f0419bf166bd49888d1fe9bcd12c63d0cb 2026-12-07",
+ "algorithms": {
+  "LMS": "no",
+  "XMSS": "no",
+  "ML-DSA-87": "no for vboot firmware/kernel keys (vb2 signature algorithms are RSA-1024..8192 only); the optional AVB path compiles AOSP libavb, whose ML-DSA verify backend is a stub that always fails"
+ },
+ "evidence": [
+  {
+   "source": "vboot_reference 5a7cdd7463be410ad336e2023c45bda2b3333a96 2026-12-03 firmware/2lib/include/2crypto.h",
+   "out": "15:\tVB2_ALG_RSA1024_SHA1   = 0,\n16:\tVB2_ALG_RSA1024_SHA256 = 1,\n17:\tVB2_ALG_RSA1024_SHA512 = 2,\n18:\tVB2_ALG_RSA2048_SHA1   = 3,\n19:\tVB2_ALG_RSA2048_SHA256 = 4,\n20:\tVB2_ALG_RSA2048_SHA512 = 5,\n21:\tVB2_ALG_RSA4096_SHA1   = 6,\n22:\tVB2_ALG_RSA4096_SHA256 = 7,\n23:\tVB2_ALG_RSA4096_SHA512 = 8,\n24:\tVB2_ALG_RSA8192_SHA1   = 9,\n25:\tVB2_ALG_RSA8192_SHA256 = 10,\n26:\tVB2_ALG_RSA8192_SHA512 = 11,\n27:\tVB2_ALG_RSA2048_EXP3_SHA1   = 12,\n28:\tVB2_ALG_RSA2048_EXP3_SHA256 = 13,\n29:\tVB2_ALG_RSA2048_EXP3_SHA512 = 14,\n30:\tVB2_ALG_RSA3072_EXP3_SHA1   = 15,\n31:\tVB2_ALG_RSA3072_EXP3_SHA256 = 16,\n32:\tVB2_ALG_RSA3072_EXP3_SHA512 = 17,\n40:\tVB2_SIG_INVALID = 0,\n46:\tVB2_SIG_NONE = 1,\n49:\tVB2_SIG_RSA1024 = 2,  /* Warning!  This is likely to be deprecated! */\n50:\tVB2_SIG_RSA2048 = 3,\n51:\tVB2_SIG_RSA4096 = 4,\n52:\tVB2_SIG_RSA8192 = 5,\n53:\tVB2_SIG_RSA2048_EXP3 = 6,\n54:\tVB2_SIG_RSA3072_EXP3 = 7,"
+  },
+  {
+   "source": "vboot_reference 5a7cdd7463be410ad336e2023c45bda2b3333a96 2026-12-03: grep -rniE \"\\blms\\b|xmss|ml.?dsa|mldsa|dilithium|slh.?dsa|sphincs\" (excluding tests/)",
+   "out": "./firmware/avb/Makefile:24:\t${LIBAVB_SRCDIR}/libavb/avb_mldsa.c \\\n./firmware/avb/Makefile:31:\t${LIBAVB_SRCDIR}/libavb/crypto/mldsa_impl.c \\"
+  },
+  {
+   "source": "coreboot 8c6f33f0419bf166bd49888d1fe9bcd12c63d0cb 2026-12-07 src/security/vboot: grep -rniE \"\\blms\\b|xmss|ml.?dsa|mldsa|dilithium|slh.?dsa|sphincs|RSA|ECDSA\"",
+   "out": "./Kconfig:313:config VBOOT_X86_RSA_ACCELERATION\n./Kconfig:314:\tbool \"Use SSE2 instructions for RSA signature verification\"\n./Kconfig:320:\t  is part of the RSA signature verification process.\n./Kconfig:330:config VBOOT_ARM64_RSA_ACCELERATION\n./Kconfig:331:\tbool \"Use arm64 SIMD instructions to accelerate RSA signature verification\"\n./Kconfig:336:\t  in the modulus exponentiation algorithm, which speeds up RSA signature\n./vboot_logic.c:177:\t/* Check the result (with RSA signature verification) */\n./Makefile.mk:35:\tVB2_X86_RSA_ACCELERATION=\"$(if $(CONFIG_ARCH_$(call toupper,$(1))_X86_32)$(CONFIG_ARCH_$(call toupper,$(1))_X86_64),$\\\n./Makefile.mk:36:\t\t\t$(CONFIG_VBOOT_X86_RSA_ACCELERATION))\" \\\n./Makefile.mk:38:\tARM64_RSA_ACCELERATION=\"$(if $(CONFIG_ARCH_$(call toupper,$(1))_ARM64),$$(CONFIG_VBOOT_ARM64_RSA_ACCELERATION))\" \\\n./Makefile.mk:149:ifeq ($(CONFIG_VBOOT_X86_RSA_ACCELERATION),y)\n./Makefile.mk:150:CPPFLAGS_common += -DVB2_X86_RSA_ACCELERATION"
+  }
+ ],
+ "roundtrip": false,
+ "notes": "source-only: nothing PQ to round-trip."
+}

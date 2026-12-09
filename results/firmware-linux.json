@@ -1,0 +1,81 @@
+{
+ "stack": "linux",
+ "version": "Linux master b83b037 2026-12-08 (7.4-rc6); ML-DSA since v7.0; running kernel 7.1.5-1-cachyos",
+ "algorithms": {
+  "LMS": "no",
+  "XMSS": "no",
+  "ML-DSA-87": "yes: CONFIG_MODULE_SIG_KEY_TYPE_MLDSA_87 (sign-file via OpenSSL CMS) + crypto/mldsa.c verifier in the PKCS#7/X.509 path (v7.0+). With OpenSSL < 4.0 sign-file must emit signedAttrs, which the kernel rejects for module signatures unless CONFIG_PKCS7_WAIVE_AUTHATTRS_REJECTION_FOR_MLDSA=y"
+ },
+ "evidence": [
+  {
+   "source": "linux master b83b037 2026-12-08 (7.4-rc6) certs/Kconfig",
+   "out": "42:config MODULE_SIG_KEY_TYPE_MLDSA_44\n43:\tbool \"ML-DSA-44\"\n44:\tselect CRYPTO_MLDSA\n45:\tdepends on OPENSSL_SUPPORTS_ML_DSA\n47:\t  Use an ML-DSA-44 key (NIST FIPS 204) for module signing.  ML-DSA\n51:\t  ML-DSA.\n53:config MODULE_SIG_KEY_TYPE_MLDSA_65\n54:\tbool \"ML-DSA-65\"\n55:\tselect CRYPTO_MLDSA\n56:\tdepends on OPENSSL_SUPPORTS_ML_DSA\n58:\t  Use an ML-DSA-65 key (NIST FIPS 204) for module signing.  ML-DSA\n62:\t  ML-DSA.\n64:config MODULE_SIG_KEY_TYPE_MLDSA_87\n65:\tbool \"ML-DSA-87\"\n66:\tselect CRYPTO_MLDSA\n67:\tdepends on OPENSSL_SUPPORTS_ML_DSA\n69:\t  Use an ML-DSA-87 key (NIST FIPS 204) for module signing.  ML-DSA\n73:\t  ML-DSA.\n190:config OPENSSL_SUPPORTS_ML_DSA\n191:\tdef_bool $(success, openssl list -key-managers | grep -q ML-DSA-87)\n193:\t  Support for ML-DSA-44/65/87 was added in openssl-3.5, so as long"
+  },
+  {
+   "source": "linux master b83b037 2026-12-08 (7.4-rc6) scripts/sign-file.c",
+   "out": "264:\t\t\tCMS_NOATTR |\n276:\t\tif (EVP_PKEY_is_a(private_key, \"ML-DSA-44\") ||\n277:\t\t    EVP_PKEY_is_a(private_key, \"ML-DSA-65\") ||\n278:\t\t    EVP_PKEY_is_a(private_key, \"ML-DSA-87\")) {\n279:\t\t\t /* ML-DSA + CMS_NOATTR is not supported in openssl-3.5\n282:\t\t\tflags &= ~CMS_NOATTR;"
+  },
+  {
+   "source": "linux master b83b037 2026-12-08 (7.4-rc6) crypto/asymmetric_keys/pkcs7_verify.c",
+   "out": "428:#ifdef CONFIG_PKCS7_WAIVE_AUTHATTRS_REJECTION_FOR_MLDSA\n430:\t\t\t\tpr_warn_once(\"Waived invalid module sig (has authattrs)\\n\");\n434:\t\t\tpr_warn(\"Invalid module sig (has authattrs)\\n\");"
+  },
+  {
+   "source": "linux master b83b037 2026-12-08 (7.4-rc6) crypto/asymmetric_keys/Kconfig",
+   "out": "57:config PKCS7_WAIVE_AUTHATTRS_REJECTION_FOR_MLDSA"
+  },
+  {
+   "source": "linux master b83b037 2026-12-08 (7.4-rc6) crypto/asymmetric_keys/public_key.c",
+   "out": "145:\t} else if (strcmp(pkey->pkey_algo, \"mldsa44\") == 0 ||\n146:\t\t   strcmp(pkey->pkey_algo, \"mldsa65\") == 0 ||\n147:\t\t   strcmp(pkey->pkey_algo, \"mldsa87\") == 0) {"
+  },
+  {
+   "source": "linux master b83b037 2026-12-08: grep -rniE \"lms|xmss|slh-dsa\" in sparse tree (crypto, lib/crypto, certs)",
+   "out": "(no matches)"
+  },
+  {
+   "source": "GitHub API commit history (ML-DSA commits); \"git merge-base --is-ancestor\" equivalent via compare API: v7.0...d3b6dd90e23e and v7.0...0ad9a71933e7 are \"behind\" (contained in v7.0), vs v6.19 \"diverged\"",
+   "out": "{\"crypto/mldsa.c\": [\"d3b6dd90e23e 2026-01-21 crypto: Add ML-DSA crypto_sig support\"], \"certs/Kconfig\": [\"0ad9a71933e7 2026-02-02 modsign: Enable ML-DSA module signing\"]}"
+  },
+  {
+   "cmd": "openssl req -new -nodes -utf8 -newkey ML-DSA-87 -batch -x509 -config x509.genkey (as certs/default_x509.genkey) -out signing_key.pem",
+   "rc": 0,
+   "out": "-----"
+  },
+  {
+   "cmd": "scripts/sign-file (OpenSSL 4.1.1) sha512 signing_key.pem signing_key.x509 dummy.ko",
+   "rc": 0,
+   "out": ""
+  },
+  {
+   "cmd": "openssl cms -verify -binary -inform DER -in sig.p7 (from sign-file/OpenSSL 4.1.1) -content module-body -certfile cert -nointern -noverify",
+   "rc": 0,
+   "out": "CMS Verification successful"
+  },
+  {
+   "cmd": "scripts/sign-file (system OpenSSL 3.6.3) sha512 signing_key.pem signing_key.x509 dummy.ko",
+   "rc": 0,
+   "out": ""
+  },
+  {
+   "cmd": "openssl cms -verify -binary -inform DER -in sig.p7 (from sign-file/system OpenSSL 3.6.3) -content module-body -certfile cert -nointern -noverify",
+   "rc": 0,
+   "out": "CMS Verification successful"
+  },
+  {
+   "cmd": "keyctl padd asymmetric cnsa2-mldsa87-test @s < signing_key.x509   (running kernel 7.1.5-1-cachyos X.509 parser)",
+   "rc": 0,
+   "out": "565502389"
+  },
+  {
+   "cmd": "keyctl pkey_query <id> 0 enc=raw hash=none",
+   "rc": 0,
+   "out": "key_size=2592\nmax_data_size=324\nmax_sig_size=4627\nmax_enc_size=0\nmax_dec_size=0\nencrypt=n\ndecrypt=n\nsign=n\nverify=y"
+  },
+  {
+   "cmd": "keyctl pkey_verify <id> 0 short.bin short.sig enc=raw hash=none  (OpenSSL 4.1.1 pure ML-DSA-87 signature, running kernel verifies)",
+   "rc": 0,
+   "out": ""
+  }
+ ],
+ "roundtrip": true,
+ "notes": "sign-file results: {\"ossl4\": {\"signed\": true, \"sig_len\": 4798, \"signedAttrs_present\": false, \"cms_verify_ok\": true}, \"ossl3\": {\"signed\": true, \"sig_len\": 4907, \"signedAttrs_present\": true, \"cms_verify_ok\": true}}; running-kernel keyctl check: {\"kernel\": \"7.1.5-1-cachyos\", \"x509_load_ok\": true, \"pkey_verify_rc\": 0}. Module-body signatures verified with openssl cms; the running kernel loaded the ML-DSA-87 X.509 cert and verified an ML-DSA-87 signature (same key) via keyctl (data capped at max_data_size, so not the module body). The module loader's PKCS#7 path (mod_verify_sig) is not exercised: no module was loaded."
+}

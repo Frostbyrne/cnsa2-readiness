@@ -47,6 +47,8 @@ def main():
     for f in sorted(glob.glob(os.path.join(ROOT, 'results', '*.json'))):
         if f.endswith('.private.json') or f.endswith('negative_reviewed.json') or f.endswith('differential.json'):
             continue
+        if os.path.basename(f).startswith('firmware-'):
+            continue
         if os.path.basename(f).startswith('protocols-'):
             protos.append(json.load(open(f))); continue
         res.append(json.load(open(f)))
@@ -103,12 +105,14 @@ approved by anyone. What CNSA 2.0 requires, with quotes from NSA's documents: <a
 <li><b>.NET 10</b> rejects 2 valid ACVP HashML-DSA-87 cases (SHA2-256 and SHA3-256 pre-hash) by design: it refuses pre-hashes weaker than the parameter set (FIPS 204 §5.4 guidance).</li>
 <li><b>TLS 1.3</b>: OpenSSL 3.5/3.6/4.1 complete handshakes with pure ML-KEM-1024 and SecP384r1MLKEM1024 using ML-DSA-87 certificates; the Go crypto/tls client negotiates both groups.</li>
 <li><b>CMS</b>: ML-DSA-87 signing without an explicit digest fails in OpenSSL 3.5.10 and 3.6.5 ("no default digest", openssl/openssl#28279) and works in 4.1.1; ML-KEM-1024 KEMRecipientInfo works from 3.6.</li>
+<li><b>Firmware validation</b>: among open-source boot and signing stacks, only Mbed TLS / TF-PSA-Crypto (LMS verify; ML-DSA-87 experimental), TF-M's BL1_2 stage (LMS) and Linux kernel module signing (ML-DSA-87, since Linux 7.0) completed a real CNSA 2.0 sign+verify round trip in a release. No firmware verifier tested supports the <b>LMS SHA-256/192</b> sets NSA recommends, none supports XMSS, and U-Boot FIT, TF-A, vboot, shim/sbsigntools and the TPM2 stack (libtpms/swtpm/tpm2-tools) support no CNSA 2.0 signature at all; MCUboot has LMS only in an open pull request; cosign can verify but not create ML-DSA-87 signatures.</li>
 <li><b>SSH</b>: OpenSSH 10.6p2 offers no ML-KEM-1024 key exchange (only ML-KEM-768 hybrids) and only an ML-DSA-44 hybrid key type, so it has no CNSA 2.0 post-quantum option yet.</li></ul>
 <h2>Positive ACVP cases (valid inputs), CNSA 2.0 parameter sets</h2>
 <table><tr><th>stack</th>{head}<th>other parameter sets exposed</th><th>negative cases (invalid ciphertexts, keys, signatures)</th></tr>
 {''.join(rows)}</table>
 {ptable}
 {{DIFFERENTIAL}}
+{{FIRMWARE}}
 <p><small>"variants not exposed": e.g. HashML-DSA (pre-hash) or a deterministic-randomness interface the library does not offer;
 these count against no one, they only bound what could be tested. Negative cases are run privately and published only after
 review or coordinated disclosure (<a href="https://github.com/Frostbyrne/cnsa2-readiness/blob/master/DISCLOSURE.md">policy</a>).
@@ -131,6 +135,18 @@ Produced by an AI agent (Anthropic Claude) on behalf of the repository owner.</s
         dtab = (f'<h2>Interoperability: differential testing on fresh random inputs ({D["date"]})</h2><p>The same fresh random seeds, messages and randomness were fed to every stack that supports an operation, and outputs compared byte for byte; every stack\'s ML-DSA signatures were verified by every other stack. Stacks: '
                 + html.escape(', '.join(f'{k} ({v})' for k, v in D['libs'].items())) + f'. <b>Disagreements: {D["disagreements"]}.</b></p><table><tr><th>operation</th><th>parameter set</th><th>participants</th><th>result</th></tr>' + ''.join(rows_d) + '</table>')
     page = page.replace('{DIFFERENTIAL}', dtab)
+    frows = []
+    for f in sorted(glob.glob(os.path.join(ROOT, 'results', 'firmware-*.json'))):
+        F = json.load(open(f)); al = F.get('algorithms', {})
+        def short(v):
+            v = str(v); return html.escape(v if len(v) < 160 else v[:157] + '...')
+        cls = lambda v: 'ok' if str(v).lower().startswith(('yes', 'verify')) else ('uns' if str(v).lower().startswith('no') else 'part')
+        frows.append(f'<tr><th>{html.escape(F["stack"])}<br><small>{html.escape(F.get("version", ""))}</small></th>'
+                     + ''.join(f'<td class="{cls(al.get(a, "no"))}">{short(al.get(a, "no"))}</td>' for a in ('LMS', 'XMSS', 'ML-DSA-87'))
+                     + f'<td>{"yes" if F.get("roundtrip") else "no"}</td></tr>')
+    ftab = ('<h2>Firmware / software signing (CNSA 2.0: LMS or XMSS single-tree, or ML-DSA-87)</h2><table><tr><th>stack</th><th>LMS</th><th>XMSS</th><th>ML-DSA-87</th><th>real sign+verify round trip</th></tr>'
+            + ''.join(frows) + '</table><p><small>Checked by building and running where possible (scripts in <a href="https://github.com/Frostbyrne/cnsa2-readiness/tree/master/probes/firmware">probes/firmware/</a>); otherwise from the release source. No verifier accepted a tampered signature.</small></p>') if frows else ''
+    page = page.replace('{FIRMWARE}', ftab)
     os.makedirs(os.path.join(ROOT, 'docs'), exist_ok=True)
     open(os.path.join(ROOT, 'docs', 'index.html'), 'w').write(page)
     print('site rows:', len(rows))

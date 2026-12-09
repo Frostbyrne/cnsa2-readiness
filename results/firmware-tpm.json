@@ -1,0 +1,57 @@
+{
+ "stack": "tpm",
+ "version": "libtpms v0.10.3 (TPM 2.0 spec rev 1.83) / swtpm v0.10.2 / tpm2-tss 4.1.7 / tpm2-tools 5.8",
+ "algorithms": {
+  "LMS": "no (libtpms profile has ALG_LMS = ALG_NO; master also defines TPM_ALG_LMS 0x0070 from the reference code, not implemented; tss/tools: no ID)",
+  "XMSS": "no (same: ALG_XMSS = ALG_NO, TPM_ALG_XMSS 0x0071 only in master)",
+  "ML-DSA-87": "no (no ML-DSA/ML-KEM algorithm IDs in any of the four projects, releases or default branches)"
+ },
+ "evidence": [
+  {
+   "source": "stefanberger/libtpms v0.10.3: grep -rnE \"MLDSA|ML_DSA|MLKEM|ML_KEM|ALG_LMS|ALG_XMSS|HASH_MLDSA\"",
+   "out": "./src/tpm2/TpmProfile_Common.h:230:#define ALG_LMS                             ALG_NO\n./src/tpm2/TpmProfile_Common.h:231:#define ALG_XMSS                            ALG_NO"
+  },
+  {
+   "source": "stefanberger/libtpms default branch @ 49284ed738df: grep -rnE \"MLDSA|ML_DSA|MLKEM|ML_KEM|ALG_LMS|ALG_XMSS|HASH_MLDSA\"",
+   "out": "./src/tpm2/TPMCmd/tpm/include/tpm_public/TpmTypes.h:147:#define ALG_LMS_VALUE            0x0070\n./src/tpm2/TPMCmd/tpm/include/tpm_public/TpmTypes.h:148:#define TPM_ALG_LMS              (TPM_ALG_ID)(ALG_LMS_VALUE)\n./src/tpm2/TPMCmd/tpm/include/tpm_public/TpmTypes.h:149:#define ALG_XMSS_VALUE           0x0071\n./src/tpm2/TPMCmd/tpm/include/tpm_public/TpmTypes.h:150:#define TPM_ALG_XMSS             (TPM_ALG_ID)(ALG_XMSS_VALUE)\n./src/tpm2/TPMCmd/tpm/include/tpm_public/TpmTypes.h:1996:#if ALG_LMS\n./src/tpm2/TPMCmd/tpm/include/tpm_public/TpmTypes.h:1998:#endif  // ALG_LMS\n./src/tpm2/TPMCmd/tpm/include/tpm_public/TpmTypes.h:1999:#if ALG_XMSS\n./src/tpm2/TPMCmd/tpm/include/tpm_public/TpmTypes.h:2001:#endif  // ALG_XMSS\n./src/tpm2/TPMCmd/tpm/include/tpm_public/TpmTypes.h:2098:#if ALG_LMS\n./src/tpm2/TPMCmd/tpm/include/tpm_public/TpmTypes.h:2100:#endif  // ALG_LMS\n./src/tpm2/TPMCmd/tpm/include/tpm_public/TpmTypes.h:2101:#if ALG_XMSS\n./src/tpm2/TPMCmd/tpm/include/tpm_public/TpmTypes.h:2103:#endif  // ALG_XMSS\n./src/tpm2/TPMCmd/tpm/include/tpm_public/TpmTypes.h:2254:#if ALG_LMS\n./src/tpm2/TPMCmd/tpm/include/tpm_public/TpmTypes.h:2256:#endif  // ALG_LMS\n./src/tpm2/TPMCmd/tpm/include/tpm_public/TpmTypes.h:2257:#if ALG_XMSS\n./src/tpm2/TPMCmd/tpm/include/tpm_public/TpmTypes.h:2259:#endif  // ALG_XMSS\n./src/tpm2/TPMCmd/TpmConfiguration/TpmConfiguration/TpmProfile_Common.h:170:#define ALG_LMS                             ALG_NO\n./src/tpm2/TPMCmd/TpmConfiguration/TpmConfiguration/TpmProfile_Common.h:171:#define ALG_XMSS                            ALG_NO"
+  },
+  {
+   "source": "stefanberger/swtpm v0.10.2: grep -rnE \"MLDSA|ML_DSA|MLKEM|ML_KEM|ALG_LMS|ALG_XMSS|HASH_MLDSA\"",
+   "out": "(no matches)"
+  },
+  {
+   "source": "stefanberger/swtpm default branch @ 90bf06667ef5: grep -rnE \"MLDSA|ML_DSA|MLKEM|ML_KEM|ALG_LMS|ALG_XMSS|HASH_MLDSA\"",
+   "out": "(no matches)"
+  },
+  {
+   "source": "tpm2-software/tpm2-tss 4.1.7: grep -rnE \"MLDSA|ML_DSA|MLKEM|ML_KEM|ALG_LMS|ALG_XMSS|HASH_MLDSA\"",
+   "out": "(no matches)"
+  },
+  {
+   "source": "tpm2-software/tpm2-tss default branch @ d6aec0307642: grep -rnE \"MLDSA|ML_DSA|MLKEM|ML_KEM|ALG_LMS|ALG_XMSS|HASH_MLDSA\"",
+   "out": "(no matches)"
+  },
+  {
+   "source": "tpm2-software/tpm2-tools 5.8: grep -rnE \"MLDSA|ML_DSA|MLKEM|ML_KEM|ALG_LMS|ALG_XMSS|HASH_MLDSA\"",
+   "out": "(no matches)"
+  },
+  {
+   "source": "tpm2-software/tpm2-tools default branch @ f12e679aa134: grep -rnE \"MLDSA|ML_DSA|MLKEM|ML_KEM|ALG_LMS|ALG_XMSS|HASH_MLDSA\"",
+   "out": "(no matches)"
+  },
+  {
+   "source": "libtpms v0.10.3 src/tpm2/VendorInfo.h",
+   "out": "68:#define TPM_SPEC_VERSION     183\t// libtpms changed: removed '()'\n69:#define TPM_SPEC_YEAR        (2024)\n77:#define PLATFORM_YEAR        TPM_SPEC_YEAR\t\t// libtpms: changed"
+  },
+  {
+   "cmd": "libtpms_algs (libtpms 0.10.3, v0.10.3 (built)): TPMLIB_GetInfo + TPM2_Startup + TPM2_GetCapability(TPM_CAP_ALGS)",
+   "out": "{\"getcap_rc\": \"0x0\", \"n_algs\": 33, \"alg_ids\": [\"0x0001\", \"0x0003\", \"0x0004\", \"0x0005\", \"0x0006\", \"0x0007\", \"0x0008\", \"0x000a\", \"0x000b\", \"0x000c\", \"0x000d\", \"0x0014\", \"0x0015\", \"0x0016\", \"0x0017\", \"0x0018\", \"0x0019\", \"0x001a\", \"0x001b\", \"0x001c\", \"0x001d\", \"0x0020\", \"0x0021\", \"0x0022\", \"0x0023\", \"0x0025\", \"0x0026\", \"0x003f\", \"0x0040\", \"0x0041\", \"0x0042\", \"0x0043\", \"0x0044\"], \"info\": {\"TPMSpecification\": {\"family\": \"2.0\", \"level\": 0, \"revision\": 183}, \"RuntimeAlgorithms\": {\"Implemented\": \"rsa,rsa-min-size=1024,tdes,tdes-min-size=128,sha1,hmac,hmac-min-key-size=1,aes,aes-min-size=128,mgf1,keyedhash,xor,sha256,sha384,sha512,null,rsassa,rsaes,rsapss,oaep,ecdsa,ecdh,ecdaa,sm2,ecschnorr,ecmqv,kdf1-sp800-56a,kdf2,kdf1-sp800-108,ecc,ecc-min-size=192,ecc-nist,ecc-bn,ecc-nist-p192,ecc-nist-p224,ecc-nist-p256,ecc-nist-p384,ecc-nist-p521,ecc-bn-p256,ecc-bn-p638,ecc-sm2-p256,symcipher,camellia,camellia-min-size=128,cmac,ctr,ofb,cbc,cfb,ecb\", \"CanBeDisabled\": \"tdes,sha1,sha512,rsassa,rsaes,rsapss,ecdaa,sm2,ecschnorr,ecmqv,ecc-nist,ecc-bn,ecc-nist-p192,ecc-nist-p224,ecc-nist-p521,ecc-bn-p256,ecc-bn-p638,ecc-sm2-p256,camellia,cmac,ctr,ofb,cbc,ecb\", \"Enabled\": \"rsa,rsa-min-size=1024,tdes,tdes-min-size=128,sha1,hmac,aes,aes-min-size=128,mgf1,keyedhash,xor,sha256,sha384,sha512,null,rsassa,rsaes,rsapss,oaep,ecdsa,ecdh,ecdaa,sm2,ecschnorr,ecmqv,kdf1-sp800-56a,kdf2,kdf1-sp800-108,ecc,ecc-min-size=192,ecc-nist,ecc-bn,ecc-nist-p192,ecc-nist-p224,ecc-nist-p256,ecc-nist-p384,ecc-nist-p521,ecc-bn-p256,ecc-bn-p638,ecc-sm2-p256,symcipher,camellia,camellia-min-size=128,cmac,ctr,ofb,cbc,cfb,ecb\", \"Disabled\": \"\"}}}"
+  },
+  {
+   "cmd": "libtpms_algs (libtpms 0.10.2, system): TPMLIB_GetInfo + TPM2_Startup + TPM2_GetCapability(TPM_CAP_ALGS)",
+   "out": "{\"getcap_rc\": \"0x0\", \"n_algs\": 33, \"alg_ids\": [\"0x0001\", \"0x0003\", \"0x0004\", \"0x0005\", \"0x0006\", \"0x0007\", \"0x0008\", \"0x000a\", \"0x000b\", \"0x000c\", \"0x000d\", \"0x0014\", \"0x0015\", \"0x0016\", \"0x0017\", \"0x0018\", \"0x0019\", \"0x001a\", \"0x001b\", \"0x001c\", \"0x001d\", \"0x0020\", \"0x0021\", \"0x0022\", \"0x0023\", \"0x0025\", \"0x0026\", \"0x003f\", \"0x0040\", \"0x0041\", \"0x0042\", \"0x0043\", \"0x0044\"], \"info\": {\"TPMSpecification\": {\"family\": \"2.0\", \"level\": 0, \"revision\": 183}, \"RuntimeAlgorithms\": {\"Implemented\": \"rsa,rsa-min-size=1024,tdes,tdes-min-size=128,sha1,hmac,hmac-min-key-size=1,aes,aes-min-size=128,mgf1,keyedhash,xor,sha256,sha384,sha512,null,rsassa,rsaes,rsapss,oaep,ecdsa,ecdh,ecdaa,sm2,ecschnorr,ecmqv,kdf1-sp800-56a,kdf2,kdf1-sp800-108,ecc,ecc-min-size=192,ecc-nist,ecc-bn,ecc-nist-p192,ecc-nist-p224,ecc-nist-p256,ecc-nist-p384,ecc-nist-p521,ecc-bn-p256,ecc-bn-p638,ecc-sm2-p256,symcipher,camellia,camellia-min-size=128,cmac,ctr,ofb,cbc,cfb,ecb\", \"CanBeDisabled\": \"tdes,sha1,sha512,rsassa,rsaes,rsapss,ecdaa,sm2,ecschnorr,ecmqv,ecc-nist,ecc-bn,ecc-nist-p192,ecc-nist-p224,ecc-nist-p521,ecc-bn-p256,ecc-bn-p638,ecc-sm2-p256,camellia,cmac,ctr,ofb,cbc,ecb\", \"Enabled\": \"rsa,rsa-min-size=1024,tdes,tdes-min-size=128,sha1,hmac,aes,aes-min-size=128,mgf1,keyedhash,xor,sha256,sha384,sha512,null,rsassa,rsaes,rsapss,oaep,ecdsa,ecdh,ecdaa,sm2,ecschnorr,ecmqv,kdf1-sp800-56a,kdf2,kdf1-sp800-108,ecc,ecc-min-size=192,ecc-nist,ecc-bn,ecc-nist-p192,ecc-nist-p224,ecc-nist-p256,ecc-nist-p384,ecc-nist-p521,ecc-bn-p256,ecc-bn-p638,ecc-sm2-p256,symcipher,camellia,camellia-min-size=128,cmac,ctr,ofb,cbc,cfb,ecb\", \"Disabled\": \"\"}}}"
+  }
+ ],
+ "roundtrip": false,
+ "notes": "runtime TPM2_GetCapability(TPM_CAP_ALGS) on libtpms ['0.10.3', '0.10.2']: any PQ/hash-based alg reported = {'0.10.3': False, '0.10.2': False}. swtpm only wraps libtpms, so it inherits this list."
+}
