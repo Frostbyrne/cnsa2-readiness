@@ -176,7 +176,7 @@ def maven_resolve(g, a, v=None, depth=0):
                 raise
     if not v:
         allv = re.findall(r"<version>([^<]+)</version>", meta)
-        stable = [x for x in allv if not PRERELEASE.search(x)]
+        stable = [x for x in allv if not PRERELEASE.search(x) and not re.match(r"^\d{8}", x)]
         m = re.search(r"<release>([^<]+)</release>", meta) or re.search(r"<latest>([^<]+)</latest>", meta)
         v = stable[-1] if stable else m.group(1)  # metadata lists versions in deploy order
     try:
@@ -369,10 +369,13 @@ def go_imports(pkgdir):
         if "go.mod" in fns:
             root = dp
             break
-    env = dict(os.environ, GOFLAGS="-mod=mod", GOPROXY="off", GOTOOLCHAIN="local", GOWORK="off",
-               GONOSUMDB="*")
-    rc, so, se, dt = run(["go", "list", "-e", "-json=ImportPath,Imports,TestImports,XTestImports", "./..."],
-                         600, cwd=root, env=env)
+    cmd = ["go", "list", "-e", "-json=ImportPath,Imports,TestImports,XTestImports", "./..."]
+    env = dict(os.environ, GOFLAGS="-mod=mod", GOPROXY="off", GOTOOLCHAIN="local", GOWORK="off")
+    rc, so, se, dt = run(cmd, 600, cwd=root, env=env)
+    if "{" not in so:  # older modules need their dependencies' go.mod files to load: allow the module proxy
+        env["GOPROXY"] = "https://proxy.golang.org"
+        rc, so, se, dt2 = run(cmd, 600, cwd=root, env=env)
+        dt += dt2
     res = {"tool": "go list -e (import level)", "seconds": dt, "exit": rc}
     pk = []
     dec = json.JSONDecoder()
