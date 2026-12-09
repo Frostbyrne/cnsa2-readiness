@@ -1,0 +1,2780 @@
+{
+ "generated": "2026-12-08",
+ "top": 100,
+ "lists": {
+  "pypi": {
+   "source": "hugovk/top-pypi-packages (PyPI downloads, last 30 days)",
+   "url": "https://hugovk.github.io/top-pypi-packages/top-pypi-packages.min.json",
+   "list_last_update": "2026-12-01 06:58:41",
+   "snapshot_date": "2026-12-08",
+   "metric": "downloads_30d"
+  },
+  "npm": {
+   "source": "wooorm/npm-high-impact topDependent (ordered by dependents)",
+   "url": "https://raw.githubusercontent.com/wooorm/npm-high-impact/main/lib/top-dependent.js",
+   "commit": "caacc114e0b10c566f458bd34812f8a45da8d5db",
+   "snapshot_date": "2026-12-08",
+   "metric": "dependents"
+  },
+  "crates": {
+   "source": "crates.io API, sort=downloads (all-time)",
+   "url": "https://crates.io/api/v1/crates?sort=downloads&per_page=100",
+   "snapshot_date": "2026-12-08",
+   "metric": "downloads_all_time"
+  },
+  "maven": {
+   "source": "ecosyste.ms packages API, registry repo1.maven.org, sorted by dependent_packages_count",
+   "url": "https://packages.ecosyste.ms/api/v1/registries/repo1.maven.org/packages?sort=dependent_packages_count&order=desc&per_page=100",
+   "snapshot_date": "2026-12-08",
+   "metric": "dependent_packages_count",
+   "dependents": {
+    "junit:junit": 97532,
+    "org.scala-lang:scala-library": 71160,
+    "org.slf4j:slf4j-api": 54638,
+    "com.google.guava:guava": 29526,
+    "ch.qos.logback:logback-classic": 26735,
+    "org.mockito:mockito-core": 25205,
+    "com.fasterxml.jackson.core:jackson-databind": 23566,
+    "org.apache.commons:commons-lang3": 22625,
+    "commons-io:commons-io": 21919,
+    "org.jetbrains.kotlin:kotlin-stdlib-common": 20233,
+    "org.projectlombok:lombok": 16498,
+    "org.jetbrains.kotlin:kotlin-stdlib-jdk8": 16439,
+    "javax.servlet:javax.servlet-api": 14401,
+    "org.assertj:assertj-core": 14394,
+    "log4j:log4j": 13845,
+    "org.slf4j:slf4j-log4j12": 13700,
+    "com.google.code.gson:gson": 13676,
+    "com.fasterxml.jackson.core:jackson-core": 12374,
+    "org.mockito:mockito-all": 12283,
+    "org.slf4j:slf4j-simple": 12084,
+    "org.junit.jupiter:junit-jupiter-api": 12039,
+    "org.apache.httpcomponents:httpclient": 11971,
+    "org.junit.jupiter:junit-jupiter-engine": 11720,
+    "com.fasterxml.jackson.core:jackson-annotations": 11535,
+    "com.google.code.findbugs:jsr305": 11503,
+    "commons-codec:commons-codec": 11225,
+    "org.scala-lang:scala-reflect": 11154,
+    "org.jetbrains.kotlin:kotlin-stdlib": 11122,
+    "org.springframework:spring-context": 10396,
+    "org.testng:testng": 10062,
+    "commons-lang:commons-lang": 9449,
+    "org.springframework.boot:spring-boot-starter-test": 9077,
+    "joda-time:joda-time": 8984,
+    "org.apache.logging.log4j:log4j-core": 8839,
+    "commons-logging:commons-logging": 8711,
+    "org.springframework.boot:spring-boot-starter-web": 8658,
+    "org.scalatest:scalatest_2.12": 8554,
+    "javax.servlet:servlet-api": 8267,
+    "org.scalatest:scalatest_2.11": 7880,
+    "com.h2database:h2": 7857,
+    "org.slf4j:jcl-over-slf4j": 7757,
+    "org.springframework:spring-test": 7391,
+    "org.apache.logging.log4j:log4j-api": 7277,
+    "org.springframework.boot:spring-boot-configuration-processor": 7252,
+    "org.apache.maven:maven-plugin-api": 6755,
+    "org.springframework:spring-core": 6691,
+    "org.springframework:spring-web": 6673,
+    "org.scala-lang:scala-compiler": 6623,
+    "org.springframework.boot:spring-boot-autoconfigure": 6483,
+    "org.hamcrest:hamcrest-all": 6476,
+    "org.apache.logging.log4j:log4j-slf4j-impl": 6382,
+    "mysql:mysql-connector-java": 6378,
+    "org.springframework.boot:spring-boot-starter": 6138,
+    "org.scala-js:scalajs-library_2.13": 6013,
+    "javax.inject:javax.inject": 5954,
+    "javax.annotation:javax.annotation-api": 5909,
+    "org.junit.jupiter:junit-jupiter": 5839,
+    "org.osgi:org.osgi.core": 5731,
+    "com.squareup.okhttp3:okhttp": 5719,
+    "org.springframework.boot:spring-boot-dependencies": 5682,
+    "org.jetbrains.kotlin:kotlin-reflect": 5648,
+    "javax.validation:validation-api": 5634,
+    "ch.qos.logback:logback-core": 5539,
+    "org.scala-lang:scala3-library_3": 5432,
+    "org.scala-js:scalajs-test-bridge_2.13": 5363,
+    "org.springframework:spring-beans": 5302,
+    "com.alibaba:fastjson": 5171,
+    "commons-collections:commons-collections": 5134,
+    "com.google.protobuf:protobuf-java": 5130,
+    "org.scalatest:scalatest_2.13": 5114,
+    "com.google.inject:guice": 5091,
+    "javax.xml.bind:jaxb-api": 4987,
+    "com.fasterxml.jackson.datatype:jackson-datatype-jsr310": 4934,
+    "org.junit.jupiter:junit-jupiter-params": 4914,
+    "org.apache.maven.plugin-tools:maven-plugin-annotations": 4884,
+    "org.hamcrest:hamcrest-library": 4822,
+    "org.hamcrest:hamcrest-core": 4744,
+    "commons-beanutils:commons-beanutils": 4718,
+    "org.springframework:spring-webmvc": 4621,
+    "org.scala-js:scalajs-library_2.12": 4301,
+    "org.apache.httpcomponents:httpcore": 4296,
+    "commons-cli:commons-cli": 4149,
+    "org.apache.maven:maven-core": 4101,
+    "org.easymock:easymock": 3986,
+    "org.json:json": 3861,
+    "org.yaml:snakeyaml": 3820,
+    "org.eclipse.jetty:jetty-server": 3819,
+    "org.apache.commons:commons-collections4": 3801,
+    "org.reflections:reflections": 3783,
+    "org.springframework:spring-jdbc": 3701,
+    "org.powermock:powermock-module-junit4": 3685,
+    "org.jetbrains:annotations": 3683,
+    "org.postgresql:postgresql": 3652,
+    "org.slf4j:jul-to-slf4j": 3623,
+    "org.junit.vintage:junit-vintage-engine": 3618,
+    "org.javassist:javassist": 3572,
+    "com.typesafe:config": 3550,
+    "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml": 3528,
+    "com.novocode:junit-interface": 3518,
+    "org.hibernate:hibernate-core": 3469
+   }
+  },
+  "go": {
+   "source": "ecosyste.ms packages API, registry proxy.golang.org, sorted by dependent_packages_count",
+   "url": "https://packages.ecosyste.ms/api/v1/registries/proxy.golang.org/packages?sort=dependent_packages_count&order=desc&per_page=100",
+   "snapshot_date": "2026-12-08",
+   "metric": "dependent_packages_count",
+   "dependents": {
+    "golang.org/x/sys": 179073,
+    "github.com/stretchr/testify": 146490,
+    "golang.org/x/crypto": 125672,
+    "github.com/golang/protobuf": 123672,
+    "github.com/davecgh/go-spew": 118813,
+    "golang.org/x/text": 113820,
+    "golang.org/x/net": 112044,
+    "github.com/pkg/errors": 98949,
+    "gopkg.in/yaml.v3": 91103,
+    "gopkg.in/yaml.v2": 89653,
+    "google.golang.org/protobuf": 86079,
+    "github.com/google/go-cmp": 71578,
+    "github.com/pmezard/go-difflib": 69104,
+    "github.com/sirupsen/logrus": 62999,
+    "github.com/fsnotify/fsnotify": 60404,
+    "github.com/gogo/protobuf": 59168,
+    "github.com/spf13/pflag": 57644,
+    "google.golang.org/grpc": 56663,
+    "golang.org/x/tools": 55832,
+    "github.com/google/uuid": 55031,
+    "github.com/mattn/go-colorable": 50869,
+    "github.com/spf13/cobra": 50282,
+    "github.com/mattn/go-isatty": 49465,
+    "golang.org/x/sync": 48746,
+    "github.com/json-iterator/go": 48676,
+    "github.com/cespare/xxhash/v2": 47719,
+    "google.golang.org/genproto": 47144,
+    "github.com/modern-go/reflect2": 46474,
+    "google.golang.org/appengine": 44102,
+    "github.com/modern-go/concurrent": 43683,
+    "go.uber.org/atomic": 43007,
+    "github.com/golang/snappy": 41684,
+    "github.com/golang/groupcache": 41252,
+    "github.com/fatih/color": 39081,
+    "github.com/prometheus/common": 38694,
+    "gopkg.in/check.v1": 38591,
+    "golang.org/x/time": 38441,
+    "github.com/beorn7/perks": 37625,
+    "github.com/gorilla/websocket": 37531,
+    "github.com/spf13/viper": 37067,
+    "github.com/go-logr/logr": 36835,
+    "github.com/prometheus/client_golang": 36473,
+    "golang.org/x/oauth2": 36322,
+    "go.uber.org/zap": 35840,
+    "github.com/prometheus/procfs": 34604,
+    "github.com/klauspost/compress": 34277,
+    "github.com/mitchellh/mapstructure": 32864,
+    "gopkg.in/ini.v1": 32703,
+    "github.com/spf13/cast": 31940,
+    "github.com/onsi/gomega": 31033,
+    "github.com/prometheus/client_model": 30641,
+    "github.com/hashicorp/hcl": 30349,
+    "github.com/aws/aws-sdk-go": 30272,
+    "golang.org/x/term": 30257,
+    "github.com/gin-gonic/gin": 30041,
+    "github.com/spf13/afero": 29914,
+    "github.com/google/gofuzz": 29757,
+    "github.com/imdario/mergo": 29734,
+    "golang.org/x/xerrors": 29580,
+    "github.com/mitchellh/go-homedir": 29179,
+    "github.com/matttproud/golang_protobuf_extensions": 29067,
+    "github.com/kr/pretty": 28868,
+    "go.uber.org/multierr": 28728,
+    "cloud.google.com/go": 28537,
+    "github.com/onsi/ginkgo": 28326,
+    "golang.org/x/exp": 28047,
+    "github.com/BurntSushi/toml": 27921,
+    "github.com/lib/pq": 27676,
+    "github.com/magiconair/properties": 27556,
+    "github.com/gorilla/mux": 27498,
+    "github.com/go-sql-driver/mysql": 27375,
+    "github.com/golang/mock": 27218,
+    "github.com/pelletier/go-toml": 26833,
+    "k8s.io/client-go": 26126,
+    "github.com/hashicorp/golang-lru": 25900,
+    "k8s.io/api": 25785,
+    "go.opencensus.io": 24929,
+    "k8s.io/apimachinery": 24875,
+    "github.com/leodido/go-urn": 24848,
+    "github.com/mailru/easyjson": 24727,
+    "github.com/spf13/jwalterweatherman": 24609,
+    "github.com/inconshreveable/mousetrap": 24194,
+    "sigs.k8s.io/yaml": 23828,
+    "github.com/go-playground/universal-translator": 23362,
+    "github.com/gin-contrib/sse": 22995,
+    "github.com/go-playground/locales": 22381,
+    "golang.org/x/mod": 21959,
+    "github.com/pelletier/go-toml/v2": 21931,
+    "github.com/dustin/go-humanize": 21865,
+    "github.com/subosito/gotenv": 21273,
+    "github.com/go-playground/validator/v10": 21065,
+    "k8s.io/utils": 20971,
+    "github.com/mattn/go-runewidth": 20966,
+    "github.com/dgrijalva/jwt-go": 20379,
+    "github.com/stretchr/objx": 20211,
+    "github.com/golang/glog": 20146,
+    "github.com/hashicorp/go-multierror": 20099,
+    "github.com/go-openapi/jsonpointer": 20098,
+    "github.com/google/btree": 19921,
+    "github.com/docker/go-units": 19637
+   }
+  }
+ },
+ "shards": {
+  "pypi-1": [
+   {
+    "eco": "pypi",
+    "name": "boto3",
+    "rank": 1
+   },
+   {
+    "eco": "pypi",
+    "name": "packaging",
+    "rank": 2
+   },
+   {
+    "eco": "pypi",
+    "name": "typing-extensions",
+    "rank": 3
+   },
+   {
+    "eco": "pypi",
+    "name": "certifi",
+    "rank": 4
+   },
+   {
+    "eco": "pypi",
+    "name": "idna",
+    "rank": 5
+   },
+   {
+    "eco": "pypi",
+    "name": "urllib3",
+    "rank": 6
+   },
+   {
+    "eco": "pypi",
+    "name": "charset-normalizer",
+    "rank": 7
+   },
+   {
+    "eco": "pypi",
+    "name": "requests",
+    "rank": 8
+   },
+   {
+    "eco": "pypi",
+    "name": "cryptography",
+    "rank": 9
+   },
+   {
+    "eco": "pypi",
+    "name": "pyyaml",
+    "rank": 10
+   },
+   {
+    "eco": "pypi",
+    "name": "pluggy",
+    "rank": 11
+   },
+   {
+    "eco": "pypi",
+    "name": "cffi",
+    "rank": 12
+   },
+   {
+    "eco": "pypi",
+    "name": "python-dateutil",
+    "rank": 13
+   },
+   {
+    "eco": "pypi",
+    "name": "pycparser",
+    "rank": 14
+   },
+   {
+    "eco": "pypi",
+    "name": "pygments",
+    "rank": 15
+   },
+   {
+    "eco": "pypi",
+    "name": "pydantic",
+    "rank": 16
+   },
+   {
+    "eco": "pypi",
+    "name": "pydantic-core",
+    "rank": 17
+   },
+   {
+    "eco": "pypi",
+    "name": "numpy",
+    "rank": 18
+   },
+   {
+    "eco": "pypi",
+    "name": "click",
+    "rank": 19
+   },
+   {
+    "eco": "pypi",
+    "name": "setuptools",
+    "rank": 20
+   }
+  ],
+  "pypi-2": [
+   {
+    "eco": "pypi",
+    "name": "anyio",
+    "rank": 21
+   },
+   {
+    "eco": "pypi",
+    "name": "typing-inspection",
+    "rank": 22
+   },
+   {
+    "eco": "pypi",
+    "name": "annotated-types",
+    "rank": 23
+   },
+   {
+    "eco": "pypi",
+    "name": "pytest",
+    "rank": 24
+   },
+   {
+    "eco": "pypi",
+    "name": "h11",
+    "rank": 25
+   },
+   {
+    "eco": "pypi",
+    "name": "iniconfig",
+    "rank": 26
+   },
+   {
+    "eco": "pypi",
+    "name": "botocore",
+    "rank": 27
+   },
+   {
+    "eco": "pypi",
+    "name": "six",
+    "rank": 28
+   },
+   {
+    "eco": "pypi",
+    "name": "attrs",
+    "rank": 29
+   },
+   {
+    "eco": "pypi",
+    "name": "markupsafe",
+    "rank": 30
+   },
+   {
+    "eco": "pypi",
+    "name": "httpx",
+    "rank": 31
+   },
+   {
+    "eco": "pypi",
+    "name": "httpcore",
+    "rank": 32
+   },
+   {
+    "eco": "pypi",
+    "name": "protobuf",
+    "rank": 33
+   },
+   {
+    "eco": "pypi",
+    "name": "python-dotenv",
+    "rank": 34
+   },
+   {
+    "eco": "pypi",
+    "name": "pyjwt",
+    "rank": 35
+   },
+   {
+    "eco": "pypi",
+    "name": "s3transfer",
+    "rank": 36
+   },
+   {
+    "eco": "pypi",
+    "name": "opentelemetry-api",
+    "rank": 37
+   },
+   {
+    "eco": "pypi",
+    "name": "tzdata",
+    "rank": 38
+   },
+   {
+    "eco": "pypi",
+    "name": "starlette",
+    "rank": 39
+   },
+   {
+    "eco": "pypi",
+    "name": "pandas",
+    "rank": 40
+   }
+  ],
+  "pypi-3": [
+   {
+    "eco": "pypi",
+    "name": "pillow",
+    "rank": 41
+   },
+   {
+    "eco": "pypi",
+    "name": "jinja2",
+    "rank": 42
+   },
+   {
+    "eco": "pypi",
+    "name": "uvicorn",
+    "rank": 43
+   },
+   {
+    "eco": "pypi",
+    "name": "rpds-py",
+    "rank": 44
+   },
+   {
+    "eco": "pypi",
+    "name": "jsonschema",
+    "rank": 45
+   },
+   {
+    "eco": "pypi",
+    "name": "platformdirs",
+    "rank": 46
+   },
+   {
+    "eco": "pypi",
+    "name": "referencing",
+    "rank": 47
+   },
+   {
+    "eco": "pypi",
+    "name": "jsonschema-specifications",
+    "rank": 48
+   },
+   {
+    "eco": "pypi",
+    "name": "pathspec",
+    "rank": 49
+   },
+   {
+    "eco": "pypi",
+    "name": "filelock",
+    "rank": 50
+   },
+   {
+    "eco": "pypi",
+    "name": "jmespath",
+    "rank": 51
+   },
+   {
+    "eco": "pypi",
+    "name": "markdown-it-py",
+    "rank": 52
+   },
+   {
+    "eco": "pypi",
+    "name": "pip",
+    "rank": 53
+   },
+   {
+    "eco": "pypi",
+    "name": "tomlkit",
+    "rank": 54
+   },
+   {
+    "eco": "pypi",
+    "name": "rich",
+    "rank": 55
+   },
+   {
+    "eco": "pypi",
+    "name": "fsspec",
+    "rank": 56
+   },
+   {
+    "eco": "pypi",
+    "name": "mdurl",
+    "rank": 57
+   },
+   {
+    "eco": "pypi",
+    "name": "annotated-doc",
+    "rank": 58
+   },
+   {
+    "eco": "pypi",
+    "name": "multidict",
+    "rank": 59
+   },
+   {
+    "eco": "pypi",
+    "name": "aiobotocore",
+    "rank": 60
+   }
+  ],
+  "pypi-4": [
+   {
+    "eco": "pypi",
+    "name": "yarl",
+    "rank": 61
+   },
+   {
+    "eco": "pypi",
+    "name": "aiohttp",
+    "rank": 62
+   },
+   {
+    "eco": "pypi",
+    "name": "fastapi",
+    "rank": 63
+   },
+   {
+    "eco": "pypi",
+    "name": "websockets",
+    "rank": 64
+   },
+   {
+    "eco": "pypi",
+    "name": "propcache",
+    "rank": 65
+   },
+   {
+    "eco": "pypi",
+    "name": "python-multipart",
+    "rank": 66
+   },
+   {
+    "eco": "pypi",
+    "name": "frozenlist",
+    "rank": 67
+   },
+   {
+    "eco": "pypi",
+    "name": "sniffio",
+    "rank": 68
+   },
+   {
+    "eco": "pypi",
+    "name": "pydantic-settings",
+    "rank": 69
+   },
+   {
+    "eco": "pypi",
+    "name": "aiosignal",
+    "rank": 70
+   },
+   {
+    "eco": "pypi",
+    "name": "aiohappyeyeballs",
+    "rank": 71
+   },
+   {
+    "eco": "pypi",
+    "name": "googleapis-common-protos",
+    "rank": 72
+   },
+   {
+    "eco": "pypi",
+    "name": "tqdm",
+    "rank": 73
+   },
+   {
+    "eco": "pypi",
+    "name": "pyasn1",
+    "rank": 74
+   },
+   {
+    "eco": "pypi",
+    "name": "pytz",
+    "rank": 75
+   },
+   {
+    "eco": "pypi",
+    "name": "httpx2",
+    "rank": 76
+   },
+   {
+    "eco": "pypi",
+    "name": "truststore",
+    "rank": 77
+   },
+   {
+    "eco": "pypi",
+    "name": "httpcore2",
+    "rank": 78
+   },
+   {
+    "eco": "pypi",
+    "name": "wrapt",
+    "rank": 79
+   },
+   {
+    "eco": "pypi",
+    "name": "ruff",
+    "rank": 80
+   }
+  ],
+  "pypi-5": [
+   {
+    "eco": "pypi",
+    "name": "google-auth",
+    "rank": 81
+   },
+   {
+    "eco": "pypi",
+    "name": "lxml",
+    "rank": 82
+   },
+   {
+    "eco": "pypi",
+    "name": "trove-classifiers",
+    "rank": 83
+   },
+   {
+    "eco": "pypi",
+    "name": "jiter",
+    "rank": 84
+   },
+   {
+    "eco": "pypi",
+    "name": "sqlalchemy",
+    "rank": 85
+   },
+   {
+    "eco": "pypi",
+    "name": "scipy",
+    "rank": 86
+   },
+   {
+    "eco": "pypi",
+    "name": "tenacity",
+    "rank": 87
+   },
+   {
+    "eco": "pypi",
+    "name": "hatchling",
+    "rank": 88
+   },
+   {
+    "eco": "pypi",
+    "name": "pyarrow",
+    "rank": 89
+   },
+   {
+    "eco": "pypi",
+    "name": "greenlet",
+    "rank": 90
+   },
+   {
+    "eco": "pypi",
+    "name": "regex",
+    "rank": 91
+   },
+   {
+    "eco": "pypi",
+    "name": "pyparsing",
+    "rank": 92
+   },
+   {
+    "eco": "pypi",
+    "name": "psutil",
+    "rank": 93
+   },
+   {
+    "eco": "pypi",
+    "name": "pyasn1-modules",
+    "rank": 94
+   },
+   {
+    "eco": "pypi",
+    "name": "zipp",
+    "rank": 95
+   },
+   {
+    "eco": "pypi",
+    "name": "openai",
+    "rank": 96
+   },
+   {
+    "eco": "pypi",
+    "name": "watchfiles",
+    "rank": 97
+   },
+   {
+    "eco": "pypi",
+    "name": "grpcio-status",
+    "rank": 98
+   },
+   {
+    "eco": "pypi",
+    "name": "importlib-metadata",
+    "rank": 99
+   },
+   {
+    "eco": "pypi",
+    "name": "grpcio",
+    "rank": 100
+   }
+  ],
+  "npm-1": [
+   {
+    "eco": "npm",
+    "name": "typescript",
+    "rank": 1
+   },
+   {
+    "eco": "npm",
+    "name": "eslint",
+    "rank": 2
+   },
+   {
+    "eco": "npm",
+    "name": "react",
+    "rank": 3
+   },
+   {
+    "eco": "npm",
+    "name": "mocha",
+    "rank": 4
+   },
+   {
+    "eco": "npm",
+    "name": "@types/node",
+    "rank": 5
+   },
+   {
+    "eco": "npm",
+    "name": "jest",
+    "rank": 6
+   },
+   {
+    "eco": "npm",
+    "name": "prettier",
+    "rank": 7
+   },
+   {
+    "eco": "npm",
+    "name": "webpack",
+    "rank": 8
+   },
+   {
+    "eco": "npm",
+    "name": "react-dom",
+    "rank": 9
+   },
+   {
+    "eco": "npm",
+    "name": "@babel/core",
+    "rank": 10
+   },
+   {
+    "eco": "npm",
+    "name": "babel-loader",
+    "rank": 11
+   },
+   {
+    "eco": "npm",
+    "name": "eslint-plugin-import",
+    "rank": 12
+   },
+   {
+    "eco": "npm",
+    "name": "rimraf",
+    "rank": 13
+   },
+   {
+    "eco": "npm",
+    "name": "chai",
+    "rank": 14
+   },
+   {
+    "eco": "npm",
+    "name": "@types/jest",
+    "rank": 15
+   },
+   {
+    "eco": "npm",
+    "name": "lodash",
+    "rank": 16
+   },
+   {
+    "eco": "npm",
+    "name": "@babel/preset-env",
+    "rank": 17
+   },
+   {
+    "eco": "npm",
+    "name": "babel-eslint",
+    "rank": 18
+   },
+   {
+    "eco": "npm",
+    "name": "babel-core",
+    "rank": 19
+   },
+   {
+    "eco": "npm",
+    "name": "husky",
+    "rank": 20
+   },
+   {
+    "eco": "npm",
+    "name": "rollup",
+    "rank": 21
+   },
+   {
+    "eco": "npm",
+    "name": "chalk",
+    "rank": 22
+   },
+   {
+    "eco": "npm",
+    "name": "@typescript-eslint/eslint-plugin",
+    "rank": 23
+   },
+   {
+    "eco": "npm",
+    "name": "@typescript-eslint/parser",
+    "rank": 24
+   },
+   {
+    "eco": "npm",
+    "name": "tslib",
+    "rank": 25
+   },
+   {
+    "eco": "npm",
+    "name": "ts-node",
+    "rank": 26
+   },
+   {
+    "eco": "npm",
+    "name": "eslint-config-prettier",
+    "rank": 27
+   },
+   {
+    "eco": "npm",
+    "name": "webpack-cli",
+    "rank": 28
+   },
+   {
+    "eco": "npm",
+    "name": "@types/react",
+    "rank": 29
+   },
+   {
+    "eco": "npm",
+    "name": "ts-jest",
+    "rank": 30
+   },
+   {
+    "eco": "npm",
+    "name": "css-loader",
+    "rank": 31
+   },
+   {
+    "eco": "npm",
+    "name": "eslint-plugin-react",
+    "rank": 32
+   },
+   {
+    "eco": "npm",
+    "name": "eslint-plugin-prettier",
+    "rank": 33
+   },
+   {
+    "eco": "npm",
+    "name": "cross-env",
+    "rank": 34
+   },
+   {
+    "eco": "npm",
+    "name": "babel-cli",
+    "rank": 35
+   },
+   {
+    "eco": "npm",
+    "name": "axios",
+    "rank": 36
+   },
+   {
+    "eco": "npm",
+    "name": "vue",
+    "rank": 37
+   },
+   {
+    "eco": "npm",
+    "name": "express",
+    "rank": 38
+   },
+   {
+    "eco": "npm",
+    "name": "babel-preset-es2015",
+    "rank": 39
+   },
+   {
+    "eco": "npm",
+    "name": "autoprefixer",
+    "rank": 40
+   },
+   {
+    "eco": "npm",
+    "name": "webpack-dev-server",
+    "rank": 41
+   },
+   {
+    "eco": "npm",
+    "name": "babel-preset-env",
+    "rank": 42
+   },
+   {
+    "eco": "npm",
+    "name": "style-loader",
+    "rank": 43
+   },
+   {
+    "eco": "npm",
+    "name": "tslint",
+    "rank": 44
+   },
+   {
+    "eco": "npm",
+    "name": "@babel/cli",
+    "rank": 45
+   },
+   {
+    "eco": "npm",
+    "name": "lint-staged",
+    "rank": 46
+   },
+   {
+    "eco": "npm",
+    "name": "gulp",
+    "rank": 47
+   },
+   {
+    "eco": "npm",
+    "name": "sass-loader",
+    "rank": 48
+   },
+   {
+    "eco": "npm",
+    "name": "node-sass",
+    "rank": 49
+   },
+   {
+    "eco": "npm",
+    "name": "commander",
+    "rank": 50
+   }
+  ],
+  "npm-2": [
+   {
+    "eco": "npm",
+    "name": "fs-extra",
+    "rank": 51
+   },
+   {
+    "eco": "npm",
+    "name": "sinon",
+    "rank": 52
+   },
+   {
+    "eco": "npm",
+    "name": "vue-template-compiler",
+    "rank": 53
+   },
+   {
+    "eco": "npm",
+    "name": "@types/react-dom",
+    "rank": 54
+   },
+   {
+    "eco": "npm",
+    "name": "core-js",
+    "rank": 55
+   },
+   {
+    "eco": "npm",
+    "name": "babel-jest",
+    "rank": 56
+   },
+   {
+    "eco": "npm",
+    "name": "@babel/preset-react",
+    "rank": 57
+   },
+   {
+    "eco": "npm",
+    "name": "html-webpack-plugin",
+    "rank": 58
+   },
+   {
+    "eco": "npm",
+    "name": "@rollup/plugin-node-resolve",
+    "rank": 59
+   },
+   {
+    "eco": "npm",
+    "name": "nyc",
+    "rank": 60
+   },
+   {
+    "eco": "npm",
+    "name": "file-loader",
+    "rank": 61
+   },
+   {
+    "eco": "npm",
+    "name": "eslint-plugin-promise",
+    "rank": 62
+   },
+   {
+    "eco": "npm",
+    "name": "prop-types",
+    "rank": 63
+   },
+   {
+    "eco": "npm",
+    "name": "eslint-plugin-node",
+    "rank": 64
+   },
+   {
+    "eco": "npm",
+    "name": "request",
+    "rank": 65
+   },
+   {
+    "eco": "npm",
+    "name": "eslint-plugin-jsx-a11y",
+    "rank": 66
+   },
+   {
+    "eco": "npm",
+    "name": "@rollup/plugin-commonjs",
+    "rank": 67
+   },
+   {
+    "eco": "npm",
+    "name": "moment",
+    "rank": 68
+   },
+   {
+    "eco": "npm",
+    "name": "coveralls",
+    "rank": 69
+   },
+   {
+    "eco": "npm",
+    "name": "npm-run-all",
+    "rank": 70
+   },
+   {
+    "eco": "npm",
+    "name": "karma",
+    "rank": 71
+   },
+   {
+    "eco": "npm",
+    "name": "babel-preset-react",
+    "rank": 72
+   },
+   {
+    "eco": "npm",
+    "name": "@types/mocha",
+    "rank": 73
+   },
+   {
+    "eco": "npm",
+    "name": "eslint-config-standard",
+    "rank": 74
+   },
+   {
+    "eco": "npm",
+    "name": "postcss-loader",
+    "rank": 75
+   },
+   {
+    "eco": "npm",
+    "name": "eslint-plugin-standard",
+    "rank": 76
+   },
+   {
+    "eco": "npm",
+    "name": "glob",
+    "rank": 77
+   },
+   {
+    "eco": "npm",
+    "name": "inquirer",
+    "rank": 78
+   },
+   {
+    "eco": "npm",
+    "name": "@babel/plugin-proposal-class-properties",
+    "rank": 79
+   },
+   {
+    "eco": "npm",
+    "name": "eslint-plugin-vue",
+    "rank": 80
+   },
+   {
+    "eco": "npm",
+    "name": "url-loader",
+    "rank": 81
+   },
+   {
+    "eco": "npm",
+    "name": "debug",
+    "rank": 82
+   },
+   {
+    "eco": "npm",
+    "name": "@babel/runtime",
+    "rank": 83
+   },
+   {
+    "eco": "npm",
+    "name": "ts-loader",
+    "rank": 84
+   },
+   {
+    "eco": "npm",
+    "name": "react-scripts",
+    "rank": 85
+   },
+   {
+    "eco": "npm",
+    "name": "rollup-plugin-node-resolve",
+    "rank": 86
+   },
+   {
+    "eco": "npm",
+    "name": "sass",
+    "rank": 87
+   },
+   {
+    "eco": "npm",
+    "name": "istanbul",
+    "rank": 88
+   },
+   {
+    "eco": "npm",
+    "name": "rollup-plugin-terser",
+    "rank": 89
+   },
+   {
+    "eco": "npm",
+    "name": "eslint-config-airbnb",
+    "rank": 90
+   },
+   {
+    "eco": "npm",
+    "name": "rollup-plugin-babel",
+    "rank": 91
+   },
+   {
+    "eco": "npm",
+    "name": "@testing-library/react",
+    "rank": 92
+   },
+   {
+    "eco": "npm",
+    "name": "semver",
+    "rank": 93
+   },
+   {
+    "eco": "npm",
+    "name": "yargs",
+    "rank": 94
+   },
+   {
+    "eco": "npm",
+    "name": "dotenv",
+    "rank": 95
+   },
+   {
+    "eco": "npm",
+    "name": "@babel/plugin-transform-runtime",
+    "rank": 96
+   },
+   {
+    "eco": "npm",
+    "name": "rxjs",
+    "rank": 97
+   },
+   {
+    "eco": "npm",
+    "name": "@vue/cli-service",
+    "rank": 98
+   },
+   {
+    "eco": "npm",
+    "name": "uuid",
+    "rank": 99
+   },
+   {
+    "eco": "npm",
+    "name": "eslint-plugin-react-hooks",
+    "rank": 100
+   }
+  ],
+  "crates-1": [
+   {
+    "eco": "crates",
+    "name": "hashbrown",
+    "rank": 1
+   },
+   {
+    "eco": "crates",
+    "name": "syn",
+    "rank": 2
+   },
+   {
+    "eco": "crates",
+    "name": "getrandom",
+    "rank": 3
+   },
+   {
+    "eco": "crates",
+    "name": "bitflags",
+    "rank": 4
+   },
+   {
+    "eco": "crates",
+    "name": "rand_core",
+    "rank": 5
+   },
+   {
+    "eco": "crates",
+    "name": "rand",
+    "rank": 6
+   },
+   {
+    "eco": "crates",
+    "name": "base64",
+    "rank": 7
+   },
+   {
+    "eco": "crates",
+    "name": "libc",
+    "rank": 8
+   },
+   {
+    "eco": "crates",
+    "name": "quote",
+    "rank": 9
+   },
+   {
+    "eco": "crates",
+    "name": "proc-macro2",
+    "rank": 10
+   },
+   {
+    "eco": "crates",
+    "name": "windows-sys",
+    "rank": 11
+   },
+   {
+    "eco": "crates",
+    "name": "indexmap",
+    "rank": 12
+   },
+   {
+    "eco": "crates",
+    "name": "thiserror-impl",
+    "rank": 13
+   },
+   {
+    "eco": "crates",
+    "name": "thiserror",
+    "rank": 14
+   },
+   {
+    "eco": "crates",
+    "name": "itertools",
+    "rank": 15
+   },
+   {
+    "eco": "crates",
+    "name": "cfg-if",
+    "rank": 16
+   },
+   {
+    "eco": "crates",
+    "name": "memchr",
+    "rank": 17
+   },
+   {
+    "eco": "crates",
+    "name": "unicode-ident",
+    "rank": 18
+   },
+   {
+    "eco": "crates",
+    "name": "serde",
+    "rank": 19
+   },
+   {
+    "eco": "crates",
+    "name": "regex-syntax",
+    "rank": 20
+   },
+   {
+    "eco": "crates",
+    "name": "rand_chacha",
+    "rank": 21
+   },
+   {
+    "eco": "crates",
+    "name": "itoa",
+    "rank": 22
+   },
+   {
+    "eco": "crates",
+    "name": "serde_derive",
+    "rank": 23
+   },
+   {
+    "eco": "crates",
+    "name": "serde_json",
+    "rank": 24
+   },
+   {
+    "eco": "crates",
+    "name": "autocfg",
+    "rank": 25
+   },
+   {
+    "eco": "crates",
+    "name": "heck",
+    "rank": 26
+   },
+   {
+    "eco": "crates",
+    "name": "log",
+    "rank": 27
+   },
+   {
+    "eco": "crates",
+    "name": "once_cell",
+    "rank": 28
+   },
+   {
+    "eco": "crates",
+    "name": "cc",
+    "rank": 29
+   },
+   {
+    "eco": "crates",
+    "name": "regex-automata",
+    "rank": 30
+   },
+   {
+    "eco": "crates",
+    "name": "socket2",
+    "rank": 31
+   },
+   {
+    "eco": "crates",
+    "name": "smallvec",
+    "rank": 32
+   },
+   {
+    "eco": "crates",
+    "name": "digest",
+    "rank": 33
+   },
+   {
+    "eco": "crates",
+    "name": "rustix",
+    "rank": 34
+   },
+   {
+    "eco": "crates",
+    "name": "block-buffer",
+    "rank": 35
+   },
+   {
+    "eco": "crates",
+    "name": "regex",
+    "rank": 36
+   },
+   {
+    "eco": "crates",
+    "name": "aho-corasick",
+    "rank": 37
+   },
+   {
+    "eco": "crates",
+    "name": "cpufeatures",
+    "rank": 38
+   },
+   {
+    "eco": "crates",
+    "name": "linux-raw-sys",
+    "rank": 39
+   },
+   {
+    "eco": "crates",
+    "name": "ryu",
+    "rank": 40
+   },
+   {
+    "eco": "crates",
+    "name": "clap",
+    "rank": 41
+   },
+   {
+    "eco": "crates",
+    "name": "parking_lot_core",
+    "rank": 42
+   },
+   {
+    "eco": "crates",
+    "name": "bytes",
+    "rank": 43
+   },
+   {
+    "eco": "crates",
+    "name": "windows_x86_64_msvc",
+    "rank": 44
+   },
+   {
+    "eco": "crates",
+    "name": "pin-project-lite",
+    "rank": 45
+   },
+   {
+    "eco": "crates",
+    "name": "sha2",
+    "rank": 46
+   },
+   {
+    "eco": "crates",
+    "name": "parking_lot",
+    "rank": 47
+   },
+   {
+    "eco": "crates",
+    "name": "mio",
+    "rank": 48
+   },
+   {
+    "eco": "crates",
+    "name": "http",
+    "rank": 49
+   },
+   {
+    "eco": "crates",
+    "name": "strsim",
+    "rank": 50
+   }
+  ],
+  "crates-2": [
+   {
+    "eco": "crates",
+    "name": "num-traits",
+    "rank": 51
+   },
+   {
+    "eco": "crates",
+    "name": "version_check",
+    "rank": 52
+   },
+   {
+    "eco": "crates",
+    "name": "either",
+    "rank": 53
+   },
+   {
+    "eco": "crates",
+    "name": "windows_x86_64_gnu",
+    "rank": 54
+   },
+   {
+    "eco": "crates",
+    "name": "crypto-common",
+    "rank": 55
+   },
+   {
+    "eco": "crates",
+    "name": "windows-targets",
+    "rank": 56
+   },
+   {
+    "eco": "crates",
+    "name": "windows_aarch64_msvc",
+    "rank": 57
+   },
+   {
+    "eco": "crates",
+    "name": "windows_i686_msvc",
+    "rank": 58
+   },
+   {
+    "eco": "crates",
+    "name": "windows_i686_gnu",
+    "rank": 59
+   },
+   {
+    "eco": "crates",
+    "name": "winnow",
+    "rank": 60
+   },
+   {
+    "eco": "crates",
+    "name": "semver",
+    "rank": 61
+   },
+   {
+    "eco": "crates",
+    "name": "tokio",
+    "rank": 62
+   },
+   {
+    "eco": "crates",
+    "name": "lock_api",
+    "rank": 63
+   },
+   {
+    "eco": "crates",
+    "name": "anyhow",
+    "rank": 64
+   },
+   {
+    "eco": "crates",
+    "name": "lazy_static",
+    "rank": 65
+   },
+   {
+    "eco": "crates",
+    "name": "windows_aarch64_gnullvm",
+    "rank": 66
+   },
+   {
+    "eco": "crates",
+    "name": "windows_x86_64_gnullvm",
+    "rank": 67
+   },
+   {
+    "eco": "crates",
+    "name": "zerocopy",
+    "rank": 68
+   },
+   {
+    "eco": "crates",
+    "name": "futures-core",
+    "rank": 69
+   },
+   {
+    "eco": "crates",
+    "name": "idna",
+    "rank": 70
+   },
+   {
+    "eco": "crates",
+    "name": "toml",
+    "rank": 71
+   },
+   {
+    "eco": "crates",
+    "name": "futures-util",
+    "rank": 72
+   },
+   {
+    "eco": "crates",
+    "name": "slab",
+    "rank": 73
+   },
+   {
+    "eco": "crates",
+    "name": "futures-task",
+    "rank": 74
+   },
+   {
+    "eco": "crates",
+    "name": "scopeguard",
+    "rank": 75
+   },
+   {
+    "eco": "crates",
+    "name": "typenum",
+    "rank": 76
+   },
+   {
+    "eco": "crates",
+    "name": "miniz_oxide",
+    "rank": 77
+   },
+   {
+    "eco": "crates",
+    "name": "shlex",
+    "rank": 78
+   },
+   {
+    "eco": "crates",
+    "name": "fastrand",
+    "rank": 79
+   },
+   {
+    "eco": "crates",
+    "name": "hyper",
+    "rank": 80
+   },
+   {
+    "eco": "crates",
+    "name": "rustls",
+    "rank": 81
+   },
+   {
+    "eco": "crates",
+    "name": "crossbeam-utils",
+    "rank": 82
+   },
+   {
+    "eco": "crates",
+    "name": "percent-encoding",
+    "rank": 83
+   },
+   {
+    "eco": "crates",
+    "name": "generic-array",
+    "rank": 84
+   },
+   {
+    "eco": "crates",
+    "name": "equivalent",
+    "rank": 85
+   },
+   {
+    "eco": "crates",
+    "name": "http-body",
+    "rank": 86
+   },
+   {
+    "eco": "crates",
+    "name": "futures-channel",
+    "rank": 87
+   },
+   {
+    "eco": "crates",
+    "name": "futures-sink",
+    "rank": 88
+   },
+   {
+    "eco": "crates",
+    "name": "errno",
+    "rank": 89
+   },
+   {
+    "eco": "crates",
+    "name": "url",
+    "rank": 90
+   },
+   {
+    "eco": "crates",
+    "name": "toml_datetime",
+    "rank": 91
+   },
+   {
+    "eco": "crates",
+    "name": "time",
+    "rank": 92
+   },
+   {
+    "eco": "crates",
+    "name": "tracing-core",
+    "rank": 93
+   },
+   {
+    "eco": "crates",
+    "name": "ppv-lite86",
+    "rank": 94
+   },
+   {
+    "eco": "crates",
+    "name": "tracing",
+    "rank": 95
+   },
+   {
+    "eco": "crates",
+    "name": "clap_lex",
+    "rank": 96
+   },
+   {
+    "eco": "crates",
+    "name": "rustc-hash",
+    "rank": 97
+   },
+   {
+    "eco": "crates",
+    "name": "toml_edit",
+    "rank": 98
+   },
+   {
+    "eco": "crates",
+    "name": "futures-io",
+    "rank": 99
+   },
+   {
+    "eco": "crates",
+    "name": "tempfile",
+    "rank": 100
+   }
+  ],
+  "maven-1": [
+   {
+    "eco": "maven",
+    "name": "junit:junit",
+    "rank": 1
+   },
+   {
+    "eco": "maven",
+    "name": "org.scala-lang:scala-library",
+    "rank": 2
+   },
+   {
+    "eco": "maven",
+    "name": "org.slf4j:slf4j-api",
+    "rank": 3
+   },
+   {
+    "eco": "maven",
+    "name": "com.google.guava:guava",
+    "rank": 4
+   },
+   {
+    "eco": "maven",
+    "name": "ch.qos.logback:logback-classic",
+    "rank": 5
+   },
+   {
+    "eco": "maven",
+    "name": "org.mockito:mockito-core",
+    "rank": 6
+   },
+   {
+    "eco": "maven",
+    "name": "com.fasterxml.jackson.core:jackson-databind",
+    "rank": 7
+   },
+   {
+    "eco": "maven",
+    "name": "org.apache.commons:commons-lang3",
+    "rank": 8
+   },
+   {
+    "eco": "maven",
+    "name": "commons-io:commons-io",
+    "rank": 9
+   },
+   {
+    "eco": "maven",
+    "name": "org.jetbrains.kotlin:kotlin-stdlib-common",
+    "rank": 10
+   },
+   {
+    "eco": "maven",
+    "name": "org.projectlombok:lombok",
+    "rank": 11
+   },
+   {
+    "eco": "maven",
+    "name": "org.jetbrains.kotlin:kotlin-stdlib-jdk8",
+    "rank": 12
+   },
+   {
+    "eco": "maven",
+    "name": "javax.servlet:javax.servlet-api",
+    "rank": 13
+   },
+   {
+    "eco": "maven",
+    "name": "org.assertj:assertj-core",
+    "rank": 14
+   },
+   {
+    "eco": "maven",
+    "name": "log4j:log4j",
+    "rank": 15
+   },
+   {
+    "eco": "maven",
+    "name": "org.slf4j:slf4j-log4j12",
+    "rank": 16
+   },
+   {
+    "eco": "maven",
+    "name": "com.google.code.gson:gson",
+    "rank": 17
+   },
+   {
+    "eco": "maven",
+    "name": "com.fasterxml.jackson.core:jackson-core",
+    "rank": 18
+   },
+   {
+    "eco": "maven",
+    "name": "org.mockito:mockito-all",
+    "rank": 19
+   },
+   {
+    "eco": "maven",
+    "name": "org.slf4j:slf4j-simple",
+    "rank": 20
+   }
+  ],
+  "maven-2": [
+   {
+    "eco": "maven",
+    "name": "org.junit.jupiter:junit-jupiter-api",
+    "rank": 21
+   },
+   {
+    "eco": "maven",
+    "name": "org.apache.httpcomponents:httpclient",
+    "rank": 22
+   },
+   {
+    "eco": "maven",
+    "name": "org.junit.jupiter:junit-jupiter-engine",
+    "rank": 23
+   },
+   {
+    "eco": "maven",
+    "name": "com.fasterxml.jackson.core:jackson-annotations",
+    "rank": 24
+   },
+   {
+    "eco": "maven",
+    "name": "com.google.code.findbugs:jsr305",
+    "rank": 25
+   },
+   {
+    "eco": "maven",
+    "name": "commons-codec:commons-codec",
+    "rank": 26
+   },
+   {
+    "eco": "maven",
+    "name": "org.scala-lang:scala-reflect",
+    "rank": 27
+   },
+   {
+    "eco": "maven",
+    "name": "org.jetbrains.kotlin:kotlin-stdlib",
+    "rank": 28
+   },
+   {
+    "eco": "maven",
+    "name": "org.springframework:spring-context",
+    "rank": 29
+   },
+   {
+    "eco": "maven",
+    "name": "org.testng:testng",
+    "rank": 30
+   },
+   {
+    "eco": "maven",
+    "name": "commons-lang:commons-lang",
+    "rank": 31
+   },
+   {
+    "eco": "maven",
+    "name": "org.springframework.boot:spring-boot-starter-test",
+    "rank": 32
+   },
+   {
+    "eco": "maven",
+    "name": "joda-time:joda-time",
+    "rank": 33
+   },
+   {
+    "eco": "maven",
+    "name": "org.apache.logging.log4j:log4j-core",
+    "rank": 34
+   },
+   {
+    "eco": "maven",
+    "name": "commons-logging:commons-logging",
+    "rank": 35
+   },
+   {
+    "eco": "maven",
+    "name": "org.springframework.boot:spring-boot-starter-web",
+    "rank": 36
+   },
+   {
+    "eco": "maven",
+    "name": "org.scalatest:scalatest_2.12",
+    "rank": 37
+   },
+   {
+    "eco": "maven",
+    "name": "javax.servlet:servlet-api",
+    "rank": 38
+   },
+   {
+    "eco": "maven",
+    "name": "org.scalatest:scalatest_2.11",
+    "rank": 39
+   },
+   {
+    "eco": "maven",
+    "name": "com.h2database:h2",
+    "rank": 40
+   }
+  ],
+  "maven-3": [
+   {
+    "eco": "maven",
+    "name": "org.slf4j:jcl-over-slf4j",
+    "rank": 41
+   },
+   {
+    "eco": "maven",
+    "name": "org.springframework:spring-test",
+    "rank": 42
+   },
+   {
+    "eco": "maven",
+    "name": "org.apache.logging.log4j:log4j-api",
+    "rank": 43
+   },
+   {
+    "eco": "maven",
+    "name": "org.springframework.boot:spring-boot-configuration-processor",
+    "rank": 44
+   },
+   {
+    "eco": "maven",
+    "name": "org.apache.maven:maven-plugin-api",
+    "rank": 45
+   },
+   {
+    "eco": "maven",
+    "name": "org.springframework:spring-core",
+    "rank": 46
+   },
+   {
+    "eco": "maven",
+    "name": "org.springframework:spring-web",
+    "rank": 47
+   },
+   {
+    "eco": "maven",
+    "name": "org.scala-lang:scala-compiler",
+    "rank": 48
+   },
+   {
+    "eco": "maven",
+    "name": "org.springframework.boot:spring-boot-autoconfigure",
+    "rank": 49
+   },
+   {
+    "eco": "maven",
+    "name": "org.hamcrest:hamcrest-all",
+    "rank": 50
+   },
+   {
+    "eco": "maven",
+    "name": "org.apache.logging.log4j:log4j-slf4j-impl",
+    "rank": 51
+   },
+   {
+    "eco": "maven",
+    "name": "mysql:mysql-connector-java",
+    "rank": 52
+   },
+   {
+    "eco": "maven",
+    "name": "org.springframework.boot:spring-boot-starter",
+    "rank": 53
+   },
+   {
+    "eco": "maven",
+    "name": "org.scala-js:scalajs-library_2.13",
+    "rank": 54
+   },
+   {
+    "eco": "maven",
+    "name": "javax.inject:javax.inject",
+    "rank": 55
+   },
+   {
+    "eco": "maven",
+    "name": "javax.annotation:javax.annotation-api",
+    "rank": 56
+   },
+   {
+    "eco": "maven",
+    "name": "org.junit.jupiter:junit-jupiter",
+    "rank": 57
+   },
+   {
+    "eco": "maven",
+    "name": "org.osgi:org.osgi.core",
+    "rank": 58
+   },
+   {
+    "eco": "maven",
+    "name": "com.squareup.okhttp3:okhttp",
+    "rank": 59
+   },
+   {
+    "eco": "maven",
+    "name": "org.springframework.boot:spring-boot-dependencies",
+    "rank": 60
+   }
+  ],
+  "maven-4": [
+   {
+    "eco": "maven",
+    "name": "org.jetbrains.kotlin:kotlin-reflect",
+    "rank": 61
+   },
+   {
+    "eco": "maven",
+    "name": "javax.validation:validation-api",
+    "rank": 62
+   },
+   {
+    "eco": "maven",
+    "name": "ch.qos.logback:logback-core",
+    "rank": 63
+   },
+   {
+    "eco": "maven",
+    "name": "org.scala-lang:scala3-library_3",
+    "rank": 64
+   },
+   {
+    "eco": "maven",
+    "name": "org.scala-js:scalajs-test-bridge_2.13",
+    "rank": 65
+   },
+   {
+    "eco": "maven",
+    "name": "org.springframework:spring-beans",
+    "rank": 66
+   },
+   {
+    "eco": "maven",
+    "name": "com.alibaba:fastjson",
+    "rank": 67
+   },
+   {
+    "eco": "maven",
+    "name": "commons-collections:commons-collections",
+    "rank": 68
+   },
+   {
+    "eco": "maven",
+    "name": "com.google.protobuf:protobuf-java",
+    "rank": 69
+   },
+   {
+    "eco": "maven",
+    "name": "org.scalatest:scalatest_2.13",
+    "rank": 70
+   },
+   {
+    "eco": "maven",
+    "name": "com.google.inject:guice",
+    "rank": 71
+   },
+   {
+    "eco": "maven",
+    "name": "javax.xml.bind:jaxb-api",
+    "rank": 72
+   },
+   {
+    "eco": "maven",
+    "name": "com.fasterxml.jackson.datatype:jackson-datatype-jsr310",
+    "rank": 73
+   },
+   {
+    "eco": "maven",
+    "name": "org.junit.jupiter:junit-jupiter-params",
+    "rank": 74
+   },
+   {
+    "eco": "maven",
+    "name": "org.apache.maven.plugin-tools:maven-plugin-annotations",
+    "rank": 75
+   },
+   {
+    "eco": "maven",
+    "name": "org.hamcrest:hamcrest-library",
+    "rank": 76
+   },
+   {
+    "eco": "maven",
+    "name": "org.hamcrest:hamcrest-core",
+    "rank": 77
+   },
+   {
+    "eco": "maven",
+    "name": "commons-beanutils:commons-beanutils",
+    "rank": 78
+   },
+   {
+    "eco": "maven",
+    "name": "org.springframework:spring-webmvc",
+    "rank": 79
+   },
+   {
+    "eco": "maven",
+    "name": "org.scala-js:scalajs-library_2.12",
+    "rank": 80
+   }
+  ],
+  "maven-5": [
+   {
+    "eco": "maven",
+    "name": "org.apache.httpcomponents:httpcore",
+    "rank": 81
+   },
+   {
+    "eco": "maven",
+    "name": "commons-cli:commons-cli",
+    "rank": 82
+   },
+   {
+    "eco": "maven",
+    "name": "org.apache.maven:maven-core",
+    "rank": 83
+   },
+   {
+    "eco": "maven",
+    "name": "org.easymock:easymock",
+    "rank": 84
+   },
+   {
+    "eco": "maven",
+    "name": "org.json:json",
+    "rank": 85
+   },
+   {
+    "eco": "maven",
+    "name": "org.yaml:snakeyaml",
+    "rank": 86
+   },
+   {
+    "eco": "maven",
+    "name": "org.eclipse.jetty:jetty-server",
+    "rank": 87
+   },
+   {
+    "eco": "maven",
+    "name": "org.apache.commons:commons-collections4",
+    "rank": 88
+   },
+   {
+    "eco": "maven",
+    "name": "org.reflections:reflections",
+    "rank": 89
+   },
+   {
+    "eco": "maven",
+    "name": "org.springframework:spring-jdbc",
+    "rank": 90
+   },
+   {
+    "eco": "maven",
+    "name": "org.powermock:powermock-module-junit4",
+    "rank": 91
+   },
+   {
+    "eco": "maven",
+    "name": "org.jetbrains:annotations",
+    "rank": 92
+   },
+   {
+    "eco": "maven",
+    "name": "org.postgresql:postgresql",
+    "rank": 93
+   },
+   {
+    "eco": "maven",
+    "name": "org.slf4j:jul-to-slf4j",
+    "rank": 94
+   },
+   {
+    "eco": "maven",
+    "name": "org.junit.vintage:junit-vintage-engine",
+    "rank": 95
+   },
+   {
+    "eco": "maven",
+    "name": "org.javassist:javassist",
+    "rank": 96
+   },
+   {
+    "eco": "maven",
+    "name": "com.typesafe:config",
+    "rank": 97
+   },
+   {
+    "eco": "maven",
+    "name": "com.fasterxml.jackson.dataformat:jackson-dataformat-yaml",
+    "rank": 98
+   },
+   {
+    "eco": "maven",
+    "name": "com.novocode:junit-interface",
+    "rank": 99
+   },
+   {
+    "eco": "maven",
+    "name": "org.hibernate:hibernate-core",
+    "rank": 100
+   }
+  ],
+  "go-1": [
+   {
+    "eco": "go",
+    "name": "golang.org/x/sys",
+    "rank": 1
+   },
+   {
+    "eco": "go",
+    "name": "github.com/stretchr/testify",
+    "rank": 2
+   },
+   {
+    "eco": "go",
+    "name": "golang.org/x/crypto",
+    "rank": 3
+   },
+   {
+    "eco": "go",
+    "name": "github.com/golang/protobuf",
+    "rank": 4
+   },
+   {
+    "eco": "go",
+    "name": "github.com/davecgh/go-spew",
+    "rank": 5
+   },
+   {
+    "eco": "go",
+    "name": "golang.org/x/text",
+    "rank": 6
+   },
+   {
+    "eco": "go",
+    "name": "golang.org/x/net",
+    "rank": 7
+   },
+   {
+    "eco": "go",
+    "name": "github.com/pkg/errors",
+    "rank": 8
+   },
+   {
+    "eco": "go",
+    "name": "gopkg.in/yaml.v3",
+    "rank": 9
+   },
+   {
+    "eco": "go",
+    "name": "gopkg.in/yaml.v2",
+    "rank": 10
+   },
+   {
+    "eco": "go",
+    "name": "google.golang.org/protobuf",
+    "rank": 11
+   },
+   {
+    "eco": "go",
+    "name": "github.com/google/go-cmp",
+    "rank": 12
+   },
+   {
+    "eco": "go",
+    "name": "github.com/pmezard/go-difflib",
+    "rank": 13
+   },
+   {
+    "eco": "go",
+    "name": "github.com/sirupsen/logrus",
+    "rank": 14
+   },
+   {
+    "eco": "go",
+    "name": "github.com/fsnotify/fsnotify",
+    "rank": 15
+   },
+   {
+    "eco": "go",
+    "name": "github.com/gogo/protobuf",
+    "rank": 16
+   },
+   {
+    "eco": "go",
+    "name": "github.com/spf13/pflag",
+    "rank": 17
+   },
+   {
+    "eco": "go",
+    "name": "google.golang.org/grpc",
+    "rank": 18
+   },
+   {
+    "eco": "go",
+    "name": "golang.org/x/tools",
+    "rank": 19
+   },
+   {
+    "eco": "go",
+    "name": "github.com/google/uuid",
+    "rank": 20
+   },
+   {
+    "eco": "go",
+    "name": "github.com/mattn/go-colorable",
+    "rank": 21
+   },
+   {
+    "eco": "go",
+    "name": "github.com/spf13/cobra",
+    "rank": 22
+   },
+   {
+    "eco": "go",
+    "name": "github.com/mattn/go-isatty",
+    "rank": 23
+   },
+   {
+    "eco": "go",
+    "name": "golang.org/x/sync",
+    "rank": 24
+   },
+   {
+    "eco": "go",
+    "name": "github.com/json-iterator/go",
+    "rank": 25
+   }
+  ],
+  "go-2": [
+   {
+    "eco": "go",
+    "name": "github.com/cespare/xxhash/v2",
+    "rank": 26
+   },
+   {
+    "eco": "go",
+    "name": "google.golang.org/genproto",
+    "rank": 27
+   },
+   {
+    "eco": "go",
+    "name": "github.com/modern-go/reflect2",
+    "rank": 28
+   },
+   {
+    "eco": "go",
+    "name": "google.golang.org/appengine",
+    "rank": 29
+   },
+   {
+    "eco": "go",
+    "name": "github.com/modern-go/concurrent",
+    "rank": 30
+   },
+   {
+    "eco": "go",
+    "name": "go.uber.org/atomic",
+    "rank": 31
+   },
+   {
+    "eco": "go",
+    "name": "github.com/golang/snappy",
+    "rank": 32
+   },
+   {
+    "eco": "go",
+    "name": "github.com/golang/groupcache",
+    "rank": 33
+   },
+   {
+    "eco": "go",
+    "name": "github.com/fatih/color",
+    "rank": 34
+   },
+   {
+    "eco": "go",
+    "name": "github.com/prometheus/common",
+    "rank": 35
+   },
+   {
+    "eco": "go",
+    "name": "gopkg.in/check.v1",
+    "rank": 36
+   },
+   {
+    "eco": "go",
+    "name": "golang.org/x/time",
+    "rank": 37
+   },
+   {
+    "eco": "go",
+    "name": "github.com/beorn7/perks",
+    "rank": 38
+   },
+   {
+    "eco": "go",
+    "name": "github.com/gorilla/websocket",
+    "rank": 39
+   },
+   {
+    "eco": "go",
+    "name": "github.com/spf13/viper",
+    "rank": 40
+   },
+   {
+    "eco": "go",
+    "name": "github.com/go-logr/logr",
+    "rank": 41
+   },
+   {
+    "eco": "go",
+    "name": "github.com/prometheus/client_golang",
+    "rank": 42
+   },
+   {
+    "eco": "go",
+    "name": "golang.org/x/oauth2",
+    "rank": 43
+   },
+   {
+    "eco": "go",
+    "name": "go.uber.org/zap",
+    "rank": 44
+   },
+   {
+    "eco": "go",
+    "name": "github.com/prometheus/procfs",
+    "rank": 45
+   },
+   {
+    "eco": "go",
+    "name": "github.com/klauspost/compress",
+    "rank": 46
+   },
+   {
+    "eco": "go",
+    "name": "github.com/mitchellh/mapstructure",
+    "rank": 47
+   },
+   {
+    "eco": "go",
+    "name": "gopkg.in/ini.v1",
+    "rank": 48
+   },
+   {
+    "eco": "go",
+    "name": "github.com/spf13/cast",
+    "rank": 49
+   },
+   {
+    "eco": "go",
+    "name": "github.com/onsi/gomega",
+    "rank": 50
+   }
+  ],
+  "go-3": [
+   {
+    "eco": "go",
+    "name": "github.com/prometheus/client_model",
+    "rank": 51
+   },
+   {
+    "eco": "go",
+    "name": "github.com/hashicorp/hcl",
+    "rank": 52
+   },
+   {
+    "eco": "go",
+    "name": "github.com/aws/aws-sdk-go",
+    "rank": 53
+   },
+   {
+    "eco": "go",
+    "name": "golang.org/x/term",
+    "rank": 54
+   },
+   {
+    "eco": "go",
+    "name": "github.com/gin-gonic/gin",
+    "rank": 55
+   },
+   {
+    "eco": "go",
+    "name": "github.com/spf13/afero",
+    "rank": 56
+   },
+   {
+    "eco": "go",
+    "name": "github.com/google/gofuzz",
+    "rank": 57
+   },
+   {
+    "eco": "go",
+    "name": "github.com/imdario/mergo",
+    "rank": 58
+   },
+   {
+    "eco": "go",
+    "name": "golang.org/x/xerrors",
+    "rank": 59
+   },
+   {
+    "eco": "go",
+    "name": "github.com/mitchellh/go-homedir",
+    "rank": 60
+   },
+   {
+    "eco": "go",
+    "name": "github.com/matttproud/golang_protobuf_extensions",
+    "rank": 61
+   },
+   {
+    "eco": "go",
+    "name": "github.com/kr/pretty",
+    "rank": 62
+   },
+   {
+    "eco": "go",
+    "name": "go.uber.org/multierr",
+    "rank": 63
+   },
+   {
+    "eco": "go",
+    "name": "cloud.google.com/go",
+    "rank": 64
+   },
+   {
+    "eco": "go",
+    "name": "github.com/onsi/ginkgo",
+    "rank": 65
+   },
+   {
+    "eco": "go",
+    "name": "golang.org/x/exp",
+    "rank": 66
+   },
+   {
+    "eco": "go",
+    "name": "github.com/BurntSushi/toml",
+    "rank": 67
+   },
+   {
+    "eco": "go",
+    "name": "github.com/lib/pq",
+    "rank": 68
+   },
+   {
+    "eco": "go",
+    "name": "github.com/magiconair/properties",
+    "rank": 69
+   },
+   {
+    "eco": "go",
+    "name": "github.com/gorilla/mux",
+    "rank": 70
+   },
+   {
+    "eco": "go",
+    "name": "github.com/go-sql-driver/mysql",
+    "rank": 71
+   },
+   {
+    "eco": "go",
+    "name": "github.com/golang/mock",
+    "rank": 72
+   },
+   {
+    "eco": "go",
+    "name": "github.com/pelletier/go-toml",
+    "rank": 73
+   },
+   {
+    "eco": "go",
+    "name": "k8s.io/client-go",
+    "rank": 74
+   },
+   {
+    "eco": "go",
+    "name": "github.com/hashicorp/golang-lru",
+    "rank": 75
+   }
+  ],
+  "go-4": [
+   {
+    "eco": "go",
+    "name": "k8s.io/api",
+    "rank": 76
+   },
+   {
+    "eco": "go",
+    "name": "go.opencensus.io",
+    "rank": 77
+   },
+   {
+    "eco": "go",
+    "name": "k8s.io/apimachinery",
+    "rank": 78
+   },
+   {
+    "eco": "go",
+    "name": "github.com/leodido/go-urn",
+    "rank": 79
+   },
+   {
+    "eco": "go",
+    "name": "github.com/mailru/easyjson",
+    "rank": 80
+   },
+   {
+    "eco": "go",
+    "name": "github.com/spf13/jwalterweatherman",
+    "rank": 81
+   },
+   {
+    "eco": "go",
+    "name": "github.com/inconshreveable/mousetrap",
+    "rank": 82
+   },
+   {
+    "eco": "go",
+    "name": "sigs.k8s.io/yaml",
+    "rank": 83
+   },
+   {
+    "eco": "go",
+    "name": "github.com/go-playground/universal-translator",
+    "rank": 84
+   },
+   {
+    "eco": "go",
+    "name": "github.com/gin-contrib/sse",
+    "rank": 85
+   },
+   {
+    "eco": "go",
+    "name": "github.com/go-playground/locales",
+    "rank": 86
+   },
+   {
+    "eco": "go",
+    "name": "golang.org/x/mod",
+    "rank": 87
+   },
+   {
+    "eco": "go",
+    "name": "github.com/pelletier/go-toml/v2",
+    "rank": 88
+   },
+   {
+    "eco": "go",
+    "name": "github.com/dustin/go-humanize",
+    "rank": 89
+   },
+   {
+    "eco": "go",
+    "name": "github.com/subosito/gotenv",
+    "rank": 90
+   },
+   {
+    "eco": "go",
+    "name": "github.com/go-playground/validator/v10",
+    "rank": 91
+   },
+   {
+    "eco": "go",
+    "name": "k8s.io/utils",
+    "rank": 92
+   },
+   {
+    "eco": "go",
+    "name": "github.com/mattn/go-runewidth",
+    "rank": 93
+   },
+   {
+    "eco": "go",
+    "name": "github.com/dgrijalva/jwt-go",
+    "rank": 94
+   },
+   {
+    "eco": "go",
+    "name": "github.com/stretchr/objx",
+    "rank": 95
+   },
+   {
+    "eco": "go",
+    "name": "github.com/golang/glog",
+    "rank": 96
+   },
+   {
+    "eco": "go",
+    "name": "github.com/hashicorp/go-multierror",
+    "rank": 97
+   },
+   {
+    "eco": "go",
+    "name": "github.com/go-openapi/jsonpointer",
+    "rank": 98
+   },
+   {
+    "eco": "go",
+    "name": "github.com/google/btree",
+    "rank": 99
+   },
+   {
+    "eco": "go",
+    "name": "github.com/docker/go-units",
+    "rank": 100
+   }
+  ]
+ }
+}

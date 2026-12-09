@@ -1,0 +1,68 @@
+name: exposure
+# Open-source post-quantum exposure map: inventory of classical public-key crypto usage in the most
+# depended-on packages, one shard of ~20-50 packages per job. Reuses existing tools only
+# (sonar-cryptography via CBOMkit-action container, cbomkit-theia, go list, deps.dev); see
+# tools/exposure_scan.py. Each job uploads one per-shard JSON artifact; tools/exposure_merge.py
+# combines them into results/exposure/. Dispatched manually, a batch of shards at a time.
+on:
+  workflow_dispatch:
+    inputs:
+      shard:
+        description: 'Comma-separated shard ids from tools/exposure/packages.json (e.g. pypi-1,pypi-2; optional @lo-hi rank slice)'
+        required: true
+permissions:
+  contents: read
+env:
+  CBOMKIT_IMAGE: ghcr.io/cbomkit/cbomkit-action:v2.4.0
+  THEIA_VERSION: v1.2.0
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    outputs:
+      shards: ${{ steps.p.outputs.shards }}
+    steps:
+      - id: p
+        env: { SHARD: '${{ inputs.shard }}' }
+        run: echo "shards=$(python3 -c 'import json,os;print(json.dumps([s.strip() for s in os.environ["SHARD"].split(",") if s.strip()]))')" >> "$GITHUB_OUTPUT"
+  scan:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-go@v5
+        with: { go-version: stable, cache: false }
+      - name: install cbomkit-theia
+        run: |
+          GOBIN="$RUNNER_TEMP/bin" timeout 480 go install "github.com/cbomkit/cbomkit-theia@${THEIA_VERSION}"
+          echo "THEIA_BIN=$RUNNER_TEMP/bin/cbomkit-theia" >> "$GITHUB_ENV"
+          echo "GO_VERSION_STR=$(go version)" >> "$GITHUB_ENV"
+      - name: pull CBOMkit-action image (sonar-cryptography)
+        if: startsWith(matrix.shard, 'pypi') || startsWith(matrix.shard, 'maven')
+        run: |
+          timeout 300 docker pull "$CBOMKIT_IMAGE"
+          echo "CBOMKIT_DIGEST=$(docker inspect --format '{{index .RepoDigests 0}}' "$CBOMKIT_IMAGE")" >> "$GITHUB_ENV"
+      - name: scan shard
+        env:
+          SONAR_TIMEOUT: '300'
+          THEIA_TIMEOUT: '150'
+          JOB_BUDGET: '840'
+          HARD_DEADLINE: '1080'
+        run: |
+          mkdir -p out
+          timeout 1200 python3 tools/exposure_scan.py --shard "${{ matrix.shard }}" --out out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exposure-${{ matrix.shard }}
+          path: out/shard-*.json
+          retention-days: 30
+          if-no-files-found: warn
