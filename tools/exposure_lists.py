@@ -21,6 +21,13 @@ def get(url, raw=False):
     return data.decode() if raw else json.loads(data)
 
 
+CONTROLS = {
+    "pypi": ["pyjwt", "paramiko", "pyopenssl", "jwcrypto", "google-auth", "cryptography"],
+    "maven": ["com.nimbusds:nimbus-jose-jwt", "com.auth0:java-jwt", "io.jsonwebtoken:jjwt-impl",
+              "org.bouncycastle:bcpkix-jdk18on", "com.github.mwiede:jsch", "org.apache.sshd:sshd-common"],
+}
+
+
 def gh_head(repo, branch="main"):
     try:
         return subprocess.check_output(["gh", "api", f"repos/{repo}/commits/{branch}", "--jq", ".sha"],
@@ -75,6 +82,11 @@ def main():
         for i in range(0, len(names), k):
             shards[f"{eco}-{i // k + 1}"] = [{"eco": eco, "name": nm, "rank": i + j + 1}
                                              for j, nm in enumerate(names[i:i + k])]
+    # positive controls (not part of the ranked lists): packages known to use classical public-key crypto
+    # through the APIs the source scanner has rules for; used to check that the scanner detects anything at all
+    for eco, names in CONTROLS.items():
+        shards[f"control-{eco}"] = [{"eco": eco, "name": nm, "rank": 1001 + j, "control": True}
+                                    for j, nm in enumerate(names)]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w") as f:
         json.dump({"generated": today, "top": n, "lists": lists, "shards": shards}, f, indent=1)

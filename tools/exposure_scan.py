@@ -193,8 +193,12 @@ def fetch(eco, name, dest):
         g, a = name.split(":")
         base = f"https://repo1.maven.org/maven2/{g.replace('.', '/')}/{a}"
         meta = http(base + "/maven-metadata.xml", raw=True).decode()
+        allv = re.findall(r"<version>([^<]+)</version>", meta)
+        pre = re.compile(r"(alpha|beta|rc|cr|snap|milestone|preview|pre|dev|ea|incubat)[-.]?\d*|[.-]m\d+$|-b\d+$", re.I)
+        stable = [x for x in allv if not pre.search(x)]
         m = re.search(r"<release>([^<]+)</release>", meta) or re.search(r"<latest>([^<]+)</latest>", meta)
-        v = m.group(1)
+        v = stable[-1] if stable else m.group(1)  # metadata lists versions in deploy order
+        info["version_rule"] = "last non-prerelease version in maven-metadata.xml"
         info.update(version=v, url=f"{base}/{v}/{a}-{v}-sources.jar", kind="sources-jar",
                     filename=f"{a}-{v}-sources.jar")
         try:  # binary jar helps symbol resolution of the Java scanner
@@ -385,6 +389,8 @@ def fam_from_hits(hits):
 def scan_pkg(p, work, tag, private_out):
     eco, name = p["eco"], p["name"]
     rec = {"ecosystem": eco, "name": name, "rank": p["rank"], "scanners": {}, "evidence": {}, "errors": []}
+    if p.get("control"):
+        rec["control"] = True
     if time.time() - T0 > float(os.environ.get("JOB_BUDGET", "1260")):
         rec["errors"].append("skipped: job time budget exhausted")
         rec["skipped"] = True
@@ -406,6 +412,8 @@ def scan_pkg(p, work, tag, private_out):
             r, bom = sonar(eco, pkgdir, tag)
             rec["scanners"]["sonar"] = r
             if bom is not None:
+                if p.get("control"):  # keep raw source-scanner CBOMs of the positive controls for inspection
+                    json.dump(bom, open(os.path.join(os.path.dirname(work), f"cbom-{tag}.json"), "w"))
                 s, w = summarize_cbom(bom, "/ws", "sonar-cryptography")
                 rec["evidence"]["source"] = s
                 withheld += w

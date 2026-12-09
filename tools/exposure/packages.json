@@ -2775,6 +2775,82 @@
     "name": "github.com/docker/go-units",
     "rank": 100
    }
+  ],
+  "control-pypi": [
+   {
+    "eco": "pypi",
+    "name": "pyjwt",
+    "rank": 1001,
+    "control": true
+   },
+   {
+    "eco": "pypi",
+    "name": "paramiko",
+    "rank": 1002,
+    "control": true
+   },
+   {
+    "eco": "pypi",
+    "name": "pyopenssl",
+    "rank": 1003,
+    "control": true
+   },
+   {
+    "eco": "pypi",
+    "name": "jwcrypto",
+    "rank": 1004,
+    "control": true
+   },
+   {
+    "eco": "pypi",
+    "name": "google-auth",
+    "rank": 1005,
+    "control": true
+   },
+   {
+    "eco": "pypi",
+    "name": "cryptography",
+    "rank": 1006,
+    "control": true
+   }
+  ],
+  "control-maven": [
+   {
+    "eco": "maven",
+    "name": "com.nimbusds:nimbus-jose-jwt",
+    "rank": 1001,
+    "control": true
+   },
+   {
+    "eco": "maven",
+    "name": "com.auth0:java-jwt",
+    "rank": 1002,
+    "control": true
+   },
+   {
+    "eco": "maven",
+    "name": "io.jsonwebtoken:jjwt-impl",
+    "rank": 1003,
+    "control": true
+   },
+   {
+    "eco": "maven",
+    "name": "org.bouncycastle:bcpkix-jdk18on",
+    "rank": 1004,
+    "control": true
+   },
+   {
+    "eco": "maven",
+    "name": "com.github.mwiede:jsch",
+    "rank": 1005,
+    "control": true
+   },
+   {
+    "eco": "maven",
+    "name": "org.apache.sshd:sshd-common",
+    "rank": 1006,
+    "control": true
+   }
   ]
  }
 }

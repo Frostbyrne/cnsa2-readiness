@@ -46,7 +46,7 @@ jobs:
           echo "THEIA_BIN=$RUNNER_TEMP/bin/cbomkit-theia" >> "$GITHUB_ENV"
           echo "GO_VERSION_STR=$(go version)" >> "$GITHUB_ENV"
       - name: pull CBOMkit-action image (sonar-cryptography)
-        if: startsWith(matrix.shard, 'pypi') || startsWith(matrix.shard, 'maven')
+        if: contains(matrix.shard, 'pypi') || contains(matrix.shard, 'maven')
         run: |
           timeout 300 docker pull "$CBOMKIT_IMAGE"
           echo "CBOMKIT_DIGEST=$(docker inspect --format '{{index .RepoDigests 0}}' "$CBOMKIT_IMAGE")" >> "$GITHUB_ENV"
@@ -63,6 +63,8 @@ jobs:
         if: always()
         with:
           name: exposure-${{ matrix.shard }}
-          path: out/shard-*.json
+          path: |
+            out/shard-*.json
+            out/cbom-*.json
           retention-days: 30
           if-no-files-found: warn
