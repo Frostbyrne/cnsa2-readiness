@@ -1,0 +1,9 @@
+{
+ "_comment": "Manual review of source-level findings (sonar-cryptography). Entries listed here were checked against the released source and are excluded from the headline numbers; the raw finding stays in the package record under reviewed_false_positives.",
+ "false_positives": [
+  {"ecosystem": "pypi", "name": "pandas", "families": ["EdDSA", "X25519"], "file": "pandas/plotting/_matplotlib/__init__.py",
+   "reason": "matched `plot_obj.generate()` on a matplotlib plot object; the Python rule matches the method name `generate()` of the pyca X25519/X448/Ed25519/Ed448 key classes without a resolved type. The file does not import cryptography."},
+  {"ecosystem": "pypi", "name": "numpy", "families": ["EdDSA", "X25519"], "file": "vendored-meson/meson/docs/refman/main.py",
+   "reason": "same `.generate()` name match in Meson's documentation generator (vendored build tool, docs); no cryptography import."}
+ ]
+}

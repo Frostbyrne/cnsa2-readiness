@@ -1,0 +1,501 @@
+ecosystem,rank,name,version,status,evidence_level,RSA,ECDSA,ECDH,EdDSA,X25519,DH,DSA,ECC (unspecified),protocols,families_transitive_only,key_cert_material,pqc_seen,cnsa2_replacement_path,tools
+pypi,1,boto3,1.44.21,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,2,packaging,26.4,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,3,typing-extensions,4.16.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,4,certifi,2026.11.20,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,ECDSA:195|RSA:370,,,sonar=ok|theia=ok|depsdev=ok
+pypi,5,idna,3.21,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,6,urllib3,2.8.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,RSA:14,,,sonar=ok|theia=ok|depsdev=ok
+pypi,7,charset-normalizer,3.5.3,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,8,requests,2.34.2,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,X.509,,RSA:51,,signatures,sonar=ok|theia=ok|depsdev=ok
+pypi,9,cryptography,51.0.1,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",src:6(3 non-test),,,,,src:1(1 non-test),,,,,,,key_establishment|signatures,sonar=ok|theia=ok|depsdev=ok
+pypi,10,pyyaml,6.0.4,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,11,pluggy,1.7.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,12,cffi,2.1.1,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,13,python-dateutil,4.0.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,14,pycparser,3.12,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,15,pygments,2.21.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,16,pydantic,2.14.4,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,17,pydantic-core,2.50.5,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,18,numpy,2.5.5,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,19,click,8.5.1,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,20,setuptools,84.2.1,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,21,anyio,4.16.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,22,typing-inspection,0.4.5,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,23,annotated-types,0.8.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,24,pytest,9.2.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,25,h11,0.16.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,26,iniconfig,2.3.1,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,27,botocore,1.44.21,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,RSA:540|ECDSA:90,,,sonar=ok|theia=ok|depsdev=ok
+pypi,28,six,1.17.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,29,attrs,26.1.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,30,markupsafe,3.0.4,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,31,httpx,0.29.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,TLS|X.509,,,,key_establishment|signatures,sonar=ok|theia=ok|depsdev=ok
+pypi,32,httpcore,1.0.9,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,X.509,,,,signatures,sonar=ok|theia=ok|depsdev=ok
+pypi,33,protobuf,7.36.2,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,34,python-dotenv,1.2.4,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,35,pyjwt,2.15.1,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",src:4(4 non-test),,,,,,,,,,RSA:9|ECDSA:4|EdDSA:4,,key_establishment|signatures,sonar=ok|theia=ok|depsdev=ok
+pypi,36,s3transfer,0.19.3,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,37,opentelemetry-api,1.46.1,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,38,tzdata,2026.6,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,39,starlette,1.10.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,40,pandas,3.1.2,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,41,pillow,13.0.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,42,jinja2,3.1.6,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,43,uvicorn,0.56.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,44,rpds-py,2026.9.1,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,45,jsonschema,4.26.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,46,platformdirs,4.14.9,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,47,referencing,0.37.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,48,jsonschema-specifications,2025.9.1,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,49,pathspec,1.1.1,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,50,filelock,4.3.3,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,51,jmespath,1.1.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,52,markdown-it-py,4.3.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,53,pip,26.3,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,ECDSA:195|RSA:395,,,sonar=ok|theia=ok|depsdev=ok
+pypi,54,tomlkit,0.15.3,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,55,rich,15.0.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,56,fsspec,2026.9.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,57,mdurl,0.1.2,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,58,annotated-doc,0.0.7,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,59,multidict,7.2.1,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,60,aiobotocore,3.10.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,61,yarl,1.25.1,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,62,aiohttp,3.14.5,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,RSA:7,,,sonar=ok|theia=ok|depsdev=ok
+pypi,63,fastapi,0.166.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,64,websockets,17.4,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,65,propcache,0.5.4,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,66,python-multipart,0.0.34,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,67,frozenlist,1.8.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,68,sniffio,1.3.1,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,69,pydantic-settings,2.16.4,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,70,aiosignal,1.4.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,71,aiohappyeyeballs,2.7.1,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,72,googleapis-common-protos,1.76.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,73,tqdm,4.70.1,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,74,pyasn1,0.6.5,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,75,pytz,2026.6,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,76,httpx2,2.18.1,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,TLS|X.509,,,,key_establishment|signatures,sonar=ok|theia=ok|depsdev=ok
+pypi,77,truststore,0.10.5,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,78,httpcore2,2.18.1,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,TLS|X.509,,,,key_establishment|signatures,sonar=ok|theia=ok|depsdev=ok
+pypi,79,wrapt,2.5.2,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,80,ruff,0.17.6,source_scan_error,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=error|theia=ok|depsdev=ok
+pypi,81,google-auth,2.63.4,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,ECDSA:17|RSA:39,,,sonar=ok|theia=ok|depsdev=ok
+pypi,82,lxml,6.2.1,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,83,trove-classifiers,2026.9.21.13,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,84,jiter,0.19.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,85,sqlalchemy,2.1.10,source_scan_error,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=error|theia=ok|depsdev=ok
+pypi,86,scipy,1.18.1,source_scan_timeout,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=timeout|theia=ok|depsdev=ok
+pypi,87,tenacity,9.2.1,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,88,hatchling,1.33.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,89,pyarrow,26.0.1,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,90,greenlet,3.5.6,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,91,regex,2026.12.8,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,92,pyparsing,3.3.3,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,93,psutil,7.2.2,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,94,pyasn1-modules,0.4.2,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,95,zipp,4.1.2,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,96,openai,3.66.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,RSA:27,,,sonar=ok|theia=ok|depsdev=ok
+pypi,97,watchfiles,1.3.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,98,grpcio-status,1.86.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,99,importlib-metadata,10.2.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+pypi,100,grpcio,1.86.0,ok,"source (sonar-cryptography, pyca/cryptography rules) + dependency + key/cert material",,,,,,,,,,,ECDSA:467|RSA:840|EdDSA:6,ML-DSA-65,,sonar=ok|theia=ok|depsdev=ok
+maven,1,junit:junit,4.13.2,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,2,org.scala-lang:scala-library,3.10.1,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,3,org.slf4j:slf4j-api,2.0.20,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,4,com.google.guava:guava,33.8.0-jre,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,5,ch.qos.logback:logback-classic,1.6.8,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,6,org.mockito:mockito-core,5.25.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,7,com.fasterxml.jackson.core:jackson-databind,2.23.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,8,org.apache.commons:commons-lang3,3.22.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,9,commons-io:commons-io,2.22.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,10,org.jetbrains.kotlin:kotlin-stdlib-common,,no_code_artifact,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,
+maven,11,org.projectlombok:lombok,1.18.48,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,12,org.jetbrains.kotlin:kotlin-stdlib-jdk8,2.5.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,13,javax.servlet:javax.servlet-api,4.0.1,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,14,org.assertj:assertj-core,3.27.7,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,15,log4j:log4j,1.2.17,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,16,org.slf4j:slf4j-log4j12,2.0.20,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,17,com.google.code.gson:gson,2.15.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,18,com.fasterxml.jackson.core:jackson-core,2.23.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,19,org.mockito:mockito-all,1.10.19,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,20,org.slf4j:slf4j-simple,2.0.20,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,21,org.junit.jupiter:junit-jupiter-api,6.1.3,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,22,org.apache.httpcomponents:httpclient,4.5.14,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,23,org.junit.jupiter:junit-jupiter-engine,6.1.3,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,24,com.fasterxml.jackson.core:jackson-annotations,2.23,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,25,com.google.code.findbugs:jsr305,3.0.2,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,26,commons-codec:commons-codec,1.23.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,27,org.scala-lang:scala-reflect,2.13.18,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,28,org.jetbrains.kotlin:kotlin-stdlib,2.5.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,29,org.springframework:spring-context,7.1.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,30,org.testng:testng,7.12.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,31,commons-lang:commons-lang,2.6,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,32,org.springframework.boot:spring-boot-starter-test,4.2.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=no_supported_source_files|theia=ok|depsdev=ok
+maven,33,joda-time:joda-time,2.15.1,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,34,org.apache.logging.log4j:log4j-core,2.26.1,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,35,commons-logging:commons-logging,1.4.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,36,org.springframework.boot:spring-boot-starter-web,4.2.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=no_supported_source_files|theia=ok|depsdev=ok
+maven,37,org.scalatest:scalatest_2.12,3.2.20,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=no_supported_source_files|theia=ok|depsdev=ok
+maven,38,javax.servlet:servlet-api,2.5,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,39,org.scalatest:scalatest_2.11,3.2.20,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=no_supported_source_files|theia=ok|depsdev=ok
+maven,40,com.h2database:h2,2.5.252,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",src:1(1 non-test),,,,,,,,,,,,key_establishment|signatures,sonar=ok|theia=ok|depsdev=ok
+maven,41,org.slf4j:jcl-over-slf4j,2.0.20,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,42,org.springframework:spring-test,7.1.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,43,org.apache.logging.log4j:log4j-api,2.26.1,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,44,org.springframework.boot:spring-boot-configuration-processor,4.2.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,45,org.apache.maven:maven-plugin-api,3.10.2,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,46,org.springframework:spring-core,7.1.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,47,org.springframework:spring-web,7.1.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,48,org.scala-lang:scala-compiler,2.13.18,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,49,org.springframework.boot:spring-boot-autoconfigure,4.2.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,50,org.hamcrest:hamcrest-all,1.3,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,51,org.apache.logging.log4j:log4j-slf4j-impl,2.26.1,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,52,mysql:mysql-connector-java,26.10.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",src:4(4 non-test),,,,,,,,,,,,key_establishment|signatures,sonar=ok|theia=ok|depsdev=ok
+maven,53,org.springframework.boot:spring-boot-starter,4.2.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=no_supported_source_files|theia=ok|depsdev=ok
+maven,54,org.scala-js:scalajs-library_2.13,1.23.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=no_supported_source_files|theia=ok|depsdev=ok
+maven,55,javax.inject:javax.inject,1,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,56,javax.annotation:javax.annotation-api,1.3.2,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,57,org.junit.jupiter:junit-jupiter,6.1.3,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,58,org.osgi:org.osgi.core,6.0.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,59,com.squareup.okhttp3:okhttp,5.5.1,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=no_supported_source_files|theia=ok|depsdev=ok
+maven,60,org.springframework.boot:spring-boot-dependencies,,no_code_artifact,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,
+maven,61,org.jetbrains.kotlin:kotlin-reflect,2.5.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,62,javax.validation:validation-api,2.0.1.Final,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,63,ch.qos.logback:logback-core,1.6.8,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,64,org.scala-lang:scala3-library_3,3.10.1,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=no_supported_source_files|theia=ok|depsdev=ok
+maven,65,org.scala-js:scalajs-test-bridge_2.13,1.23.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=no_supported_source_files|theia=ok|depsdev=ok
+maven,66,org.springframework:spring-beans,7.1.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,67,com.alibaba:fastjson,2.0.66,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,68,commons-collections:commons-collections,3.2.2,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,69,com.google.protobuf:protobuf-java,4.36.2,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,70,org.scalatest:scalatest_2.13,3.2.20,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=no_supported_source_files|theia=ok|depsdev=ok
+maven,71,com.google.inject:guice,7.0.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,72,javax.xml.bind:jaxb-api,2.4.0-b180830.0359,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,73,com.fasterxml.jackson.datatype:jackson-datatype-jsr310,2.23.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,74,org.junit.jupiter:junit-jupiter-params,6.1.3,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,75,org.apache.maven.plugin-tools:maven-plugin-annotations,3.16.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,76,org.hamcrest:hamcrest-library,3.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,77,org.hamcrest:hamcrest-core,3.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,78,commons-beanutils:commons-beanutils,1.11.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,79,org.springframework:spring-webmvc,7.1.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,80,org.scala-js:scalajs-library_2.12,1.23.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=no_supported_source_files|theia=ok|depsdev=ok
+maven,81,org.apache.httpcomponents:httpcore,4.4.16,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,82,commons-cli:commons-cli,1.11.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,83,org.apache.maven:maven-core,3.10.2,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,84,org.easymock:easymock,5.7.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,85,org.json:json,20260814,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,86,org.yaml:snakeyaml,2.7,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,87,org.eclipse.jetty:jetty-server,12.1.16,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,88,org.apache.commons:commons-collections4,4.6.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,89,org.reflections:reflections,0.10.2,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,90,org.springframework:spring-jdbc,7.1.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,91,org.powermock:powermock-module-junit4,2.0.9,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,92,org.jetbrains:annotations,26.1.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,93,org.postgresql:postgresql,42.7.15,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,94,org.slf4j:jul-to-slf4j,2.0.20,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,95,org.junit.vintage:junit-vintage-engine,6.1.3,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,96,org.javassist:javassist,3.33.0-GA,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,97,com.typesafe:config,1.4.10,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,98,com.fasterxml.jackson.dataformat:jackson-dataformat-yaml,2.23.0,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,99,com.novocode:junit-interface,0.11,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+maven,100,org.hibernate:hibernate-core,7.4.18.Final,ok,"source (sonar-cryptography, JCA + BouncyCastle rules) + dependency + key/cert material",,,,,,,,,,,,,,sonar=ok|theia=ok|depsdev=ok
+go,1,golang.org/x/sys,v0.50.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,2,github.com/stretchr/testify,v1.12.1,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,3,golang.org/x/crypto,v0.60.0,ok,import level (go list) + key/cert material,import,import,import,import,import,import,import,import,JOSE|SSH|TLS|X.509,,RSA:10|ECDSA:19|EdDSA:5,,key_establishment|signatures,go_list=ok|theia=ok
+go,4,github.com/golang/protobuf,v1.5.4,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,5,github.com/davecgh/go-spew,v1.1.1,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,6,golang.org/x/text,v0.44.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,7,golang.org/x/net,v0.64.0,ok,import level (go list) + key/cert material,,,,,,,,,TLS,,,,key_establishment|signatures,go_list=ok|theia=ok
+go,8,github.com/pkg/errors,v0.9.1,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,9,gopkg.in/yaml.v3,v3.0.1,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,10,gopkg.in/yaml.v2,v2.4.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,11,google.golang.org/protobuf,v1.36.12,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,12,github.com/google/go-cmp,v0.7.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,13,github.com/pmezard/go-difflib,v1.0.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,14,github.com/sirupsen/logrus,v1.10.2,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,15,github.com/fsnotify/fsnotify,v1.10.1,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,16,github.com/gogo/protobuf,v1.3.2,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,17,github.com/spf13/pflag,v1.1.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,18,google.golang.org/grpc,v1.85.0,ok,import level (go list) + key/cert material,,,,,,,,,TLS|X.509,,RSA:129,,key_establishment|signatures,go_list=ok|theia=ok
+go,19,golang.org/x/tools,v0.53.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,20,github.com/google/uuid,v1.6.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,21,github.com/mattn/go-colorable,v0.1.16,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,22,github.com/spf13/cobra,v1.10.2,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,23,github.com/mattn/go-isatty,v0.0.24,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,24,golang.org/x/sync,v0.25.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,25,github.com/json-iterator/go,v1.1.12,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,26,github.com/cespare/xxhash/v2,v2.3.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,27,google.golang.org/genproto,v0.0.0-20261208174415-ec42e8b014cb,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,28,github.com/modern-go/reflect2,v1.0.2,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,29,google.golang.org/appengine,v1.6.8,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,30,github.com/modern-go/concurrent,v0.0.0-20180306012644-bacd9c7ef1dd,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,31,go.uber.org/atomic,v1.12.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,32,github.com/golang/snappy,v1.0.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,33,github.com/golang/groupcache,v0.0.0-20241129210726-2c02b8208cf8,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,34,github.com/fatih/color,v1.19.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,35,github.com/prometheus/common,v0.74.0,ok,import level (go list) + key/cert material,import,import,,import,,,,,JOSE|TLS|X.509,,RSA:28,,key_establishment|signatures,go_list=ok|theia=ok
+go,36,gopkg.in/check.v1,v1.0.0-20201130134442-10cb98267c6c,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,37,golang.org/x/time,v0.16.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,38,github.com/beorn7/perks,v1.0.1,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,39,github.com/gorilla/websocket,v1.5.3,ok,import level (go list) + key/cert material,,,,,,,,,TLS,,,,key_establishment|signatures,go_list=ok|theia=ok
+go,40,github.com/spf13/viper,v1.21.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,41,github.com/go-logr/logr,v1.4.4,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,42,github.com/prometheus/client_golang,v1.25.0,ok,import level (go list) + key/cert material,,,,,,,,,TLS,,,,key_establishment|signatures,go_list=ok|theia=ok
+go,43,golang.org/x/oauth2,v0.38.0,ok,import level (go list) + key/cert material,import,,,,,,,,X.509,,RSA:2,,key_establishment|signatures,go_list=ok|theia=ok
+go,44,go.uber.org/zap,v1.28.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,45,github.com/prometheus/procfs,v0.23.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,46,github.com/klauspost/compress,v1.20.5,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,47,github.com/mitchellh/mapstructure,v1.5.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,48,gopkg.in/ini.v1,v1.68.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,49,github.com/spf13/cast,v1.10.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,50,github.com/onsi/gomega,v1.45.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,51,github.com/prometheus/client_model,v0.6.3,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,52,github.com/hashicorp/hcl,v1.0.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,53,github.com/aws/aws-sdk-go,v1.55.8,ok,import level (go list) + key/cert material,import,,,,,,,,TLS|X.509,,,,key_establishment|signatures,go_list=ok|theia=ok
+go,54,golang.org/x/term,v0.48.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,55,github.com/gin-gonic/gin,v1.12.0,ok,import level (go list) + key/cert material,,,,,,,,,,,RSA:7,,,go_list=ok|theia=ok
+go,56,github.com/spf13/afero,v1.16.1,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,57,github.com/google/gofuzz,v1.2.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,58,github.com/imdario/mergo,v1.0.2,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,59,golang.org/x/xerrors,v0.0.0-20240903120638-7835f813f4da,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,60,github.com/mitchellh/go-homedir,v1.1.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,61,github.com/matttproud/golang_protobuf_extensions,v1.0.4,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,62,github.com/kr/pretty,v0.3.1,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,63,go.uber.org/multierr,v1.11.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,64,cloud.google.com/go,v0.123.0,ok,import level (go list) + key/cert material,,,,,,,,,TLS|X.509,,,,key_establishment|signatures,go_list=ok|theia=ok
+go,65,github.com/onsi/ginkgo,v1.16.5,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,66,golang.org/x/exp,v0.0.0-20261206190424-7640f1e0f9bf,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,67,github.com/BurntSushi/toml,v1.6.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,68,github.com/lib/pq,v1.12.3,ok,import level (go list) + key/cert material,,,,,,,,,TLS|X.509,,RSA:49,,key_establishment|signatures,go_list=ok|theia=ok
+go,69,github.com/magiconair/properties,v1.19.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,70,github.com/gorilla/mux,v1.8.1,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,71,github.com/go-sql-driver/mysql,v1.11.0,ok,import level (go list) + key/cert material,import,,,import,,,,,TLS|X.509,,,,key_establishment|signatures,go_list=ok|theia=ok
+go,72,github.com/golang/mock,v1.6.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,73,github.com/pelletier/go-toml,v1.9.5,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,74,k8s.io/client-go,v0.37.3,ok,import level (go list) + key/cert material,import,import,,,,,,import,TLS|X.509,,RSA:13|ECDSA:12,,key_establishment|signatures,go_list=ok|theia=ok
+go,75,github.com/hashicorp/golang-lru,v1.0.2,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,76,k8s.io/api,v0.37.3,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,77,go.opencensus.io,v0.24.0,ok,import level (go list) + key/cert material,,,,,,,,,TLS,,,,key_establishment|signatures,go_list=ok|theia=ok
+go,78,k8s.io/apimachinery,v0.37.3,ok,import level (go list) + key/cert material,,,,,,,,,TLS,,RSA:4,,key_establishment|signatures,go_list=ok|theia=ok
+go,79,github.com/leodido/go-urn,v1.5.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,80,github.com/mailru/easyjson,v0.9.2,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,81,github.com/spf13/jwalterweatherman,v1.1.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,82,github.com/inconshreveable/mousetrap,v1.1.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,83,sigs.k8s.io/yaml,v1.6.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,84,github.com/go-playground/universal-translator,v0.18.2,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,85,github.com/gin-contrib/sse,v1.2.1,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,86,github.com/go-playground/locales,v0.14.2,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,87,golang.org/x/mod,v0.43.0,ok,import level (go list) + key/cert material,,,,import,,,,,,,,,signatures,go_list=ok|theia=ok
+go,88,github.com/pelletier/go-toml/v2,v2.4.3,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,89,github.com/dustin/go-humanize,v1.1.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,90,github.com/subosito/gotenv,v1.6.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,91,github.com/go-playground/validator/v10,v10.30.6,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,92,k8s.io/utils,v0.0.0-20261203222508-229abab9d2c4,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,93,github.com/mattn/go-runewidth,v0.0.31,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,94,github.com/dgrijalva/jwt-go,v3.2.0+incompatible,ok,import level (go list) + key/cert material,,,,,,,,,,,ECDSA:9|RSA:3,,,go_list=ok|theia=ok
+go,95,github.com/stretchr/objx,v0.8.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,96,github.com/golang/glog,v1.2.5,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,97,github.com/hashicorp/go-multierror,v1.1.1,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,98,github.com/go-openapi/jsonpointer,v1.0.4,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,99,github.com/google/btree,v1.1.3,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+go,100,github.com/docker/go-units,v0.5.0,ok,import level (go list) + key/cert material,,,,,,,,,,,,,,go_list=ok|theia=ok
+npm,1,typescript,7.0.2,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,2,eslint,10.16.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,3,react,19.3.1,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,4,mocha,12.0.3,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,5,@types/node,26.6.11,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,6,jest,30.5.2,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,7,prettier,3.10.2,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,8,webpack,5.113.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,9,react-dom,19.3.1,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,10,@babel/core,8.1.5,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,11,babel-loader,10.1.1,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,12,eslint-plugin-import,2.32.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,13,rimraf,6.1.4,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,14,chai,6.3.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,15,@types/jest,30.0.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,16,lodash,4.18.1,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,17,@babel/preset-env,8.1.5,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,18,babel-eslint,10.1.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,19,babel-core,6.26.3,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,20,husky,9.1.7,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,21,rollup,4.70.1,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,22,chalk,6.0.1,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,23,@typescript-eslint/eslint-plugin,8.75.0,dependency_graph_unavailable,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=unavailable: no resolved graph for recent versions
+npm,24,@typescript-eslint/parser,8.75.0,dependency_graph_unavailable,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=unavailable: no resolved graph for recent versions
+npm,25,tslib,2.9.1,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,26,ts-node,10.9.2,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,27,eslint-config-prettier,10.2.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,28,webpack-cli,7.3.3,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,29,@types/react,19.3.3,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,30,ts-jest,29.4.15,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,31,css-loader,7.1.5,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,32,eslint-plugin-react,7.37.5,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,33,eslint-plugin-prettier,5.5.7,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,34,cross-env,10.1.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,35,babel-cli,6.26.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,36,axios,1.22.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,37,vue,3.5.47,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,38,express,5.3.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,39,babel-preset-es2015,6.24.1,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,40,autoprefixer,10.7.1,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,41,webpack-dev-server,6.2.1,ok,dependency level (deps.dev) + key/cert material,dep:selfsigned,,,,,,,,X.509,ECDSA,,,key_establishment|signatures,theia=ok|depsdev=ok
+npm,42,babel-preset-env,1.7.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,43,style-loader,4.0.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,44,tslint,6.1.3,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,45,@babel/cli,8.1.5,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,46,lint-staged,17.7.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,47,gulp,5.0.1,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,48,sass-loader,17.1.1,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,49,node-sass,9.0.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,50,commander,15.1.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,51,fs-extra,11.4.1,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,52,sinon,22.1.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,53,vue-template-compiler,2.7.16,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,54,@types/react-dom,19.3.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,55,core-js,3.51.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,56,babel-jest,30.5.2,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,57,@babel/preset-react,8.1.5,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,58,html-webpack-plugin,5.6.8,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,59,@rollup/plugin-node-resolve,16.0.3,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,60,nyc,18.0.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,61,file-loader,6.2.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,62,eslint-plugin-promise,7.3.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,63,prop-types,15.8.1,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,64,eslint-plugin-node,11.1.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,65,request,2.88.2,ok,dependency level (deps.dev) + key/cert material,dep:http-signature,dep:http-signature,,,,,dep:http-signature,,,EdDSA|X25519,,,key_establishment|signatures,theia=ok|depsdev=ok
+npm,66,eslint-plugin-jsx-a11y,6.10.2,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,67,@rollup/plugin-commonjs,29.1.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,68,moment,2.31.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,69,coveralls,3.1.1,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,RSA|ECDSA|EdDSA|X25519|DSA,,,,theia=ok|depsdev=ok
+npm,70,npm-run-all,4.1.5,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,71,karma,6.4.4,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,72,babel-preset-react,6.24.1,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,73,@types/mocha,10.0.10,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,74,eslint-config-standard,17.1.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,75,postcss-loader,8.2.2,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,76,eslint-plugin-standard,5.0.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,77,glob,15.0.3,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,78,inquirer,15.0.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,79,@babel/plugin-proposal-class-properties,7.18.6,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,80,eslint-plugin-vue,10.13.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,81,url-loader,4.1.1,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,82,debug,4.4.3,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,83,@babel/runtime,8.1.5,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,84,ts-loader,9.6.2,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,85,react-scripts,5.0.1,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,RSA|EdDSA,,,,theia=ok|depsdev=ok
+npm,86,rollup-plugin-node-resolve,5.2.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,87,sass,1.109.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,88,istanbul,0.4.5,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,89,rollup-plugin-terser,7.0.2,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,90,eslint-config-airbnb,19.0.4,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,91,rollup-plugin-babel,4.4.0,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,92,@testing-library/react,16.3.3,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,93,semver,7.8.6,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,94,yargs,18.2.1,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,95,dotenv,18.0.10,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,96,@babel/plugin-transform-runtime,8.1.6,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,97,rxjs,7.8.2,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,98,@vue/cli-service,5.0.9,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,RSA|EdDSA,,,,theia=ok|depsdev=ok
+npm,99,uuid,14.0.3,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+npm,100,eslint-plugin-react-hooks,7.1.1,ok,dependency level (deps.dev) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,1,hashbrown,0.17.2,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,2,syn,3.0.10,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,3,getrandom,0.4.4,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,4,bitflags,2.13.2,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,5,rand_core,0.10.1,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,6,rand,0.10.4,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,7,base64,0.23.1,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,8,libc,0.2.191,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,9,quote,1.0.47,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,10,proc-macro2,1.0.107,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,11,windows-sys,0.101.0,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,12,indexmap,2.14.2,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,13,thiserror-impl,2.0.21,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,14,thiserror,2.0.21,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,15,itertools,0.15.0,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,16,cfg-if,1.0.5,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,17,memchr,2.8.4,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,18,unicode-ident,1.0.27,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,19,serde,1.0.230,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,20,regex-syntax,0.8.12,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,21,rand_chacha,0.10.0,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,22,itoa,1.0.19,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,23,serde_derive,1.0.230,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,24,serde_json,1.0.157,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,25,autocfg,1.5.1,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,26,heck,0.5.0,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,27,log,0.4.35,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,28,once_cell,1.21.4,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,29,cc,1.13.0,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,30,regex-automata,0.4.19,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,31,socket2,0.6.5,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,32,smallvec,1.16.6,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,33,digest,0.11.3,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,34,rustix,1.1.6,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,35,block-buffer,0.12.2,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,36,regex,1.13.2,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,37,aho-corasick,1.1.5,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,38,cpufeatures,0.3.1,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,39,linux-raw-sys,0.12.1,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,40,ryu,1.0.23,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,41,clap,4.6.10,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,42,parking_lot_core,0.10.0,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,43,bytes,1.12.2,dependency_graph_unavailable,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=unavailable: no resolved graph for recent versions
+crates,44,windows_x86_64_msvc,0.53.1,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,45,pin-project-lite,0.2.19,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,46,sha2,0.11.3,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,47,parking_lot,0.13.0,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,48,mio,1.2.5,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,49,http,1.6.0,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,50,strsim,0.11.1,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,51,num-traits,0.2.19,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,52,version_check,0.9.5,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,53,either,1.19.0,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,54,windows_x86_64_gnu,0.53.1,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,55,crypto-common,0.2.2,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,56,windows-targets,0.53.5,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,57,windows_aarch64_msvc,0.53.1,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,58,windows_i686_msvc,0.53.1,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,59,windows_i686_gnu,0.53.1,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,60,winnow,1.0.5,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,61,semver,1.0.28,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,62,tokio,1.54.1,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,63,lock_api,0.5.0,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,64,anyhow,1.0.105,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,65,lazy_static,1.5.1,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,66,windows_aarch64_gnullvm,0.53.1,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,67,windows_x86_64_gnullvm,0.53.1,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,68,zerocopy,0.8.66,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,69,futures-core,0.3.34,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,70,idna,1.1.0,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,71,toml,1.2.3+spec-1.1.0,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,72,futures-util,0.3.34,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,73,slab,0.4.12,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,74,futures-task,0.3.34,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,75,scopeguard,1.2.0,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,76,typenum,1.20.1,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,77,miniz_oxide,0.9.1,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,78,shlex,2.0.1,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,79,fastrand,2.5.0,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,80,hyper,1.13.1,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,81,rustls,0.23.48,ok,dependency level (deps.dev + crates.io) + key/cert material,dep:aws-lc-rs+ring+rustls-webpki,dep:aws-lc-rs+ring+rustls-webpki,,dep:aws-lc-rs+ring+rustls-webpki,,,,,X.509,,,,key_establishment|signatures,theia=ok|depsdev=ok
+crates,82,crossbeam-utils,0.8.23,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,83,percent-encoding,2.3.2,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,84,generic-array,1.4.5,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,85,equivalent,1.0.3,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,86,http-body,1.1.0,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,87,futures-channel,0.3.34,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,88,futures-sink,0.3.34,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,89,errno,0.3.15,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,90,url,2.5.9,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,91,toml_datetime,1.1.3+spec-1.1.0,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,92,time,0.3.55,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,93,tracing-core,0.1.36,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,94,ppv-lite86,0.2.21,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,95,tracing,0.1.44,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,96,clap_lex,1.1.2,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,97,rustc-hash,2.1.4,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,98,toml_edit,0.25.21+spec-1.1.0,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,99,futures-io,0.3.34,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
+crates,100,tempfile,3.27.0,ok,dependency level (deps.dev + crates.io) + key/cert material,,,,,,,,,,,,,,theia=ok|depsdev=ok
