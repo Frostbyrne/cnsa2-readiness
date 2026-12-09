@@ -265,6 +265,12 @@ def sonar(eco, pkgdir, tag):
     if rc == "timeout":
         subprocess.run(["docker", "kill", f"cbk-{tag}"], capture_output=True)
     res.update(seconds=dt, exit=rc)
+    if os.environ.get("KEEP_LOGS"):
+        open(os.path.join(os.path.dirname(os.path.dirname(pkgdir)), f"log-{tag}.txt"), "w").write(so + "\n" + se)
+    m = re.findall(r"Found project module '([^']*)' \[(\d+)", so + se)
+    if m:
+        res["modules_indexed"] = len(m)
+        res["files_indexed"] = sum(int(x[1]) for x in m)
     path = os.path.join(out, "cbom.json")
     if rc == 0 and os.path.exists(path):
         bom = json.load(open(path))

@@ -56,6 +56,7 @@ jobs:
           THEIA_TIMEOUT: '150'
           JOB_BUDGET: '840'
           HARD_DEADLINE: '1080'
+          KEEP_LOGS: ${{ startsWith(matrix.shard, 'control') && '1' || '' }}
         run: |
           mkdir -p out
           timeout 1200 python3 tools/exposure_scan.py --shard "${{ matrix.shard }}" --out out
@@ -66,5 +67,6 @@ jobs:
           path: |
             out/shard-*.json
             out/cbom-*.json
+            out/log-*.txt
           retention-days: 30
           if-no-files-found: warn
