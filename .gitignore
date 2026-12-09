@@ -10,3 +10,4 @@ results/*.private.json
 private/
 probes/goclient/goclient
 .build/
+__pycache__/

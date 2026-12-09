@@ -1,0 +1,53 @@
+{
+ "tag": "runtimes-jdk-25.0.5.1",
+ "client": "java",
+ "client_version": "OpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)",
+ "server": "OpenSSL 3.6.3 9 Jun 2026 (Library: OpenSSL 3.6.3 9 Jun 2026)",
+ "probes": {
+  "tls13.client.MLKEM1024.mldsa87-cert": {
+   "route": "-Djdk.tls.namedGroups",
+   "offered": [],
+   "evidence": "JAVA 25.0.5.1+2-LTS\nCLIENT_CONFIG_ERROR java.lang.IllegalArgumentException: System property jdk.tls.namedGroups(MLKEM1024) contains no supported named groups",
+   "result": "unavailable"
+  },
+  "tls13.client.MLKEM1024.p384-cert": {
+   "route": "-Djdk.tls.namedGroups",
+   "offered": [],
+   "evidence": "JAVA 25.0.5.1+2-LTS\nCLIENT_CONFIG_ERROR java.lang.IllegalArgumentException: System property jdk.tls.namedGroups(MLKEM1024) contains no supported named groups",
+   "result": "unavailable"
+  },
+  "tls13.client.SecP384r1MLKEM1024.mldsa87-cert": {
+   "route": "-Djdk.tls.namedGroups",
+   "offered": [],
+   "evidence": "JAVA 25.0.5.1+2-LTS\nNAMED_GROUPS SecP384r1MLKEM1024\nTLS_ERROR javax.net.ssl.SSLHandshakeException: (handshake_failure) Received fatal alert: handshake_failure",
+   "result": "fail"
+  },
+  "tls13.client.SecP384r1MLKEM1024.p384-cert": {
+   "route": "-Djdk.tls.namedGroups",
+   "offered": [
+    "SecP384r1MLKEM1024"
+   ],
+   "evidence": "ed master secret: no\n    Max Early Data: 0\n---\n   0 items in the session cache\n   0 client connects (SSL_connect())\n   0 client renegotiates (SSL_connect())\n   0 client connects that finished\n   2 server accepts (SSL_accept())\n   0 server renegotiates (SSL_accept())\n   1 server accepts that finished\n   0 session cache hits\n   0 session cache misses\n   0 session cache timeouts\n   0 callback cache hits\n   0 cache full overflows (128 allowed)\n---\nno client certificate available\n</pre></BODY></HTML>",
+   "result": "ok",
+   "group": "SecP384r1MLKEM1024"
+  },
+  "tls13.client.default-offer": {
+   "result": "no-cnsa-kex",
+   "offered": [
+    "X25519MLKEM768",
+    "x25519",
+    "secp256r1",
+    "secp384r1",
+    "secp521r1",
+    "x448",
+    "ffdhe2048",
+    "ffdhe3072",
+    "ffdhe4096",
+    "ffdhe6144",
+    "ffdhe8192"
+   ],
+   "route": "default",
+   "evidence": "ver accepts (SSL_accept())\n   0 server renegotiates (SSL_accept())\n   1 server accepts that finished\n   0 session cache hits\n   0 session cache misses\n   0 session cache timeouts\n   0 callback cache hits\n   0 cache full overflows (128 allowed)\n---\nno client certificate available\n</pre></BODY></HTML>"
+  }
+ }
+}

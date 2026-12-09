@@ -1,0 +1,13 @@
+#!/bin/sh
+# Runs the Java conformance driver.  Usage: driver BC|SUN
+#   JAVA_HOME     JDK to run (JDK 24+ for SUN; any JDK 17+ for BC)
+#   BCPROV_JAR    path to bcprov-jdk18on-<ver>.jar (BC only)
+#   JAVA_DRIVER_CLASSES  directory with the compiled Driver classes (default: <this dir>/out)
+# Build: javac -cp "$BCPROV_JAR" -d out Driver.java
+d="$(cd "$(dirname "$0")" && pwd)"
+cls="${JAVA_DRIVER_CLASSES:-$d/out}"
+java="${JAVA_HOME:+$JAVA_HOME/bin/}java"
+case "$1" in
+  SUN|sun) exec "$java" -Xss8m -cp "$cls" Driver SUN ;;
+  *)       exec "$java" -Xss8m -cp "$cls:${BCPROV_JAR:?set BCPROV_JAR}" Driver BC ;;
+esac

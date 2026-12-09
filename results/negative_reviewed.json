@@ -34,5 +34,37 @@
  "awslc-5.16.0": {
   "text": "117 negative cases run privately on AWS-LC 5.16.0 (v5.16.0): all handled correctly; 78 not exposed by the API",
   "tested_version": "AWS-LC 5.16.0 (v5.16.0)"
+ },
+ "bouncycastle-1.87": {
+  "text": "160 negative cases run privately on bcprov-jdk18on 1.87 (java 25.0.5.1): all handled correctly; 35 not exposed by the API",
+  "tested_version": "bcprov-jdk18on 1.87 (java 25.0.5.1)"
+ },
+ "jdk-25": {
+  "text": "49 negative cases run privately on JDK 25.0.5.1+2-LTS (Eclipse Adoptium; SunJCE ML-KEM, SUN ML-DSA, SUN HSS/LMS): all handled correctly; 146 not exposed by the API",
+  "tested_version": "JDK 25.0.5.1+2-LTS (Eclipse Adoptium; SunJCE ML-KEM, SUN ML-DSA, SUN HSS/LMS)"
+ },
+ "jdk-27": {
+  "text": "55 negative cases run privately on JDK 27.0.1.1+4 (Eclipse Adoptium; SunJCE ML-KEM, SUN ML-DSA, SUN HSS/LMS): all handled correctly; 140 not exposed by the API",
+  "tested_version": "JDK 27.0.1.1+4 (Eclipse Adoptium; SunJCE ML-KEM, SUN ML-DSA, SUN HSS/LMS)"
+ },
+ "node-24.23.0": {
+  "text": "81 negative cases run privately on node 24.23.0 (bundled OpenSSL 3.5.9): all handled correctly; 114 not exposed by the API",
+  "tested_version": "node 24.23.0 (bundled OpenSSL 3.5.9)"
+ },
+ "node-26.14.0": {
+  "text": "81 negative cases run privately on node 26.14.0 (bundled OpenSSL 3.5.9): all handled correctly; 114 not exposed by the API",
+  "tested_version": "node 26.14.0 (bundled OpenSSL 3.5.9)"
+ },
+ "node-26.14.0-webcrypto": {
+  "text": "51 negative cases run privately on node 26.14.0 WebCrypto (bundled OpenSSL 3.5.9): all handled correctly; 144 not exposed by the API",
+  "tested_version": "node 26.14.0 WebCrypto (bundled OpenSSL 3.5.9)"
+ },
+ "deno-2.9.8": {
+  "text": "19 negative cases run privately on deno 2.9.8 (v8 15.0.245.2-rusty): all handled correctly; 176 not exposed by the API",
+  "tested_version": "deno 2.9.8 (v8 15.0.245.2-rusty)"
+ },
+ "tfpsa-crypto-1.3.0": {
+  "text": "1 negative cases run privately on 1.3.0 (LMS_C +LMS_PRIVATE +PQCP_MLDSA_87(experimental)): all handled correctly; 149 not exposed by the API",
+  "tested_version": "1.3.0 (LMS_C +LMS_PRIVATE +PQCP_MLDSA_87(experimental))"
  }
 }

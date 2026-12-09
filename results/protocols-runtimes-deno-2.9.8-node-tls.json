@@ -1,0 +1,43 @@
+{
+ "tag": "runtimes-deno-2.9.8-node-tls",
+ "client": "deno-node",
+ "client_version": "deno 2.9.8 (stable, release, x86_64-unknown-linux-gnu)",
+ "server": "OpenSSL 3.6.3 9 Jun 2026 (Library: OpenSSL 3.6.3 9 Jun 2026)",
+ "probes": {
+  "tls13.client.MLKEM1024.mldsa87-cert": {
+   "route": "node:tls compat tls.connect({ecdhCurve})",
+   "offered": [],
+   "evidence": "TLS_ERROR ERR_SSL_SSLV3_ALERT_HANDSHAKE_FAILURE received fatal alert: HandshakeFailure",
+   "result": "fail"
+  },
+  "tls13.client.MLKEM1024.p384-cert": {
+   "route": "node:tls compat tls.connect({ecdhCurve})",
+   "offered": [],
+   "evidence": "TLS_ERROR ERR_SSL_SSLV3_ALERT_HANDSHAKE_FAILURE received fatal alert: HandshakeFailure",
+   "result": "fail"
+  },
+  "tls13.client.SecP384r1MLKEM1024.mldsa87-cert": {
+   "route": "node:tls compat tls.connect({ecdhCurve})",
+   "offered": [],
+   "evidence": "TLS_ERROR ERR_SSL_SSLV3_ALERT_HANDSHAKE_FAILURE received fatal alert: HandshakeFailure",
+   "result": "fail"
+  },
+  "tls13.client.SecP384r1MLKEM1024.p384-cert": {
+   "route": "node:tls compat tls.connect({ecdhCurve})",
+   "offered": [],
+   "evidence": "TLS_ERROR ERR_SSL_SSLV3_ALERT_HANDSHAKE_FAILURE received fatal alert: HandshakeFailure",
+   "result": "fail"
+  },
+  "tls13.client.default-offer": {
+   "result": "no-cnsa-kex",
+   "offered": [
+    "x25519",
+    "secp256r1",
+    "secp384r1",
+    "X25519MLKEM768"
+   ],
+   "route": "default",
+   "evidence": "ver accepts (SSL_accept())\n   0 server renegotiates (SSL_accept())\n   1 server accepts that finished\n   0 session cache hits\n   0 session cache misses\n   0 session cache timeouts\n   0 callback cache hits\n   0 cache full overflows (128 allowed)\n---\nno client certificate available\n</pre></BODY></HTML>"
+  }
+ }
+}

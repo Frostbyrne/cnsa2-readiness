@@ -1,0 +1,59 @@
+{
+ "tag": "runtimes-node-26.14.0",
+ "client": "node",
+ "client_version": "node 26.14.0 (OpenSSL 3.5.9)",
+ "server": "OpenSSL 3.6.3 9 Jun 2026 (Library: OpenSSL 3.6.3 9 Jun 2026)",
+ "probes": {
+  "tls13.client.MLKEM1024.mldsa87-cert": {
+   "route": "tls.connect({ecdhCurve})",
+   "offered": [
+    "MLKEM1024"
+   ],
+   "evidence": "ed master secret: no\n    Max Early Data: 0\n---\n   0 items in the session cache\n   0 client connects (SSL_connect())\n   0 client renegotiates (SSL_connect())\n   0 client connects that finished\n   2 server accepts (SSL_accept())\n   0 server renegotiates (SSL_accept())\n   1 server accepts that finished\n   0 session cache hits\n   0 session cache misses\n   0 session cache timeouts\n   0 callback cache hits\n   0 cache full overflows (128 allowed)\n---\nno client certificate available\n</pre></BODY></HTML>",
+   "result": "ok",
+   "group": "MLKEM1024"
+  },
+  "tls13.client.MLKEM1024.p384-cert": {
+   "route": "tls.connect({ecdhCurve})",
+   "offered": [
+    "MLKEM1024"
+   ],
+   "evidence": "ed master secret: no\n    Max Early Data: 0\n---\n   0 items in the session cache\n   0 client connects (SSL_connect())\n   0 client renegotiates (SSL_connect())\n   0 client connects that finished\n   2 server accepts (SSL_accept())\n   0 server renegotiates (SSL_accept())\n   1 server accepts that finished\n   0 session cache hits\n   0 session cache misses\n   0 session cache timeouts\n   0 callback cache hits\n   0 cache full overflows (128 allowed)\n---\nno client certificate available\n</pre></BODY></HTML>",
+   "result": "ok",
+   "group": "MLKEM1024"
+  },
+  "tls13.client.SecP384r1MLKEM1024.mldsa87-cert": {
+   "route": "tls.connect({ecdhCurve})",
+   "offered": [
+    "SecP384r1MLKEM1024"
+   ],
+   "evidence": "ed master secret: no\n    Max Early Data: 0\n---\n   0 items in the session cache\n   0 client connects (SSL_connect())\n   0 client renegotiates (SSL_connect())\n   0 client connects that finished\n   2 server accepts (SSL_accept())\n   0 server renegotiates (SSL_accept())\n   1 server accepts that finished\n   0 session cache hits\n   0 session cache misses\n   0 session cache timeouts\n   0 callback cache hits\n   0 cache full overflows (128 allowed)\n---\nno client certificate available\n</pre></BODY></HTML>",
+   "result": "ok",
+   "group": "SecP384r1MLKEM1024"
+  },
+  "tls13.client.SecP384r1MLKEM1024.p384-cert": {
+   "route": "tls.connect({ecdhCurve})",
+   "offered": [
+    "SecP384r1MLKEM1024"
+   ],
+   "evidence": "ed master secret: no\n    Max Early Data: 0\n---\n   0 items in the session cache\n   0 client connects (SSL_connect())\n   0 client renegotiates (SSL_connect())\n   0 client connects that finished\n   2 server accepts (SSL_accept())\n   0 server renegotiates (SSL_accept())\n   1 server accepts that finished\n   0 session cache hits\n   0 session cache misses\n   0 session cache timeouts\n   0 callback cache hits\n   0 cache full overflows (128 allowed)\n---\nno client certificate available\n</pre></BODY></HTML>",
+   "result": "ok",
+   "group": "SecP384r1MLKEM1024"
+  },
+  "tls13.client.default-offer": {
+   "result": "no-cnsa-kex",
+   "offered": [
+    "X25519MLKEM768",
+    "x25519",
+    "secp256r1",
+    "x448",
+    "secp384r1",
+    "secp521r1",
+    "ffdhe2048",
+    "ffdhe3072"
+   ],
+   "route": "default",
+   "evidence": "ver accepts (SSL_accept())\n   0 server renegotiates (SSL_accept())\n   1 server accepts that finished\n   0 session cache hits\n   0 session cache misses\n   0 session cache timeouts\n   0 callback cache hits\n   0 cache full overflows (128 allowed)\n---\nno client certificate available\n</pre></BODY></HTML>"
+  }
+ }
+}

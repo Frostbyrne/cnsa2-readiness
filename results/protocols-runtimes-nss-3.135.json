@@ -1,0 +1,68 @@
+{
+ "tag": "runtimes-nss-3.135",
+ "client": "nss",
+ "client_version": "NSS tstclnt (/home/frost/cnsa2-readiness/.build/nss-src/dist/Linux7.1_x86_64_cc_glibc_PTH_64_OPT.OBJ/bin)",
+ "server": "OpenSSL 3.6.3 9 Jun 2026 (Library: OpenSSL 3.6.3 9 Jun 2026)",
+ "probes": {
+  "tls13.client.MLKEM1024.mldsa87-cert": {
+   "route": "tstclnt -I MLKEM1024 + NSS policy opt-in allow=MLKEM1024 (pure ML-KEM-1024 is off by default)",
+   "offered": [
+    "MLKEM1024"
+   ],
+   "evidence": "cret: no\n    Max Early Data: 0\n---\n   0 items in the session cache\n   0 client connects (SSL_connect())\n   0 client renegotiates (SSL_connect())\n   0 client connects that finished\n   3 server accepts (SSL_accept())\n   0 server renegotiates (SSL_accept())\n   1 server accepts that finished\n   0 session cache hits\n   0 session cache misses\n   0 session cache timeouts\n   0 callback cache hits\n   0 cache full overflows (128 allowed)\n---\nno client certificate available\n</pre></BODY></HTML>\r\n\r\n\nTIMEOUT",
+   "result": "opt-in-only",
+   "group": "MLKEM1024"
+  },
+  "tls13.client.MLKEM1024.p384-cert": {
+   "route": "tstclnt -I MLKEM1024 + NSS policy opt-in allow=MLKEM1024 (pure ML-KEM-1024 is off by default)",
+   "offered": [
+    "MLKEM1024"
+   ],
+   "evidence": "cret: no\n    Max Early Data: 0\n---\n   0 items in the session cache\n   0 client connects (SSL_connect())\n   0 client renegotiates (SSL_connect())\n   0 client connects that finished\n   3 server accepts (SSL_accept())\n   0 server renegotiates (SSL_accept())\n   1 server accepts that finished\n   0 session cache hits\n   0 session cache misses\n   0 session cache timeouts\n   0 callback cache hits\n   0 cache full overflows (128 allowed)\n---\nno client certificate available\n</pre></BODY></HTML>\r\n\r\n\nTIMEOUT",
+   "result": "opt-in-only",
+   "group": "MLKEM1024"
+  },
+  "tls13.client.SecP384r1MLKEM1024.mldsa87-cert": {
+   "route": "tstclnt -I secp384r1mlkem1024",
+   "offered": [
+    "SecP384r1MLKEM1024"
+   ],
+   "evidence": "cret: no\n    Max Early Data: 0\n---\n   0 items in the session cache\n   0 client connects (SSL_connect())\n   0 client renegotiates (SSL_connect())\n   0 client connects that finished\n   2 server accepts (SSL_accept())\n   0 server renegotiates (SSL_accept())\n   1 server accepts that finished\n   0 session cache hits\n   0 session cache misses\n   0 session cache timeouts\n   0 callback cache hits\n   0 cache full overflows (128 allowed)\n---\nno client certificate available\n</pre></BODY></HTML>\r\n\r\n\nTIMEOUT",
+   "result": "ok",
+   "group": "SecP384r1MLKEM1024"
+  },
+  "tls13.client.SecP384r1MLKEM1024.p384-cert": {
+   "route": "tstclnt -I secp384r1mlkem1024",
+   "offered": [
+    "SecP384r1MLKEM1024"
+   ],
+   "evidence": "cret: no\n    Max Early Data: 0\n---\n   0 items in the session cache\n   0 client connects (SSL_connect())\n   0 client renegotiates (SSL_connect())\n   0 client connects that finished\n   2 server accepts (SSL_accept())\n   0 server renegotiates (SSL_accept())\n   1 server accepts that finished\n   0 session cache hits\n   0 session cache misses\n   0 session cache timeouts\n   0 callback cache hits\n   0 cache full overflows (128 allowed)\n---\nno client certificate available\n</pre></BODY></HTML>\r\n\r\n\nTIMEOUT",
+   "result": "ok",
+   "group": "SecP384r1MLKEM1024"
+  },
+  "tls13.client.default-offer": {
+   "result": "ok",
+   "offered": [
+    "X25519MLKEM768",
+    "x25519",
+    "secp256r1",
+    "secp384r1",
+    "secp521r1",
+    "SecP256r1MLKEM768",
+    "SecP384r1MLKEM1024",
+    "ffdhe2048",
+    "ffdhe3072",
+    "ffdhe4096",
+    "ffdhe6144",
+    "ffdhe8192"
+   ],
+   "route": "default",
+   "evidence": "(SSL_accept())\n   0 server renegotiates (SSL_accept())\n   1 server accepts that finished\n   0 session cache hits\n   0 session cache misses\n   0 session cache timeouts\n   0 callback cache hits\n   0 cache full overflows (128 allowed)\n---\nno client certificate available\n</pre></BODY></HTML>\r\n\r\n\nTIMEOUT"
+  },
+  "x509.nss.mldsa87.certutil-then-openssl-verify": {
+   "result": "ok",
+   "signature_algorithm": "ML-DSA-87",
+   "evidence": "/tmp/tmp07ryyj3t/nss-mldsa87.pem: OK"
+  }
+ }
+}
