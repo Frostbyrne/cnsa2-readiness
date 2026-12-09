@@ -160,6 +160,40 @@ def go_escape(path):
     return re.sub(r"[A-Z]", lambda m: "!" + m.group(0).lower(), path)
 
 
+MAVEN_HOSTS = ("https://maven-central.storage-download.googleapis.com/maven2", "https://repo1.maven.org/maven2")
+PRERELEASE = re.compile(r"(alpha|beta|rc|cr|snap|milestone|preview|pre|dev|ea|incubat)[-.]?\d*|[.-]m\d+$|-b\d+$", re.I)
+
+
+def maven_resolve(g, a, v=None, depth=0):
+    """-> (base_url, artifactId, version, relocated_to). Google's Central mirror first (repo1 rate-limits CI)."""
+    for host in MAVEN_HOSTS:
+        base = f"{host}/{g.replace('.', '/')}/{a}"
+        try:
+            meta = http(base + "/maven-metadata.xml", raw=True).decode()
+            break
+        except Exception:
+            if host == MAVEN_HOSTS[-1]:
+                raise
+    if not v:
+        allv = re.findall(r"<version>([^<]+)</version>", meta)
+        stable = [x for x in allv if not PRERELEASE.search(x)]
+        m = re.search(r"<release>([^<]+)</release>", meta) or re.search(r"<latest>([^<]+)</latest>", meta)
+        v = stable[-1] if stable else m.group(1)  # metadata lists versions in deploy order
+    try:
+        pom = http(f"{base}/{v}/{a}-{v}.pom", raw=True, accept="*/*").decode(errors="replace")
+    except Exception:
+        pom = ""
+    rel = re.search(r"<relocation>(.*?)</relocation>", pom, re.S)
+    if rel and depth < 2:
+        f = lambda t: (re.search(rf"<{t}>([^<]+)</{t}>", rel.group(1)) or [None, None])[1]
+        g2, a2, v2 = f("groupId") or g, f("artifactId") or a, f("version")
+        b, a3, v3, _ = maven_resolve(g2, a2, v2, depth + 1)
+        return b, a3, v3, f"{g2}:{a2}:{v3}"
+    if re.search(r"<packaging>\s*pom\s*</packaging>", pom):
+        raise RuntimeError(f"pom-only artifact (BOM/aggregator, no code) {g}:{a}:{v}")
+    return base, a, v, None
+
+
 def fetch(eco, name, dest):
     """Return dict(version, url, sha256, size, kind, direct_deps?) and unpack sources into dest."""
     info = {}
@@ -193,21 +227,10 @@ def fetch(eco, name, dest):
             pass
     elif eco == "maven":
         g, a = name.split(":")
-        # Google's Maven Central mirror first (repo1 rate-limits CI runners), repo1 as fallback
-        for host in ("https://maven-central.storage-download.googleapis.com/maven2", "https://repo1.maven.org/maven2"):
-            base = f"{host}/{g.replace('.', '/')}/{a}"
-            try:
-                meta = http(base + "/maven-metadata.xml", raw=True).decode()
-                break
-            except Exception:
-                if host.startswith("https://repo1"):
-                    raise
-        allv = re.findall(r"<version>([^<]+)</version>", meta)
-        pre = re.compile(r"(alpha|beta|rc|cr|snap|milestone|preview|pre|dev|ea|incubat)[-.]?\d*|[.-]m\d+$|-b\d+$", re.I)
-        stable = [x for x in allv if not pre.search(x)]
-        m = re.search(r"<release>([^<]+)</release>", meta) or re.search(r"<latest>([^<]+)</latest>", meta)
-        v = stable[-1] if stable else m.group(1)  # metadata lists versions in deploy order
-        info["version_rule"] = "last non-prerelease version in maven-metadata.xml"
+        base, a, v, reloc = maven_resolve(g, a)
+        info["version_rule"] = "last non-prerelease version in maven-metadata.xml; <relocation> followed"
+        if reloc:
+            info["relocated_to"] = reloc
         info.update(version=v, url=f"{base}/{v}/{a}-{v}-sources.jar", kind="sources-jar",
                     filename=f"{a}-{v}-sources.jar")
         try:  # binary jar helps symbol resolution of the Java scanner
@@ -507,7 +530,10 @@ def main():
     spec = json.load(open(os.path.join(HERE, "exposure", "packages.json")))
     sid, _, rng = a.shard.partition("@")
     pkgs = spec["shards"][sid]
-    if rng:
+    if "+" in rng or rng.isdigit():  # explicit ranks, e.g. maven-1@10+16
+        want = {int(x) for x in rng.split("+")}
+        pkgs = [p for p in pkgs if p["rank"] in want]
+    elif rng:
         lo, hi = (int(x) for x in rng.split("-"))
         pkgs = [p for p in pkgs if lo <= p["rank"] <= hi]
     work = os.path.abspath(os.path.join(a.out, "_work"))
