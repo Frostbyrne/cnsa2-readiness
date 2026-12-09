@@ -1,5 +1,7 @@
 # CNSA 2.0 readiness and conformance lab
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25011695.svg)](https://doi.org/10.5281/zenodo.25011695)
+
 **Which open-source cryptography stacks implement the CNSA 2.0 algorithms (ML-KEM-1024, ML-DSA-87, LMS/XMSS), and do they implement them correctly?** This is verified **by running code** against the official NIST ACVP test vectors and with real protocol handshakes, not by reading documentation.
 
 **Results page: https://frostbyrne.github.io/cnsa2-readiness/** (rebuilt weekly by GitHub Actions)
