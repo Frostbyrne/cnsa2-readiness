@@ -12,3 +12,4 @@ license: MIT
 version: "1.0.0"
 date-released: "2026-12-09"
 keywords: [CNSA 2.0, post-quantum cryptography, ML-KEM, ML-DSA, LMS, ACVP, conformance testing]
+doi: "10.5281/zenodo.25011695"
