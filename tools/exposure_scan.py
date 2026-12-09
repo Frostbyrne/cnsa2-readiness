@@ -48,7 +48,7 @@ def http(url, raw=False, tries=3, accept="application/json"):
 # ---------------------------------------------------------------- classification
 def classify(name, primitive=None):
     n = (name or "").upper()
-    if re.search(r"ML-?KEM|KYBER|ML-?DSA|DILITHIUM|SLH-?DSA|SPHINCS|\bLMS\b|XMSS|\bHSS\b|FALCON|FN-?DSA|MLKEM", n):
+    if re.search(r"ML-?KEM|KYBER|ML-?DSA|DILITHIUM|SLH-?DSA|SPHINCS|\bLMS\b|XMSS|\bHSS\b|FALCON|FN-?DSA|MLKEM|NTRU|FRODO|MCELIECE|\bHQC\b|\bBIKE\b", n):
         return "PQC"
     if "ECDSA" in n:
         return "ECDSA"
