@@ -3,6 +3,7 @@
 | date | target | item | status |
 |---|---|---|---|
 | 2026-12-09 | https://github.com/Frostbyrne/cnsa2-readiness | repo, README, CITATION.cff, LICENSE, topics, Pages site | done |
+| 2026-12-09 | https://github.com/denoland/deno/issues/37315 | WebCrypto ML-DSA verify() returns false for valid signatures with a non-empty context (sign() throws); minimal repro with an official ACVP vector; Deno allows AI-assisted contributions with disclosure | filed |
 | 2026-12-09 | Zenodo GitHub integration | enable archiving for Frostbyrne/cnsa2-readiness (needs the owner's Zenodo login; .zenodo.json is ready) | for the monitor |
 
 ## Not filed (vetted)
