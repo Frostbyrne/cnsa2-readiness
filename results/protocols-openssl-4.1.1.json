@@ -15,7 +15,7 @@
   },
   "x509.openssl.mldsa87.verify": {
    "result": "ok",
-   "evidence": "/tmp/tmpub0hhgz4/mldsa87.crt: OK"
+   "evidence": "/tmp/tmpv1why70v/mldsa87.crt: OK"
   },
   "cms.openssl.mldsa87.sign_verify": {
    "result": "ok",
@@ -32,11 +32,11 @@
   },
   "tls13.go-client.SecP384r1MLKEM1024": {
    "result": "ok",
-   "evidence": "go1.27.4 group=SecP384r1MLKEM1024"
+   "evidence": "go1.27.5 group=SecP384r1MLKEM1024"
   },
   "tls13.go-client.MLKEM1024": {
    "result": "ok",
-   "evidence": "go1.27.4 group=MLKEM1024"
+   "evidence": "go1.27.5 group=MLKEM1024"
   }
  },
  "openssl_version": "OpenSSL 4.1.1 1 Dec 2026 (Library: OpenSSL 4.1.1 1 Dec 2026)\n"

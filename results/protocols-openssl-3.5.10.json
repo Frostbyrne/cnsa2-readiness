@@ -15,7 +15,7 @@
   },
   "x509.openssl.mldsa87.verify": {
    "result": "ok",
-   "evidence": "/tmp/tmpti4gjxrd/mldsa87.crt: OK"
+   "evidence": "/tmp/tmp2_av1hmu/mldsa87.crt: OK"
   },
   "cms.openssl.mldsa87.sign_verify": {
    "result": "ok",
@@ -24,19 +24,19 @@
   },
   "cms.openssl.mldsa87.default_digest": {
    "result": "fail",
-   "evidence": "807B1DB3A4730000:error:17000080:CMS routines:CMS_add1_signer:no default digest:crypto/cms/cms_sd.c:405:pkey nid=-1"
+   "evidence": "80DB094B0F740000:error:17000080:CMS routines:CMS_add1_signer:no default digest:crypto/cms/cms_sd.c:405:pkey nid=-1"
   },
   "cms.openssl.mlkem1024.kemri": {
    "result": "fail",
-   "evidence": "-----\n809B654A587C0000:error:03000096:digital envelope routines:evp_pkey_asym_cipher_init:operation not supported for this keytype:crypto/evp/asymcipher.c:204:"
+   "evidence": "-----\n80DB7F6075770000:error:03000096:digital envelope routines:evp_pkey_asym_cipher_init:operation not supported for this keytype:crypto/evp/asymcipher.c:204:"
   },
   "tls13.go-client.SecP384r1MLKEM1024": {
    "result": "ok",
-   "evidence": "go1.27.4 group=SecP384r1MLKEM1024"
+   "evidence": "go1.27.5 group=SecP384r1MLKEM1024"
   },
   "tls13.go-client.MLKEM1024": {
    "result": "ok",
-   "evidence": "go1.27.4 group=MLKEM1024"
+   "evidence": "go1.27.5 group=MLKEM1024"
   }
  },
  "openssl_version": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)\n"

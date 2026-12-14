@@ -10,7 +10,7 @@
   "version": ".NET 10.0.16; system OpenSSL 3.5.5 (0x30500050)"
  },
  "public": true,
- "seconds": 0.2,
+ "seconds": 0.3,
  "summary": {
   "lms.verify|LMS_SHA256_M24_H10/LMOTS_SHA256_N24_W2|pos": {
    "unsupported": 1

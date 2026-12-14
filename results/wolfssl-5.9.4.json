@@ -9,7 +9,7 @@
   "version": "5.9.4 (v5.9.4-stable: --enable-mlkem --enable-mldsa=yes,no-ctx --enable-lms=yes,sha256-192 --enable-xmss --enable-sha3 --enable-shake128 --enable-shake256 --disable-examples --disable-crypttests --disable-benchmark --disable-jobserver)"
  },
  "public": true,
- "seconds": 0.5,
+ "seconds": 0.4,
  "summary": {
   "lms.verify|LMS_SHA256_M24_H10/LMOTS_SHA256_N24_W2|pos": {
    "pass": 1

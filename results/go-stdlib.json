@@ -6,7 +6,7 @@
  "meta": {
   "id": "__meta__",
   "library": "go-stdlib",
-  "version": "go1.27.4"
+  "version": "go1.27.5"
  },
  "public": true,
  "seconds": 0.0,

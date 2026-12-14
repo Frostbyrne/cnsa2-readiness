@@ -15,7 +15,7 @@
   },
   "x509.openssl.mldsa87.verify": {
    "result": "ok",
-   "evidence": "/tmp/tmpickmrax0/mldsa87.crt: OK"
+   "evidence": "/tmp/tmp71h5807a/mldsa87.crt: OK"
   },
   "cms.openssl.mldsa87.sign_verify": {
    "result": "ok",
@@ -24,7 +24,7 @@
   },
   "cms.openssl.mldsa87.default_digest": {
    "result": "fail",
-   "evidence": "Error adding SignerInfo with key from /tmp/tmpickmrax0/mldsa87.key\n802BCAD7237E0000:error:17000080:CMS routines:CMS_add1_signer:no default digest:crypto/cms/cms_sd.c:405:pkey nid=-1"
+   "evidence": "Error adding SignerInfo with key from /tmp/tmp71h5807a/mldsa87.key\n805B8035BB790000:error:17000080:CMS routines:CMS_add1_signer:no default digest:crypto/cms/cms_sd.c:405:pkey nid=-1"
   },
   "cms.openssl.mlkem1024.kemri": {
    "result": "ok",
@@ -32,11 +32,11 @@
   },
   "tls13.go-client.SecP384r1MLKEM1024": {
    "result": "ok",
-   "evidence": "go1.27.4 group=SecP384r1MLKEM1024"
+   "evidence": "go1.27.5 group=SecP384r1MLKEM1024"
   },
   "tls13.go-client.MLKEM1024": {
    "result": "ok",
-   "evidence": "go1.27.4 group=MLKEM1024"
+   "evidence": "go1.27.5 group=MLKEM1024"
   }
  },
  "openssl_version": "OpenSSL 3.6.5 29 Sep 2026 (Library: OpenSSL 3.6.5 29 Sep 2026)\n"

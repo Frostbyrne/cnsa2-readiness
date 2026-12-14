@@ -9,7 +9,7 @@
   "version": "BoringSSL 8db510aeb711a9bf5ba2fe467dbb2fcf0a6f24ca (BORINGSSL_API_VERSION 45)"
  },
  "public": true,
- "seconds": 0.0,
+ "seconds": 0.1,
  "summary": {
   "lms.verify|LMS_SHA256_M24_H10/LMOTS_SHA256_N24_W2|pos": {
    "unsupported": 1
